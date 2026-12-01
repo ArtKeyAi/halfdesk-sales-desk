@@ -158,9 +158,9 @@ export interface Stage {
 export const STAGES: Stage[] = [
   { value: 'lead', label: 'Lead', probability: 10, open: true },
   { value: 'discovery', label: 'Discovery', probability: 20, open: true },
-  { value: 'demo', label: 'Demo', probability: 35, open: true },
-  { value: 'proposal', label: 'Proposal', probability: 55, open: true },
-  { value: 'negotiation', label: 'Negotiation', probability: 75, open: true },
+  { value: 'demo', label: 'Demo', probability: 40, open: true },
+  { value: 'proposal', label: 'Proposal', probability: 50, open: true },
+  { value: 'negotiation', label: 'Negotiation', probability: 70, open: true },
   { value: 'won', label: 'Won', probability: 100, open: false },
   { value: 'lost', label: 'Lost', probability: 0, open: false },
 ];

@@ -80,8 +80,8 @@ Writes no document. Through the records tools it sets:
   - `ready` for a score of 70 or more with a usable email;
   - `disqualified` for a hard disqualifier, with the reason in `fit_reason`;
   - `do not contact` when the email or domain is in `dnc`;
-  - otherwise unchanged (`new`).
-- On each company: `fit_score`, `fit_reason` and `tier`; `status` `disqualified` only for a hard disqualifier that applies to the whole company.
+  - otherwise unchanged (`new`). A strong fit located in Germany, Italy or Austria also stays `new`: those countries need prior consent for cold email (see `skills/prospecting/references/compliance.md`); say so in `fit_reason`.
+- On each company: `fit_score`, `fit_reason` and `tier`. A hard disqualifier makes it tier C with the reason at the start of `fit_reason`; the company's `status` is the user's.
 - Nothing else: no emails, no tasks, no deal changes.
 
 End the run with one or two lines: how many scored, how many ready, how many disqualified, how many need an email, and the top three leads by score with the reason each should go first.

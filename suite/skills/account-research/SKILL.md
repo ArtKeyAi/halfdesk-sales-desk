@@ -99,7 +99,6 @@ Sections, one page, answer first:
 
 - Appends each new dated signal to the company's `signals` field, one per line as `yyyy-mm-dd: <signal> (<url>)`, skipping ones already there.
 - Sets the company's `researched_at` to today.
-- Fills `industry`, `employees`, `location` or `description` only when they are empty and the company's own site states them.
-- Leaves `fit_score`, `fit_reason` and `tier` to the lead-triage skill, and adds no emails or tasks.
+- Changes no other field: firmographics the site states go in the brief (the `enrich-leads` action fills the company row), `fit_score`, `fit_reason` and `tier` are the lead-triage skill's, and it adds no emails or tasks.
 
 End the run with one or two lines: the fit and the best next step.

@@ -49,9 +49,10 @@ export function Reports() {
     const close = text(row, 'close_date');
     return close >= quarter.start && close <= quarter.end;
   };
-  const commit = sum(openDeals.filter((row) => text(row, 'forecast') === 'commit' && inQuarter(row)));
-  const best = commit + sum(openDeals.filter((row) => text(row, 'forecast') === 'best case' && inQuarter(row)));
-  const pipelineQ = sum(openDeals.filter(inQuarter));
+  // The same totals as the check-pipeline action and the forecast skill.
+  const commit = sum(openDeals.filter((row) => text(row, 'forecast') === 'commit'));
+  const best = commit + sum(openDeals.filter((row) => text(row, 'forecast') === 'best case'));
+  const pipelineQ = sum(openDeals.filter((row) => text(row, 'forecast') !== 'omitted'));
   const won = sum(all.filter((row) => text(row, 'stage') === 'won' && inQuarter(row)));
   const target = profile?.target ?? 0;
   const ready = deals.data !== undefined;
@@ -80,9 +81,9 @@ export function Reports() {
       {deals.error && <Notice tone="failed">{deals.error}</Notice>}
       <Metrics>
         <Metric label="Won this quarter" value={ready ? money(won, currency) : '–'} hint={target ? `${Math.round((won / target) * 100)}% of ${moneyShort(target, currency)}` : 'No target set'} />
-        <Metric label="Commit" value={ready ? money(commit, currency) : '–'} hint="Open, marked commit, closing this quarter" />
+        <Metric label="Commit" value={ready ? money(commit, currency) : '–'} hint="Open deals you marked commit" />
         <Metric label="Best case" value={ready ? money(best, currency) : '–'} hint="Commit plus best case" />
-        <Metric label="Pipeline this quarter" value={ready ? money(pipelineQ, currency) : '–'} hint={target ? `${(pipelineQ / Math.max(target - won, 1)).toFixed(1)}× what's left to target` : 'Every open deal closing this quarter'} />
+        <Metric label="Open pipeline" value={ready ? money(pipelineQ, currency) : '–'} hint={target && target > won ? `${(pipelineQ / (target - won)).toFixed(1)}× what's left to target` : 'Every open deal not omitted'} />
       </Metrics>
 
       <Grid columns={2} gap={8}>

@@ -59,7 +59,8 @@ const pipeline = sum(open);
 const quarter = quarterOf(day);
 const won = sum(deals.filter((deal) => deal.stage === 'won' && filled(deal.close_date) && dayOf(deal.close_date) >= quarter.start && dayOf(deal.close_date) <= quarter.end));
 const week = mondayOf(day);
-const target = typeof profile.target === 'number' && Number.isFinite(profile.target) ? profile.target : Number(profile.target);
+// The forecast compares a quarter: a monthly target counts three times.
+const target = Number(profile.target) * (profile.targetPeriod === 'month' ? 3 : 1);
 const forecast = { week, commit, best_case: bestCase, pipeline, won, open_deals: open.length };
 if (Number.isFinite(target) && target > 0) forecast.target = target;
 changes.set('forecasts', week, forecast);

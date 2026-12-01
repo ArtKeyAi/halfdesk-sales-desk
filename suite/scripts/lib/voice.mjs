@@ -3,12 +3,21 @@
 // Desk (the patterns follow the human-voice skill).
 import { basename } from './company-name.mjs';
 
-/** Words that read as hype in a cold email. */
+/** Words that read as hype in a cold email: [the word, the pattern for its forms]. */
 export const HYPE = [
-  'leverage', 'leveraging', 'synergy', 'synergies', 'game-changer', 'game changer', 'game-changing', 'cutting-edge',
-  'cutting edge', 'revolutionize', 'revolutionise', 'revolutionary', 'unlock', 'unlocks', 'unlocking', 'seamless',
-  'seamlessly', 'robust', 'delve', 'elevate', 'empower', 'empowering', 'best-in-class', 'best in class',
-  'world-class', 'world class',
+  ['leverage', 'leverag(?:e|es|ed|ing)'],
+  ['synergy', 'synerg(?:y|ies)'],
+  ['game-changer', 'game[- ]chang(?:er|ers|ing)'],
+  ['cutting-edge', 'cutting[- ]edge'],
+  ['revolutionize', 'revolution(?:ize|ise|izes|ises|ized|ised|izing|ising|ary)'],
+  ['unlock', 'unlock(?:s|ed|ing)?'],
+  ['seamless', 'seamless(?:ly)?'],
+  ['robust', 'robust'],
+  ['delve', 'delv(?:e|es|ed|ing)'],
+  ['elevate', 'elevat(?:e|es|ed|ing)'],
+  ['empower', 'empower(?:s|ed|ing|ment)?'],
+  ['best-in-class', 'best[- ]in[- ]class'],
+  ['world-class', 'world[- ]class'],
 ];
 
 /** Phrases spam filters (and people) distrust. */
@@ -73,7 +82,8 @@ export function checkVoice(email, { person = null, company = null, length = 'sho
   const subject = String(email?.subject ?? '').trim();
   const body = String(email?.body ?? '');
   const text = `${subject}\n${body}`;
-  const step = Number(email?.step) || 1;
+  // A first email of a sequence; an answer to someone's reply (sequence "reply") is never a cold first email.
+  const opening = (Number(email?.step) || 1) <= 1 && email?.sequence !== 'reply';
   const flags = [];
   let penalty = 0;
   const flag = (label, weight) => {
@@ -87,7 +97,7 @@ export function checkVoice(email, { person = null, company = null, length = 'sho
   if (CONTRASTS.some((pattern) => pattern.test(body))) flag('"not X but Y" contrast', 10);
   if (SELF_ANSWERED.some((pattern) => pattern.test(body))) flag('self-answered question', 10);
 
-  const hype = [...new Set(HYPE.filter((word) => new RegExp(`(?<![\\p{L}-])${escape(word)}(?![\\p{L}-])`, 'iu').test(text)).map((word) => word.replace(/ing$|s$|ly$/, '')))];
+  const hype = HYPE.filter(([, pattern]) => new RegExp(`(?<![\\p{L}-])${pattern}(?![\\p{L}-])`, 'iu').test(text)).map(([word]) => word);
   if (hype.length > 0) flag(`hype: ${hype.slice(0, 3).join(', ')}`, Math.min(24, 8 * hype.length));
   const spam = SPAM.filter((phrase) => new RegExp(`(?<![\\p{L}])${escape(phrase)}(?![\\p{L}])`, 'iu').test(text));
   if (spam.length > 0) flag(`spam words: ${spam.slice(0, 3).join(', ')}`, Math.min(30, 12 * spam.length));
@@ -106,12 +116,12 @@ export function checkVoice(email, { person = null, company = null, length = 'sho
   if (count > limit) flag(`too long (${count} words, limit ${limit})`, count > limit * 1.5 ? 18 : 10);
 
   const links = (body.match(LINK) ?? []).length;
-  if (step <= 1 && links > 0) flag('link in a first email', 10);
+  if (opening && links > 0) flag('link in a first email', 10);
   else if (links > 1) flag('more than one link', 8);
 
   const subjectWords = words(subject);
   if (subjectWords > 6) flag('subject over 6 words', 6);
-  if (step <= 1 && /^\s*(?:re|fwd?)\s*:/i.test(subject)) flag('fake "Re:" or "Fwd:"', 15);
+  if (opening && /^\s*(?:re|fwd?)\s*:/i.test(subject)) flag('fake "Re:" or "Fwd:"', 15);
   if (!subject) flag('no subject', 10);
 
   const first = String(person?.name ?? '').trim().split(/\s+/)[0] ?? '';

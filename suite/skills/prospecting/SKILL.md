@@ -52,7 +52,7 @@ Output the ICP as a one-paragraph statement plus a checklist of pass/fail criter
 Source 2–3× more candidates than the user wants in the final list — qualification will cull aggressively.
 
 - **SaaS / B2B**: combine 2–3 public sources for cross-verification: the company's own site, an industry directory or association list, and recent news.
-- **Local SMB**: browser-assisted research on directories and associations for the target category in the target area; cross-check with the business website, its social pages, and public licensing or registration records.
+- **Local SMB**: browser-assisted research on directories and associations for the target category in the target area; cross-check with the business website, its social pages, and public licensing or registration records. See [references/local-prospecting.md](references/local-prospecting.md).
 
 If the user's list quality bar is high, smaller is better. 25 verified leads beats 250 mostly-junk ones.
 

@@ -37,7 +37,7 @@ A delivery failure (bounce) is not a reply: set the answered email's status to `
 
 ## Step 2 - Classify each new reply
 
-Read the whole reply and the email it answers. Set `kind`:
+Work only the replies with status `new` whose `suggested` is still empty: a reply that already has a suggestion was sorted on an earlier run and waits for the user. Read the whole reply and the email it answers. Set `kind`:
 
 | Kind | Looks like | Person status | Suggested next step |
 |---|---|---|---|
@@ -68,7 +68,7 @@ Writes no document. Through the records tools it:
 
 - Adds `replies` rows for new mail (Step 1), and on each new reply sets `kind` and `suggested` (one or two lines: the next step, any blocking question, any request found in the reply).
 - Sets the person's `status` as in the table, and `last_touch` to the reply's date.
-- Sets every `draft` or `scheduled` email to that person to `stopped`, for every kind (a reply of any kind stops the sequence; for an out of office, `suggested` says when the user could restart it).
+- Sets every `draft` or `scheduled` email to that person to `stopped`, for every kind (a reply of any kind stops the sequence; for an out of office, `suggested` says when the user could restart it). Answers drafted on an earlier sweep (`sequence` "reply") are left as they are.
 - Adds each unsubscribe to `dnc` (value: the email, kind `email`, reason "unsubscribed by reply", added: today), once.
 - Adds each answer as a `draft` row in `emails` (`to`, `person`, `company`, `deal`, `sequence` "reply", `step` 1, `subject` "Re: <subject>", `body`, `send_on` today, `facts`), then runs the `check-voice` action on the drafts.
 - Leaves `status` on each reply as `new` for the user to handle, except out of office and unsubscribe, which it finishes itself and sets to `handled`.

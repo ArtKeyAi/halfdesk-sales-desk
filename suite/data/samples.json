@@ -1,0 +1,66 @@
+{
+  "loadedAt": "2026-12-01T20:55:45.714Z",
+  "files": [
+    {
+      "path": "data/profile.json",
+      "sha1": "8b05b390a5392aa2b8f3e14b898ef2241fd1a508"
+    },
+    {
+      "path": "data/playbook/icp.md",
+      "sha1": "0bdf8c35c43cb53dfb9d82440ccf5871264f6268"
+    },
+    {
+      "path": "data/playbook/value.md",
+      "sha1": "ef3890eee6f36dceb76229f961726cf2af8eaab8"
+    },
+    {
+      "path": "data/playbook/voice.md",
+      "sha1": "09a17cb5aaa0b7f55a60ada82e89a672b6ba5df6"
+    },
+    {
+      "path": "data/playbook/objections.md",
+      "sha1": "382c60a7792522e45bea00e77908520fd19f3adc"
+    },
+    {
+      "path": "reports/accounts/harborhvac.test.md",
+      "sha1": "e55d41cc9972d8cb090685f578ff383ae5a85bab"
+    },
+    {
+      "path": "reports/calls/2026-12-01-harbor-hvac.md",
+      "sha1": "5539340850a42ddd8aa166bf89e2f66cf8b788c8"
+    },
+    {
+      "path": "reports/daily/2026-12-01.md",
+      "sha1": "1b7a0bc9b950ce410b8de3d9f5e768e4c018d3da"
+    },
+    {
+      "path": "reports/deals/brightline-pilot-review-2026-12-01.md",
+      "sha1": "8af5035893826035ff1d9a39e04a4aa94fb8db73"
+    },
+    {
+      "path": "reports/forecasts/2026-11-30.md",
+      "sha1": "b475ba32268fc871870c0c3be54b703a9954c48b"
+    },
+    {
+      "path": "reports/winloss/2026-12-01.md",
+      "sha1": "d231622889ef5f332d30388481bb8f8a8ba7fd9d"
+    }
+  ],
+  "records": {
+    "dnc": [
+      "greg@pinecrestappliance.test",
+      "dispatchly.test",
+      "billing@clearviewcleaning.test"
+    ],
+    "forecasts": [
+      "2026-10-12",
+      "2026-10-19",
+      "2026-10-26",
+      "2026-11-02",
+      "2026-11-09",
+      "2026-11-16",
+      "2026-11-23",
+      "2026-11-30"
+    ]
+  }
+}

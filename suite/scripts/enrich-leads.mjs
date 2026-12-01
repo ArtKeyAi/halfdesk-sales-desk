@@ -9,8 +9,7 @@
 // A person at the company with no email gets one only when a known address there shows the naming pattern
 // (first.last, first, flast, firstl, first_last, firstlast); it is marked `guessed`, never `valid`, and the person keeps
 // their id. One company failing never stops the others.
-import { Resolver } from 'node:dns/promises';
-import { lookup } from 'node:dns/promises';
+import { Resolver, lookup } from 'node:dns/promises';
 import { createRequire } from 'node:module';
 import { isIP } from 'node:net';
 import {
@@ -39,41 +38,6 @@ const records = readRecords();
 const changes = changeSet(records);
 const companies = rowsOf(records, 'companies');
 const people = rowsOf(records, 'people');
-
-let targets;
-if (clean(domainArg)) {
-  const domain = normalizeDomain(domainArg);
-  if (!domain) {
-    console.log(`RESULT: failed - "${domainArg}" isn't a domain.`);
-    process.exit(1);
-  }
-  const existing = companies.find((row) => row.id === domain);
-  targets = [existing ?? { id: domain, domain, isNew: true }];
-} else {
-  targets = companies.filter((row) => !filled(row.enriched_at)).slice(0, limit);
-}
-
-const totals = { companies: 0, sites: 0, emails: 0, matched: 0, guessed: 0, invalid: 0, failed: 0 };
-const failures = [];
-const report = [];
-
-for (const company of targets) {
-  try {
-    report.push(await enrich(company));
-  } catch (error) {
-    totals.failed += 1;
-    failures.push(`${company.id}: ${error.message}`);
-    addSignal(company, `Enrich: stopped (${error.message}).`);
-    changes.set('companies', company.id, { domain: company.id, enriched_at: day });
-  }
-}
-changes.commit();
-
-const summary =
-  targets.length === 0
-    ? 'Every company is enriched already. Give a domain to read one again.'
-    : `Enriched ${plural(totals.companies, 'company', 'companies')}: ${plural(totals.sites, 'site')} read, ${plural(totals.emails, 'address', 'addresses')} found on them (${totals.matched} matched to people), ${totals.guessed} guessed, ${totals.invalid} marked invalid (no mail server)${totals.failed ? `; ${totals.failed} failed (${failures.slice(0, 2).join('; ')})` : ''}.`;
-finish(summary, { ...totals, failures, companies: report });
 
 // ---- One company --------------------------------------------------------------------------------------------------
 
@@ -189,8 +153,8 @@ async function enrich(company) {
       for (const person of atCompany) {
         const current = changes.get('people', person.id);
         if (filled(current.email)) continue;
-        const local = PATTERNS[pattern](nameParts(current.name));
-        const email = local ? `${local}@${host}` : '';
+        const localPart = PATTERNS[pattern](nameParts(current.name));
+        const email = localPart ? `${localPart}@${host}` : '';
         if (!isEmail(email)) continue;
         changes.set('people', person.id, { email, email_status: 'guessed' });
         result.guessed.push(email);
@@ -418,3 +382,40 @@ function extract(html) {
     linkedin,
   };
 }
+
+// ---- The run ----------------------------------------------------------------------------------------------------
+
+let targets;
+if (clean(domainArg)) {
+  const domain = normalizeDomain(domainArg);
+  if (!domain) {
+    console.log(`RESULT: failed - "${domainArg}" isn't a domain.`);
+    process.exit(1);
+  }
+  const existing = companies.find((row) => row.id === domain);
+  targets = [existing ?? { id: domain, domain, isNew: true }];
+} else {
+  targets = companies.filter((row) => !filled(row.enriched_at)).slice(0, limit);
+}
+
+const totals = { companies: 0, sites: 0, emails: 0, matched: 0, guessed: 0, invalid: 0, failed: 0 };
+const failures = [];
+const report = [];
+
+for (const company of targets) {
+  try {
+    report.push(await enrich(company));
+  } catch (error) {
+    totals.failed += 1;
+    failures.push(`${company.id}: ${error.message}`);
+    addSignal(company, `Enrich: stopped (${error.message}).`);
+    changes.set('companies', company.id, { domain: company.id, enriched_at: day });
+  }
+}
+changes.commit();
+
+const summary =
+  targets.length === 0
+    ? 'Every company is enriched already. Give a domain to read one again.'
+    : `Enriched ${plural(totals.companies, 'company', 'companies')}: ${plural(totals.sites, 'site')} read, ${plural(totals.emails, 'address', 'addresses')} found there (${totals.matched} matched to people), ${totals.guessed} guessed, ${totals.invalid} marked invalid (no mail server)${totals.failed ? `; ${totals.failed} failed (${failures.slice(0, 2).join('; ')})` : ''}.`;
+finish(summary, { ...totals, failures, companies: report });

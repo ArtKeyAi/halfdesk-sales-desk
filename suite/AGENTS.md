@@ -24,9 +24,11 @@ you did and what waits for them.
   user schedules them. Mailbox, calendar and CRM servers that write ask the user on every call.
 - **Respect do-not-contact.** Never draft to an address or domain in `dnc`, or to a person whose status is
   `do not contact`, `disqualified` or `replied` (unless the run is about answering their reply).
-- **Stage, amount and close date are the user's.** Analysis may set `health`, `risk`, `probability`, `fit_score`,
-  `fit_reason`, `tier`, `next_step` and `next_step_date`; any other change to a deal goes in the document as a
-  suggested update.
+- **Stage, amount, close date and forecast category are the user's.** Analysis may set a deal's `health`, `risk`,
+  `probability`, `next_step`, `next_step_date` and `last_activity`; a lead's `fit_score`, `fit_reason`, `status`,
+  `last_touch`, `next_touch` and (on a bounce) `email_status`; a company's `tier`, `signals` and `researched_at`; an
+  email's `status` (`stopped` when the person replied, `failed` on a bounce); and add unsubscribes to `dnc`. Any other
+  change to a deal goes in the document as a suggested update.
 - Don't write scripts and don't run commands. Use the actions.
 
 ## Where things go
@@ -34,8 +36,9 @@ you did and what waits for them.
 - **People** (`people`): the id is the lowercased email; without an email, `firstname-lastname@domain`. `company` is
   the company's domain.
 - **Companies** (`companies`): keyed by domain (lowercase, no `www.`).
-- **Deals** (`deals`): an id like `<domain>-<short-slug>`; `company` is the domain and `contact` a person id. Dates
-  are `YYYY-MM-DD`; times `YYYY-MM-DDTHH:mm`.
+- **Deals** (`deals`): a short slug id such as `harbor-hvac-rollout`; `company` is the domain and `contact` a person
+  id. Dates are `YYYY-MM-DD`; times `YYYY-MM-DDTHH:mm`. Default odds by stage: lead 10, discovery 20, demo 40,
+  proposal 50, negotiation 70 (%).
 - **The timeline** (`activities`): one row per email, call, meeting, note or stage change, with `at`, and the person,
   company and deal it belongs to.
 - **Tasks** (`tasks`): `due` is a date or a date and time; status `open` until done.

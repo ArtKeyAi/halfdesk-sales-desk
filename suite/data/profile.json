@@ -1,0 +1,14 @@
+{
+  "company": "Fieldnote",
+  "website": "fieldnote.test",
+  "product": "Scheduling and dispatch software for home-service businesses with 10 to 200 staff: a live dispatch board, a technician app, arrival texts for customers and job costing.",
+  "name": "Sam Carter",
+  "role": "Founder",
+  "currency": "USD",
+  "signature": "Sam Carter\nFounder, Fieldnote\nfieldnote.test",
+  "address": "Fieldnote, PO Box 1200, Portland, OR 97207",
+  "target": 180000,
+  "targetPeriod": "quarter",
+  "onboarded": true,
+  "sample": true
+}

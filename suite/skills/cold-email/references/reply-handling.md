@@ -1,4 +1,4 @@
-<!-- From coreyhaines31/marketingskills skills/cold-email/references/reply-handling.md at 68882ca594fc09dccb6385118df4b06ded66a26e (MIT, Copyright (c) 2025 Corey Haines). Changed by Sales Desk: mapped the reply types onto the desk's reply kinds, rewrote the agent table as what the agent sets and what waits for the user (the agent never sends or removes), and replaced links to skills and references not shipped here. -->
+<!-- From coreyhaines31/marketingskills skills/cold-email/references/reply-handling.md at 68882ca594fc09dccb6385118df4b06ded66a26e (MIT, Copyright (c) 2025 Corey Haines). Changed by Sales Desk: mapped the reply types onto the desk's reply kinds, rewrote the agent table as what the agent sets and what waits for the user (the agent never sends or removes), changed the out-of-office and bounce actions to match, and replaced links to skills and references not shipped here. -->
 
 # Handling Replies
 
@@ -16,9 +16,9 @@ In the desk, each reply is one row in `replies`, and its `kind` is one of: posit
 | **Not now** | "Reach out next quarter," "After our launch" | Thank them, set a reminder for the date they gave, stop the sequence |
 | **Referral** | "Talk to Sam, she owns this" | Thank them; contact Sam citing the referral (with permission to use their name if unclear) |
 | **Wrong person, no referral** | "Not my area" | Ask once who owns it; otherwise stop |
-| **Out of office** | Auto-reply | Pause; resume after their return date. Note any named stand-in |
+| **Out of office** | Auto-reply | Stop the sequence; note the return date and any named stand-in so the user can restart it |
 | **Unsubscribe or hostile** | "Remove me," "Stop," anger | Suppress on every channel immediately. Apologize briefly if you reply at all. Never argue |
-| **Bounce** | Delivery failure | Remove; check whether the contact moved companies (a possible job-change signal) |
+| **Bounce** | Delivery failure | Mark the address invalid; check whether the contact moved companies (a possible job-change signal) |
 
 Every reply of any type stops all other channels for that person. In the desk, every draft or scheduled email to that person becomes `stopped`.
 

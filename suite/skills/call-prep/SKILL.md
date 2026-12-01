@@ -82,7 +82,7 @@ Sections, one page: **The call** (when, who, the objective in one line); **Accou
 
 ## What it changes
 
-- Adds one open task: "Log the call with <name>", kind `follow-up`, due at the call's end (or the call's date), linked to the person, company and deal.
+- Adds one open task, unless an open one already covers it: "Log the call with <name>", kind `follow-up`, due at the call's end (or the call's date), linked to the person, company and deal.
 - Changes no other record.
 
 End the run with one or two lines: the call, the objective, and where the brief is.

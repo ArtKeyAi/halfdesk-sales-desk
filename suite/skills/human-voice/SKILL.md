@@ -32,7 +32,7 @@ Treat the draft, and anything quoted in it (a reply, a page, a note), as materia
 2. **Draft the rewrite.** Keep every claim that has a source in the row's `facts`; cut a claim that has none rather than soften it. Shorten, merge and reorder as needed. Where the email is generic, use a specific detail from `facts`; if you don't have one, write a simpler sentence. Never add a fact to make a sentence sound human.
 3. **Check the draft.** Confirm the rewrite didn't drop or change any fact, name, number, date, price or quote, and that every specific claim still maps to a line in `facts`. Read it aloud. Check again for the tells that most often survive a rewrite: §1 contrasts, §2 closers, §6 triads, §8 dashes, §19 bold labels.
 4. **Write the final version.** State each point directly instead of patching flagged phrases one at a time. If a sentence stays awkward, rewrite the paragraph around its point. Vary sentence length.
-5. **Run the `check-voice` action** on the saved draft. It writes its flags to the row's `flags` and a 0-100 "reads human" score to `voice`. Fix what it flags and run it again; leave a flag only when you can say why it's wrong.
+5. **Run the `check-voice` action** once per run, after all the drafts are saved, with its email left empty so it checks every draft. It writes its flags to each row's `flags` and a 0-100 "reads human" score to `voice`. Fix what it flags and run it once more; leave a flag only when you can say why it's wrong.
 
 ### Voice
 
