@@ -125,15 +125,15 @@ export function Reports() {
           empty="Every open deal is moving. Check pipeline flags the ones that stall."
           columns={[
             { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium">{text(row, 'name')}</span> },
-            { key: 'stage', title: 'Stage', width: '120px', value: (row) => stageLabel(text(row, 'stage')) },
+            { key: 'stage', title: 'Stage', width: '120px', value: (row) => stageLabel(text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },
             { key: 'amount', title: 'Amount', numeric: true, width: '120px', value: (row) => num(row, 'amount') ?? 0, render: (row) => money(num(row, 'amount'), currency) },
             { key: 'health', title: 'Health', width: '110px', value: (row) => text(row, 'health'), render: (row) => <Health row={row} /> },
-            { key: 'risk', title: 'Why', value: (row) => text(row, 'risk') },
+            { key: 'risk', title: 'Why', value: (row) => text(row, 'risk'), render: (row) => text(row, 'risk') },
             {
               key: 'actions',
               title: '',
               sortable: false,
-              sticky: true,
+              width: '104px',
               render: (row) => (
                 <WorkflowButton workflow="review-deal" inputs={{ deal: row.id }} size="sm" variant="ghost">
                   Review
@@ -160,7 +160,9 @@ function Documents() {
   return (
     <Section title="Documents" description="Forecasts, deal reviews, account briefs and call preps, newest first." actions={<WorkflowButton workflow="win-loss" size="sm">Win/loss review</WorkflowButton>}>
       <div className="flex flex-col gap-3">
-        <Segmented aria-label="Kind" value={kind} onValueChange={setKind} options={KINDS} />
+        <div className="flex">
+          <Segmented aria-label="Kind" value={kind} onValueChange={setKind} options={KINDS} />
+        </div>
         {files.error && <Notice tone="failed">{files.error}</Notice>}
         <Table<DashboardFile>
           rows={files.data ? rows : undefined}
@@ -178,7 +180,7 @@ function Documents() {
           columns={[
             { key: 'title', title: 'Document', value: name, render: (file) => <span className="font-medium">{name(file)}</span> },
             { key: 'kind', title: 'Kind', width: '130px', value: (file) => field(file, 'kind'), render: (file) => <span className="text-fg-secondary">{field(file, 'kind') || '–'}</span> },
-            { key: 'about', title: 'About', value: (file) => field(file, 'account') || field(file, 'deal') || field(file, 'person') },
+            { key: 'about', title: 'About', value: (file) => field(file, 'account') || field(file, 'deal') || field(file, 'person'), render: (file) => field(file, 'account') || field(file, 'deal') || field(file, 'person') },
             { key: 'date', title: 'Date', width: '120px', value: (file) => field(file, 'date') || new Date(file.modifiedAt).toISOString(), render: (file) => formatDay(field(file, 'date') || new Date(file.modifiedAt).toISOString().slice(0, 10)) },
           ]}
         />

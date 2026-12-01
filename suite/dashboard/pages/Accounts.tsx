@@ -84,13 +84,13 @@ export function Accounts() {
             { key: 'employees', title: 'People', numeric: true, width: '96px', value: (row) => num(row, 'employees') ?? -1, render: (row) => (num(row, 'employees') === null ? '–' : formatCount(num(row, 'employees') ?? 0)) },
             { key: 'tier', title: 'Fit', width: '72px', value: (row) => ({ A: 0, B: 1, C: 2 })[text(row, 'tier')] ?? 3, render: (row) => (text(row, 'tier') && text(row, 'tier') !== 'unscored' ? text(row, 'tier') : <span className="text-fg-tertiary">–</span>) },
             { key: 'open', title: 'Open pipeline', numeric: true, width: '140px', value: (row) => stats.get(row.id)?.open ?? 0, render: (row) => ((stats.get(row.id)?.open ?? 0) > 0 ? money(stats.get(row.id)?.open ?? 0, currency) : <span className="text-fg-tertiary">–</span>) },
-            { key: 'contacts', title: 'Contacts', numeric: true, width: '96px', value: (row) => stats.get(row.id)?.people ?? 0 },
+            { key: 'contacts', title: 'Contacts', numeric: true, width: '96px', value: (row) => stats.get(row.id)?.people ?? 0, render: (row) => stats.get(row.id)?.people ?? 0 },
             { key: 'touch', title: 'Last touch', width: '120px', value: (row) => stats.get(row.id)?.touch ?? '', render: (row) => <span className="text-fg-secondary">{formatRelative(stats.get(row.id)?.touch ?? '')}</span> },
             {
               key: 'actions',
               title: '',
               sortable: false,
-              sticky: true,
+              width: '140px',
               render: (row) => (
                 <WorkflowButton workflow="research-account" inputs={{ domain: row.id }} size="sm" variant="ghost">
                   {text(row, 'researched_at') ? 'Refresh brief' : 'Research'}

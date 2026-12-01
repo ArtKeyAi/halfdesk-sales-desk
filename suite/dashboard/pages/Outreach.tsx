@@ -55,17 +55,19 @@ export function Outreach() {
       }
     >
       <Waiting kinds={['send']} title="Waiting for your OK" description="Each email is checked again as it goes: do-not-contact, replies, opt-outs, the voice check and your daily cap." />
-      <Segmented<Tab>
-        aria-label="Show"
-        value={tab}
-        onValueChange={setTab}
-        options={[
-          { value: 'review', label: `To review${drafts.length ? ` ${drafts.length}` : ''}` },
-          { value: 'scheduled', label: `Scheduled${scheduled.length ? ` ${scheduled.length}` : ''}` },
-          { value: 'sent', label: 'Sent' },
-          { value: 'replies', label: `Replies${newReplies ? ` ${newReplies}` : ''}` },
-        ]}
-      />
+      <div className="flex">
+        <Segmented<Tab>
+          aria-label="Show"
+          value={tab}
+          onValueChange={setTab}
+          options={[
+            { value: 'review', label: `To review${drafts.length ? ` ${drafts.length}` : ''}` },
+            { value: 'scheduled', label: `Scheduled${scheduled.length ? ` ${scheduled.length}` : ''}` },
+            { value: 'sent', label: 'Sent' },
+            { value: 'replies', label: `Replies${newReplies ? ` ${newReplies}` : ''}` },
+          ]}
+        />
+      </div>
       {emails.error && <Notice tone="failed">{emails.error}</Notice>}
       {tab === 'review' && <Drafts rows={drafts} loading={emails.loading} />}
       {tab === 'scheduled' && <Scheduled rows={scheduled} />}
@@ -247,9 +249,9 @@ function Scheduled({ rows }: { rows: RecordRow[] }) {
       limit={50}
       onRowClick={(row) => text(row, 'person') && open({ kind: 'person', id: text(row, 'person') })}
       columns={[
-        { key: 'to', title: 'To', value: (row) => text(row, 'to') },
-        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject') },
-        { key: 'step', title: 'Email', numeric: true, width: '72px', value: (row) => num(row, 'step') ?? 1 },
+        { key: 'to', title: 'To', value: (row) => text(row, 'to'), render: (row) => text(row, 'to') },
+        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => text(row, 'subject') },
+        { key: 'step', title: 'Email', numeric: true, width: '72px', value: (row) => num(row, 'step') ?? 1, render: (row) => num(row, 'step') ?? 1 },
         {
           key: 'on',
           title: 'Sends',
@@ -262,7 +264,7 @@ function Scheduled({ rows }: { rows: RecordRow[] }) {
             </span>
           ),
         },
-        { key: 'actions', title: '', sortable: false, sticky: true, render: (row) => <Button size="sm" variant="ghost" onClick={(event) => { event.stopPropagation(); void save('emails', row.id, { status: 'draft' }); }}>Back to draft</Button> },
+        { key: 'actions', title: '', sortable: false, width: '136px', render: (row) => <Button size="sm" variant="ghost" onClick={(event) => { event.stopPropagation(); void save('emails', row.id, { status: 'draft' }); }}>Back to draft</Button> },
       ]}
     />
   );
@@ -280,8 +282,8 @@ function Sent({ rows }: { rows: RecordRow[] }) {
       limit={50}
       onRowClick={(row) => text(row, 'person') && open({ kind: 'person', id: text(row, 'person') })}
       columns={[
-        { key: 'to', title: 'To', value: (row) => text(row, 'to') },
-        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject') },
+        { key: 'to', title: 'To', value: (row) => text(row, 'to'), render: (row) => text(row, 'to') },
+        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => text(row, 'subject') },
         { key: 'sent', title: 'Sent', width: '130px', value: (row) => text(row, 'sent_at'), render: (row) => formatDay(text(row, 'sent_at')) },
         { key: 'status', title: 'Status', width: '120px', value: (row) => text(row, 'status'), render: (row) => <EmailStatus row={row} /> },
         { key: 'error', title: 'Problem', value: (row) => text(row, 'error'), render: (row) => <span className="text-fg-secondary">{text(row, 'error') || ''}</span> },

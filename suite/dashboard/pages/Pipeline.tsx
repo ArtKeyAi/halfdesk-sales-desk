@@ -94,7 +94,7 @@ function BoardSkeleton() {
   return (
     <div className="flex gap-3 overflow-hidden">
       {OPEN_STAGES.map((stage) => (
-        <div key={stage.value} className="flex shrink-0 flex-col gap-2 rounded-md border border-border bg-bg-subtle p-2" style={{ width: 264 }}>
+        <div key={stage.value} className="flex flex-col gap-2 rounded-md border border-border bg-bg-subtle p-2" style={{ flex: '1 0 0', minWidth: 196 }}>
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-20 w-full" />
           <Skeleton className="h-20 w-full" />
@@ -164,8 +164,8 @@ function Board({ rows, stages, currency, companyName }: { rows: RecordRow[]; sta
               key={stage.value}
               role="listitem"
               aria-label={`${stage.label}: ${column.length} ${column.length === 1 ? 'deal' : 'deals'}`}
-              className={`flex shrink-0 flex-col rounded-md border transition-colors duration-120 ${target ? 'border-border-strong bg-bg-muted' : 'border-border bg-bg-subtle'}`}
-              style={{ width: 264, minHeight: 320 }}
+              className={`flex flex-col rounded-md border transition-colors duration-120 ${target ? 'border-border-strong bg-bg-muted' : 'border-border bg-bg-subtle'}`}
+              style={{ flex: '1 0 0', minWidth: 196, maxWidth: 320, minHeight: 280 }}
               onDragOver={(event: DragEvent) => {
                 if (!dragging) return;
                 event.preventDefault();
@@ -305,12 +305,12 @@ function DealTable({ rows, currency, companyName }: { rows: RecordRow[]; currenc
       empty="No deals match."
       columns={[
         { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium">{text(row, 'name')}</span> },
-        { key: 'company', title: 'Company', value: (row) => companyName(text(row, 'company')) },
+        { key: 'company', title: 'Company', value: (row) => companyName(text(row, 'company')), render: (row) => companyName(text(row, 'company')) },
         { key: 'stage', title: 'Stage', width: '120px', value: (row) => STAGES.findIndex((s) => s.value === text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },
         { key: 'amount', title: 'Amount', numeric: true, width: '120px', value: (row) => num(row, 'amount') ?? -1, render: (row) => money(num(row, 'amount'), currency) },
         { key: 'close', title: 'Close date', width: '130px', value: (row) => text(row, 'close_date') || '9999', render: (row) => formatDay(text(row, 'close_date')) },
         { key: 'health', title: 'Health', width: '120px', value: (row) => text(row, 'health'), render: (row) => (isOpenDeal(row) ? <Health row={row} /> : '–') },
-        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step') },
+        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step'), render: (row) => text(row, 'next_step') },
       ]}
     />
   );

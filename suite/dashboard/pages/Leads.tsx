@@ -169,7 +169,7 @@ export function Leads() {
               key: 'actions',
               title: '',
               sortable: false,
-              sticky: true,
+              width: '156px',
               render: (row) =>
                 ['new', 'ready', 'nurture'].includes(text(row, 'status') || 'new') && text(row, 'email') ? (
                   <WorkflowButton workflow="write-outreach" collection="people" record={row} inputs={{ person: row.id }} size="sm" variant="ghost">

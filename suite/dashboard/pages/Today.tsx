@@ -55,6 +55,7 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
   const deals = useRows('deals');
   const tasks = useRows('tasks');
   const replies = useRows('replies');
+  const people = useRows('people');
   const { open } = useSheets();
   const { go } = usePages();
   const now = today();
@@ -180,7 +181,7 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
                   <li key={reply.id}>
                     <button type="button" className="flex w-full flex-col gap-0.5 py-2 text-left cursor-pointer hover:bg-bg-muted" onClick={() => (text(reply, 'person') ? open({ kind: 'person', id: text(reply, 'person') }) : go('outreach'))}>
                       <span className="flex items-center justify-between gap-2">
-                        <span className="truncate text-body text-fg font-medium">{text(reply, 'from')}</span>
+                        <span className="truncate text-body text-fg font-medium">{text(people.data?.find((row) => row.id === text(reply, 'person')), 'name') || text(reply, 'from')}</span>
                         <span className="shrink-0 text-caption text-fg-tertiary">{formatDay(text(reply, 'received_at'))}</span>
                       </span>
                       <span className="text-caption text-fg-secondary line-clamp-2">{text(reply, 'body') || text(reply, 'subject')}</span>

@@ -70,19 +70,21 @@ export function Playbook() {
         </WorkflowButton>
       }
     >
-      <Segmented<Part>
-        aria-label="Part"
-        value={part}
-        onValueChange={setPart}
-        options={[
-          { value: 'company', label: 'Company' },
-          { value: 'icp', label: 'Ideal customer' },
-          { value: 'value', label: 'Value and proof' },
-          { value: 'voice', label: 'Voice' },
-          { value: 'objections', label: 'Objections' },
-          { value: 'dnc', label: 'Do not contact' },
-        ]}
-      />
+      <div className="flex">
+        <Segmented<Part>
+          aria-label="Part"
+          value={part}
+          onValueChange={setPart}
+          options={[
+            { value: 'company', label: 'Company' },
+            { value: 'icp', label: 'Ideal customer' },
+            { value: 'value', label: 'Value and proof' },
+            { value: 'voice', label: 'Voice' },
+            { value: 'objections', label: 'Objections' },
+            { value: 'dnc', label: 'Do not contact' },
+          ]}
+        />
+      </div>
       {part === 'company' && <CompanyForm />}
       {part === 'dnc' && <DoNotContact />}
       {part !== 'company' && part !== 'dnc' && <DocEditor key={part} {...DOCS[part]} />}
@@ -245,15 +247,15 @@ function DoNotContact() {
         limit={50}
         empty="No one yet."
         columns={[
-          { key: 'value', title: 'Email or domain', value: (row) => row.id },
-          { key: 'kind', title: 'Kind', width: '100px', value: (row) => text(row, 'kind') },
-          { key: 'reason', title: 'Reason', value: (row) => text(row, 'reason') },
+          { key: 'value', title: 'Email or domain', value: (row) => row.id, render: (row) => row.id },
+          { key: 'kind', title: 'Kind', width: '100px', value: (row) => text(row, 'kind'), render: (row) => text(row, 'kind') },
+          { key: 'reason', title: 'Reason', value: (row) => text(row, 'reason'), render: (row) => text(row, 'reason') },
           { key: 'added', title: 'Added', width: '120px', value: (row) => text(row, 'added'), render: (row) => formatDay(text(row, 'added')) },
           {
             key: 'actions',
             title: '',
             sortable: false,
-            sticky: true,
+            width: '104px',
             render: (row) => (
               <Button size="sm" variant="ghost" onClick={() => setRemoving(row)}>
                 Remove
