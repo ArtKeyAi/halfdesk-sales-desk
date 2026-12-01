@@ -122,7 +122,7 @@ export function Leads() {
           title="No leads yet"
           action={
             <div className="flex gap-2">
-              <WorkflowButton workflow="find-leads" inputs={{ count: 10 }} variant="primary">
+              <WorkflowButton workflow="find-leads" inputs={{ count: 10 }}>
                 Find 10 leads
               </WorkflowButton>
               <Button onClick={() => setImporting(true)}>Import CSV</Button>

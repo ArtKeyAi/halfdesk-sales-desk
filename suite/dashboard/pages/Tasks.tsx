@@ -75,7 +75,7 @@ export function Tasks() {
       {tasks.loading ? (
         <Skeleton className="h-40 w-full" />
       ) : (tasks.data ?? []).length === 0 ? (
-        <EmptyState icon={ClipboardCheckIcon} title="No tasks yet" action={<Button variant="primary" onClick={() => setAdding(true)}>Add task</Button>}>
+        <EmptyState icon={ClipboardCheckIcon} title="No tasks yet" action={<Button onClick={() => setAdding(true)}>Add task</Button>}>
           Tasks come from call notes, reviews and Plan my day, or add your own.
         </EmptyState>
       ) : view === 'now' ? (

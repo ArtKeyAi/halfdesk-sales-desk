@@ -192,7 +192,7 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
             )}
           </Section>
           <Section title="Pipeline by stage">
-            <BarChart data={ready ? byStage : undefined} x="stage" y="amount" label="Open pipeline value by stage" format={(value) => moneyShort(value, currency)} height={180} empty="No open deals yet." />
+            <BarChart data={ready ? (pipeline > 0 ? byStage : []) : undefined} x="stage" y="amount" label="Open pipeline value by stage" format={(value) => moneyShort(value, currency)} height={180} empty="No open deals yet." />
           </Section>
         </div>
       </Grid>

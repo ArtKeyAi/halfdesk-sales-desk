@@ -20,6 +20,7 @@ import {
   Table,
   Textarea,
   WorkflowButton,
+  usePages,
   type RecordRow,
 } from '@dashagent/dashboard';
 import { useEffect, useMemo, useState } from 'react';
@@ -49,9 +50,15 @@ export function Outreach() {
       title="Outreach"
       description="Emails you write with the agents, in your voice. Review the drafts, schedule them, and nothing sends until you approve."
       actions={
-        <ActionButton name="send-email" variant="primary">
-          {due.length > 0 ? `Send ${due.length} due ${due.length === 1 ? 'email' : 'emails'}` : 'Send due emails'}
-        </ActionButton>
+        due.length > 0 ? (
+          <ActionButton name="send-email" variant="primary">
+            {`Send ${due.length} due ${due.length === 1 ? 'email' : 'emails'}`}
+          </ActionButton>
+        ) : (
+          <WorkflowButton workflow="write-outreach-batch" variant="primary">
+            Write for ready leads
+          </WorkflowButton>
+        )
       }
     >
       <Waiting kinds={['send']} title="Waiting for your OK" description="Each email is checked again as it goes: do-not-contact, replies, opt-outs, the voice check and your daily cap." />
@@ -81,6 +88,7 @@ const orderEmails = (a: RecordRow, b: RecordRow) => text(a, 'person').localeComp
 
 function Drafts({ rows, loading }: { rows: RecordRow[]; loading: boolean }) {
   const people = useRows('people');
+  const { go } = usePages();
   const [selected, setSelected] = useState<string | null>(null);
   const sorted = useMemo(() => [...rows].sort(orderEmails), [rows]);
   const current = sorted.find((row) => row.id === selected) ?? sorted[0];
@@ -89,7 +97,7 @@ function Drafts({ rows, loading }: { rows: RecordRow[]; loading: boolean }) {
   if (loading) return <Skeleton className="h-64 w-full" />;
   if (sorted.length === 0) {
     return (
-      <EmptyState icon={MailIcon} title="No drafts to review" action={<WorkflowButton workflow="write-outreach-batch" variant="primary">Write for ready leads</WorkflowButton>}>
+      <EmptyState icon={MailIcon} title="No drafts to review" action={<Button onClick={() => go('leads')}>Go to leads</Button>}>
         Drafts land here when the agents write a sequence. Start one from a lead, or write for every lead marked ready.
       </EmptyState>
     );

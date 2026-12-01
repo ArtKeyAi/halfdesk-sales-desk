@@ -63,7 +63,7 @@ export function Accounts() {
         <SearchInput value={query} onChange={setQuery} placeholder="Search companies, domains, industries" />
       </Toolbar>
       {!companies.loading && (companies.data ?? []).length === 0 ? (
-        <EmptyState icon={BriefcaseIcon} title="No accounts yet" action={<WorkflowButton workflow="find-leads" inputs={{ count: 10 }} variant="primary">Find leads</WorkflowButton>}>
+        <EmptyState icon={BriefcaseIcon} title="No accounts yet" action={<WorkflowButton workflow="find-leads" inputs={{ count: 10 }}>Find leads</WorkflowButton>}>
           Companies arrive with your leads: found on public pages, imported from a list, or added with a deal.
         </EmptyState>
       ) : (

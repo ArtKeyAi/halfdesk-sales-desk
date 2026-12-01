@@ -77,7 +77,7 @@ export function Pipeline() {
       {deals.loading ? (
         <BoardSkeleton />
       ) : (deals.data ?? []).length === 0 ? (
-        <EmptyState icon={LayersIcon} title="No deals yet" action={<Button variant="primary" onClick={() => setAdding(true)}>Add deal</Button>}>
+        <EmptyState icon={LayersIcon} title="No deals yet" action={<Button onClick={() => setAdding(true)}>Add deal</Button>}>
           A deal is an opportunity with a company: its amount, its stage and the next step. Add one, or move a lead here once it's real.
         </EmptyState>
       ) : view === 'board' ? (

@@ -83,7 +83,7 @@ export function Reports() {
         <Metric label="Won this quarter" value={ready ? money(won, currency) : '–'} hint={target ? `${Math.round((won / target) * 100)}% of ${moneyShort(target, currency)}` : 'No target set'} />
         <Metric label="Commit" value={ready ? money(commit, currency) : '–'} hint="Open deals you marked commit" />
         <Metric label="Best case" value={ready ? money(best, currency) : '–'} hint="Commit plus best case" />
-        <Metric label="Open pipeline" value={ready ? money(pipelineQ, currency) : '–'} hint={target && target > won ? `${(pipelineQ / (target - won)).toFixed(1)}× what's left to target` : 'Every open deal not omitted'} />
+        <Metric label="Open pipeline" value={ready ? money(pipelineQ, currency) : '–'} hint={pipelineQ === 0 ? 'No open deals yet' : target && target > won ? `${(pipelineQ / (target - won)).toFixed(1)}× what's left to target` : 'Every open deal not omitted'} />
       </Metrics>
 
       <Grid columns={2} gap={8}>
@@ -104,7 +104,7 @@ export function Reports() {
           />
         </Section>
         <Section title="Open pipeline by stage">
-          <BarChart data={ready ? byStage : undefined} x="stage" y="amount" format={(value) => moneyShort(value, currency)} label="Open pipeline value by stage" empty="No open deals." height={220} />
+          <BarChart data={ready ? (pipelineQ > 0 ? byStage : []) : undefined} x="stage" y="amount" format={(value) => moneyShort(value, currency)} label="Open pipeline value by stage" empty="No open deals." height={220} />
         </Section>
       </Grid>
 
