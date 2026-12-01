@@ -38,3 +38,15 @@
 13. **Fourteen of Anthropic's 36 sales skills.** AUTHORING asks for a home for every user-facing skill; the 14 cover the
     product's scope (prospecting, research, outreach, pipeline, forecast). The rest (renewals, team views, expansion,
     assets) fit a larger team and are left out.
+14. **THIRD_PARTY.md and `third_party/` ship inside `suite/`.** The orchestrator's note put them at the top, but MIT
+    and Apache-2.0 require the notices to travel with the copied code, and only `suite/` goes into the `.dsuite`. The
+    top-level README points to them.
+15. **The writer puts the opt-out line in the email; `send-email` adds the postal address,** and an opt-out line only
+    when the body has none, so an email never carries two.
+16. **One set of forecast maths everywhere** (the forecast skill, `check-pipeline`, the Reports page): commit is open
+    deals marked commit, best case is commit plus best case, pipeline is every open deal not omitted, won is this
+    quarter's. Default odds by stage: lead 10, discovery 20, demo 40, proposal 50, negotiation 70.
+17. **Out of office stops the sequence** (as sort-replies says) rather than pausing it, and the return date goes in the
+    suggested next step. Simpler and safer: nothing restarts on its own.
+18. **Schedules for actions go through small workflows** (`send-due`, and the pipeline check inside `plan-my-day`),
+    because the SDK's `proposeSchedule` takes only workflow targets (App issue 1 in STATUS.md).
