@@ -78,7 +78,7 @@ export function TaskRows({ tasks, action, empty }: { tasks: RecordRow[]; action?
           <li key={task.id} className="flex items-center gap-3 py-2 starting:opacity-0 transition-opacity duration-180" style={{ minHeight: 40 }}>
             <TaskCheck task={task} />
             <span className="flex min-w-0 flex-1 flex-col">
-              <span className={`truncate text-body ${done ? 'text-fg-tertiary' : 'text-fg'}`} title={text(task, 'title')} style={done ? { textDecoration: 'line-through' } : undefined}>
+              <span dir="auto" className={`truncate text-body ${done ? 'text-fg-tertiary' : 'text-fg'}`} title={text(task, 'title')} style={done ? { textDecoration: 'line-through' } : undefined}>
                 {text(task, 'title')}
               </span>
               <span className="flex min-w-0 items-center gap-2">

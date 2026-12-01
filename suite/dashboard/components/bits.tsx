@@ -59,13 +59,14 @@ export function AddressStatus({ row }: { row: RecordRow }) {
 }
 
 /** Two lines in a table cell: the name in body, a caption under it. */
-export function TwoLine({ title, caption, lead }: { title: ReactNode; caption?: ReactNode; lead?: ReactNode }) {
+export function TwoLine({ title, caption, lead, max = 260 }: { title: ReactNode; caption?: ReactNode; lead?: ReactNode; max?: number }) {
+  const tip = (node: ReactNode) => (typeof node === 'string' ? node : undefined);
   return (
-    <span className="flex min-w-0 items-center gap-3">
+    <span className="flex min-w-0 items-center gap-3" style={{ maxWidth: max }}>
       {lead}
       <span className="flex min-w-0 flex-col">
-        <span className="truncate text-fg font-medium">{title}</span>
-        {caption ? <span className="truncate text-caption text-fg-tertiary">{caption}</span> : null}
+        <span dir="auto" className="truncate text-fg font-medium" title={tip(title)}>{title}</span>
+        {caption ? <span dir="auto" className="truncate text-caption text-fg-tertiary" title={tip(caption)}>{caption}</span> : null}
       </span>
     </span>
   );

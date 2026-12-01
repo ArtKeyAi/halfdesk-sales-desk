@@ -117,10 +117,10 @@ function Drafts({ rows, loading }: { rows: RecordRow[]; loading: boolean }) {
                 className={`flex w-full flex-col gap-0.5 px-3 py-2 text-left cursor-pointer transition-colors duration-120 ${active ? 'bg-bg-emphasis' : 'hover:bg-bg-muted'}`}
               >
                 <span className="flex items-center justify-between gap-2">
-                  <span className="truncate text-body text-fg font-medium">{name(row)}</span>
+                  <span dir="auto" className="truncate text-body text-fg font-medium">{name(row)}</span>
                   <span className="shrink-0 text-caption text-fg-tertiary tabular-nums">Email {text(row, 'step') || 1}</span>
                 </span>
-                <span className="truncate text-caption text-fg-secondary">{text(row, 'subject') || '(no subject)'}</span>
+                <span dir="auto" className="truncate text-caption text-fg-secondary">{text(row, 'subject') || '(no subject)'}</span>
                 {flags && <span className="truncate text-caption text-fg-tertiary">Voice: {flags}</span>}
               </button>
             </li>
@@ -342,7 +342,7 @@ function Replies() {
                     </span>
                     <span className="shrink-0 text-caption text-fg-tertiary">{formatDay(text(row, 'received_at'))}</span>
                   </span>
-                  <span className="truncate text-caption text-fg-secondary">{text(row, 'body') || text(row, 'subject')}</span>
+                  <span dir="auto" className="truncate text-caption text-fg-secondary">{text(row, 'body') || text(row, 'subject')}</span>
                 </button>
               </li>
             ))}
@@ -357,7 +357,7 @@ function Replies() {
                 <span>From {text(current, 'from')}</span>
                 <span>{formatDay(text(current, 'received_at'))}</span>
               </div>
-              <p className="whitespace-pre-wrap rounded-md border border-border bg-bg-subtle p-4 text-body text-fg">{text(current, 'body')}</p>
+              <p dir="auto" className="whitespace-pre-wrap rounded-md border border-border bg-bg-subtle p-4 text-body text-fg">{text(current, 'body')}</p>
               {text(current, 'suggested') && (
                 <div className="flex flex-col gap-1">
                   <span className="text-label text-fg-secondary">Suggested next step</span>

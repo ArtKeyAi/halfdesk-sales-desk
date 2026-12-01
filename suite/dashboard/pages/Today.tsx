@@ -20,7 +20,7 @@ import { useMemo } from 'react';
 import { Onboarding } from '../components/Onboarding';
 import { useSheets } from '../components/Sheets';
 import { TaskRows } from '../components/TaskList';
-import { daysBetween, formatDay, formatTime, isOpenDeal, money, moneyShort, num, OPEN_STAGES, probabilityOf, PROFILE_PATH, quarterOf, text, today, useProfile, useRows } from '../lib/data';
+import { daysBetween, formatDay, formatTime, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, probabilityOf, PROFILE_PATH, quarterOf, text, today, useProfile, useRows } from '../lib/data';
 
 const loading = <Skeleton className="h-7 w-20" />;
 
@@ -97,11 +97,11 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
       }
     >
       <Metrics>
-        <Metric label="Open pipeline" value={ready ? money(pipeline, currency) : loading} hint={ready ? `${formatCount(open_.length)} open ${open_.length === 1 ? 'deal' : 'deals'}` : ' '} />
-        <Metric label="Weighted forecast" value={ready ? money(Math.round(weighted), currency) : loading} hint="Closing this quarter, by odds" />
+        <Metric label="Open pipeline" value={ready ? <span title={money(pipeline, currency)}>{moneyFit(pipeline, currency)}</span> : loading} hint={ready ? `${formatCount(open_.length)} open ${open_.length === 1 ? 'deal' : 'deals'}` : ' '} />
+        <Metric label="Weighted forecast" value={ready ? moneyFit(Math.round(weighted), currency) : loading} hint="Closing this quarter, by odds" />
         <Metric
           label="Won this quarter"
-          value={ready ? money(won, currency) : loading}
+          value={ready ? moneyFit(won, currency) : loading}
           hint={target ? `${Math.round((won / target) * 100)}% of ${moneyShort(target, currency)} target` : 'Set a target in Playbook'}
         />
         <Metric
@@ -181,10 +181,10 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
                   <li key={reply.id}>
                     <button type="button" className="flex w-full flex-col gap-0.5 py-2 text-left cursor-pointer hover:bg-bg-muted" onClick={() => (text(reply, 'person') ? open({ kind: 'person', id: text(reply, 'person') }) : go('outreach'))}>
                       <span className="flex items-center justify-between gap-2">
-                        <span className="truncate text-body text-fg font-medium">{text(people.data?.find((row) => row.id === text(reply, 'person')), 'name') || text(reply, 'from')}</span>
+                        <span dir="auto" className="truncate text-body text-fg font-medium">{text(people.data?.find((row) => row.id === text(reply, 'person')), 'name') || text(reply, 'from')}</span>
                         <span className="shrink-0 text-caption text-fg-tertiary">{formatDay(text(reply, 'received_at'))}</span>
                       </span>
-                      <span className="text-caption text-fg-secondary line-clamp-2">{text(reply, 'body') || text(reply, 'subject')}</span>
+                      <span dir="auto" className="text-caption text-fg-secondary line-clamp-2">{text(reply, 'body') || text(reply, 'subject')}</span>
                     </button>
                   </li>
                 ))}
@@ -206,12 +206,12 @@ function DealLine({ deal, currency, onOpen }: { deal: RecordRow; currency: strin
       <button type="button" className="flex w-full items-center gap-3 py-2 text-left cursor-pointer hover:bg-bg-muted" onClick={onOpen}>
         <StatusDot tone={text(deal, 'health') === 'at risk' ? 'failed' : 'waiting'} />
         <span className="flex min-w-0 flex-1 flex-col">
-          <span className="truncate text-body text-fg">{text(deal, 'name')}</span>
+          <span dir="auto" className="truncate text-body text-fg">{text(deal, 'name')}</span>
           <span className="truncate text-caption text-fg-tertiary" title={text(deal, 'risk')}>
             {text(deal, 'risk') || text(deal, 'next_step') || 'No next step'}
           </span>
         </span>
-        <span className="shrink-0 text-body tabular-nums">{money(num(deal, 'amount'), currency)}</span>
+        <span className="shrink-0 text-body tabular-nums">{moneyFit(num(deal, 'amount'), currency)}</span>
       </button>
     </li>
   );

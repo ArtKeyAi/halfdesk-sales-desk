@@ -64,7 +64,7 @@ export function formatTime(value: string): string {
 export function formatDay(value: string): string {
   if (!value) return '–';
   const date = parseDate(value);
-  if (!date) return value;
+  if (!date) return '–';
   const diff = daysBetween(today(), value);
   if (Math.abs(diff) <= 1) {
     const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
@@ -78,7 +78,7 @@ export function formatDay(value: string): string {
 
 /** "3 days ago", "in 2 weeks": for last touch and due dates. */
 export function formatRelative(value: string): string {
-  if (!value) return '–';
+  if (!value || !parseDate(value)) return '–';
   const diff = daysBetween(today(), value);
   const rtf = new Intl.RelativeTimeFormat(undefined, { numeric: 'auto' });
   if (Math.abs(diff) < 14) return rtf.format(diff, 'day');
@@ -134,6 +134,12 @@ export function initials(name: string): string {
 export function money(amount: number | null | undefined, currency: string): string {
   if (amount === null || amount === undefined) return '–';
   return formatMoney(amount, currency);
+}
+
+/** Money that fits a figure: exact up to ten million, compact beyond (the exact amount belongs in a title). */
+export function moneyFit(amount: number | null | undefined, currency: string): string {
+  if (amount === null || amount === undefined) return '–';
+  return Math.abs(amount) >= 10_000_000 ? moneyShort(amount, currency) : formatMoney(amount, currency);
 }
 
 /** Compact money for tight places: "$48K", "$1.2M". */

@@ -18,7 +18,7 @@ import { AddDealDialog } from '../components/AddDeal';
 import { Health } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { getDealsByStage, moveDealLocal, type DealsByStage } from '../lib/board';
-import { daysBetween, formatDay, isOpenDeal, money, moneyShort, num, OPEN_STAGES, STAGES, stageLabel, text, today, useProfile, useRows } from '../lib/data';
+import { daysBetween, formatDay, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, STAGES, stageLabel, text, today, useProfile, useRows } from '../lib/data';
 import { setDealStage } from '../lib/mutations';
 import { CloseDealDialog } from '../components/CloseDeal';
 
@@ -52,7 +52,7 @@ export function Pipeline() {
   return (
     <Page
       title="Pipeline"
-      description={deals.data ? `${open.length.toLocaleString()} open ${open.length === 1 ? 'deal' : 'deals'} worth ${money(total, currency)}.` : 'Every deal, by stage.'}
+      description={deals.data ? `${open.length.toLocaleString()} open ${open.length === 1 ? 'deal' : 'deals'} worth ${moneyFit(total, currency)}.` : 'Every deal, by stage.'}
       actions={
         <Button variant="primary" onClick={() => setAdding(true)}>
           Add deal
@@ -267,16 +267,16 @@ function DealCard({
       className={`flex w-full flex-col gap-2 rounded-md border p-3 text-left cursor-pointer transition-opacity duration-120 starting:opacity-0 ${selected ? 'border-border-strong bg-bg-emphasis' : 'border-border bg-bg hover:bg-bg-muted'} ${dragging || moving ? 'opacity-50' : 'opacity-100'}`}
     >
       <span className="flex items-start justify-between gap-2">
-        <span className="min-w-0 text-body font-medium text-fg line-clamp-2" title={text(deal, 'name')}>
+        <span dir="auto" className="min-w-0 text-body font-medium text-fg line-clamp-2" title={text(deal, 'name')}>
           {text(deal, 'name')}
         </span>
         <span className="shrink-0 text-body tabular-nums text-fg">{num(deal, 'amount') === null ? '–' : moneyShort(num(deal, 'amount') ?? 0, currency)}</span>
       </span>
-      <span className="truncate text-caption text-fg-secondary" title={company}>
+      <span dir="auto" className="truncate text-caption text-fg-secondary" title={company}>
         {company || 'No company'}
       </span>
       {text(deal, 'next_step') && (
-        <span className="text-caption text-fg-tertiary line-clamp-2" title={text(deal, 'next_step')}>
+        <span dir="auto" className="text-caption text-fg-tertiary line-clamp-2" title={text(deal, 'next_step')}>
           {text(deal, 'next_step')}
         </span>
       )}

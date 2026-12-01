@@ -20,7 +20,7 @@ import {
 import { useMemo, useState } from 'react';
 import { Health } from '../components/bits';
 import { useSheets } from '../components/Sheets';
-import { formatDay, isOpenDeal, money, moneyShort, num, OPEN_STAGES, quarterOf, stageLabel, text, today, useProfile, useRows } from '../lib/data';
+import { formatDay, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, quarterOf, stageLabel, text, today, useProfile, useRows } from '../lib/data';
 
 const KINDS = [
   { value: 'all', label: 'All' },
@@ -80,10 +80,10 @@ export function Reports() {
     >
       {deals.error && <Notice tone="failed">{deals.error}</Notice>}
       <Metrics>
-        <Metric label="Won this quarter" value={ready ? money(won, currency) : '–'} hint={target ? `${Math.round((won / target) * 100)}% of ${moneyShort(target, currency)}` : 'No target set'} />
-        <Metric label="Commit" value={ready ? money(commit, currency) : '–'} hint="Open deals you marked commit" />
-        <Metric label="Best case" value={ready ? money(best, currency) : '–'} hint="Commit plus best case" />
-        <Metric label="Open pipeline" value={ready ? money(pipelineQ, currency) : '–'} hint={pipelineQ === 0 ? 'No open deals yet' : target && target > won ? `${(pipelineQ / (target - won)).toFixed(1)}× what's left to target` : 'Every open deal not omitted'} />
+        <Metric label="Won this quarter" value={ready ? moneyFit(won, currency) : '–'} hint={target ? `${Math.round((won / target) * 100)}% of ${moneyShort(target, currency)}` : 'No target set'} />
+        <Metric label="Commit" value={ready ? moneyFit(commit, currency) : '–'} hint="Open deals you marked commit" />
+        <Metric label="Best case" value={ready ? moneyFit(best, currency) : '–'} hint="Commit plus best case" />
+        <Metric label="Open pipeline" value={ready ? moneyFit(pipelineQ, currency) : '–'} hint={pipelineQ === 0 ? 'No open deals yet' : target && target > won ? `${(pipelineQ / (target - won)).toFixed(1)}× what's left to target` : 'Every open deal not omitted'} />
       </Metrics>
 
       <Grid columns={2} gap={8}>
