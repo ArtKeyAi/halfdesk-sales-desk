@@ -512,9 +512,16 @@ workflows:
     title: Plan my day
     description: Today's meetings, deals closing soon, replies waiting and the top things to do, as tasks and a short brief.
     instructions: >-
-      Use the daily-briefing skill. Write reports/daily/<date>.md with frontmatter (title, kind: daily brief, date), and
+      Run the check-pipeline action first. Then use the daily-briefing skill. Write reports/daily/<date>.md with frontmatter (title, kind: daily brief, date), and
       add up to five tasks for today that aren't in tasks yet.
     agents: [analyst]
+  send-due:
+    title: Send due emails
+    description: Sends the scheduled emails that are due today, after your approval. For schedules; the Send due emails button does the same at once.
+    instructions: >-
+      Run the send-email action once, with no id, so it sends every scheduled email that is due. It waits for the
+      user's approval. Then reply with how many were sent and how many were refused, and why.
+    maxTurns: 5
   sync-crm:
     title: Sync with your CRM
     description: Two-way sync of people, companies and deals with HubSpot or Pipedrive, through the crm server.

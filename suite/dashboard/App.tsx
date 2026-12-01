@@ -1,52 +1,76 @@
 import {
+  ActivityIcon,
+  BookIcon,
+  BriefcaseIcon,
+  ChartIcon,
+  ClipboardCheckIcon,
   HomeIcon,
-  Page,
+  LayersIcon,
+  MailIcon,
   Pages,
-  Parameters,
   RunPanel,
-  Schedules,
-  Section,
   SettingsIcon,
   StatusDot,
   useApprovals,
-  useSuite,
+  UsersIcon,
   type PageEntry,
 } from '@dashagent/dashboard';
-import { Home } from './pages/Home';
+import { SheetsProvider } from './components/Sheets';
+import { useProfile } from './lib/data';
+import { Accounts } from './pages/Accounts';
+import { Activity } from './pages/Activity';
+import { Leads } from './pages/Leads';
+import { Outreach } from './pages/Outreach';
+import { Pipeline } from './pages/Pipeline';
+import { Playbook } from './pages/Playbook';
+import { Reports } from './pages/Reports';
+import { Settings } from './pages/Settings';
+import { Tasks } from './pages/Tasks';
+import { Today } from './pages/Today';
 
-/** How the work is done and when it runs on its own: the parameters (when the suite has some) and the schedules. */
-function Settings() {
-  const hasParameters = (useSuite().data?.parameters.length ?? 0) > 0;
-  return (
-    <Page title="Settings" description="How the work is done, and when it runs on its own.">
-      {hasParameters && (
-        <Section title="Preferences" description="Saving updates the instructions to match, as one change you can undo.">
-          <Parameters />
-        </Section>
-      )}
-      <Section title="Schedules" description="The app runs these on its own, once you turn them on there.">
-        <Schedules />
-      </Section>
-    </Page>
-  );
-}
+/** The stages of each run, in the desk's words, as the run panel shows them. */
+const LABELS: Record<string, string> = {
+  prospector: 'Finding leads',
+  researcher: 'Researching',
+  writer: 'Writing the emails',
+  analyst: 'Analysing',
+  'import-leads': 'Importing the list',
+  'enrich-leads': 'Reading company websites',
+  'find-duplicates': 'Looking for duplicates',
+  'merge-duplicates': 'Merging duplicates',
+  'check-voice': 'Checking the voice',
+  'send-email': 'Sending',
+  'find-email': 'Looking up the email',
+  'check-pipeline': 'Checking the pipeline',
+  'load-samples': 'Adding sample data',
+  'clear-samples': 'Removing sample data',
+  'export-csv': 'Exporting',
+};
 
-/**
- * The dashboard's entry: the pages in a sidebar, the product's name on top, and the run panel over every page. Add a
- * page with a file under pages/ and an entry in `pages` below. Imports: only react, @dashagent/dashboard and files
- * under dashboard/.
- */
 export default function App() {
-  const suite = useSuite();
-  const waiting = (useApprovals().data?.length ?? 0) > 0;
+  const { profile } = useProfile();
+  const approvals = useApprovals().data ?? [];
+  const waitingKinds = new Set(approvals.flatMap((item) => (item.type === 'gate' ? [item.gate.spec.kind] : [])));
+  const otherWaiting = approvals.some((item) => item.type !== 'gate' || !['send', 'money', 'delete'].includes(item.gate.spec.kind));
+  const dot = <StatusDot tone="waiting" />;
+
   const pages: PageEntry[] = [
-    { id: 'home', title: 'Pipeline', icon: <HomeIcon />, content: <Home />, badge: waiting ? <StatusDot tone="waiting" /> : undefined },
-    { id: 'settings', title: 'Settings', icon: <SettingsIcon />, group: 'secondary', content: <Settings /> },
+    { id: 'today', title: 'Today', icon: <HomeIcon />, content: <Today /> },
+    { id: 'leads', title: 'Leads', icon: <UsersIcon />, content: <Leads />, badge: waitingKinds.has('money') ? dot : undefined },
+    { id: 'outreach', title: 'Outreach', icon: <MailIcon />, content: <Outreach />, badge: waitingKinds.has('send') ? dot : undefined },
+    { id: 'pipeline', title: 'Pipeline', icon: <LayersIcon />, content: <Pipeline /> },
+    { id: 'accounts', title: 'Accounts', icon: <BriefcaseIcon />, content: <Accounts /> },
+    { id: 'tasks', title: 'Tasks', icon: <ClipboardCheckIcon />, content: <Tasks /> },
+    { id: 'reports', title: 'Reports', icon: <ChartIcon />, content: <Reports /> },
+    { id: 'playbook', title: 'Playbook', icon: <BookIcon />, group: 'secondary', content: <Playbook /> },
+    { id: 'settings', title: 'Settings', icon: <SettingsIcon />, group: 'secondary', content: <Settings />, badge: waitingKinds.has('delete') ? dot : undefined },
+    { id: 'activity', title: 'Activity', icon: <ActivityIcon />, group: 'secondary', content: <Activity />, badge: otherWaiting ? dot : undefined },
   ];
+
   return (
-    <>
-      <Pages layout="sidebar" header={{ title: suite.data?.name ?? '' }} pages={pages} />
-      <RunPanel labels={{ 'score-leads': 'Scoring the leads', 'send-follow-up': 'Writing the follow-up' }} />
-    </>
+    <SheetsProvider>
+      <Pages layout="sidebar" header={{ title: 'Sales Desk', ...(profile?.company ? { subtitle: profile.company } : {}) }} pages={pages} />
+      <RunPanel labels={LABELS} />
+    </SheetsProvider>
   );
 }
