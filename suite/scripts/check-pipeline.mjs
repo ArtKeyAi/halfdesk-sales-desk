@@ -47,9 +47,7 @@ for (const deal of open) {
   const health = flags.length >= 2 || closePassed ? 'at risk' : flags.length === 1 ? 'watch' : 'on track';
   if (health === 'at risk') atRisk += 1;
   if (health === 'watch') watch += 1;
-  const fields = { risk: flags.join('; '), health };
-  if (last && last !== dayOf(deal.last_activity)) fields.last_activity = last;
-  changes.set('deals', deal.id, fields);
+  changes.set('deals', deal.id, { risk: flags.join('; '), health });
   report.push({ id: deal.id, name: deal.name, stage: deal.stage, health, flags, daysInStage: inStage, daysSinceActivity: since });
 }
 

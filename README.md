@@ -1,20 +1,20 @@
-# Sd template
+# Sales Desk (developer project)
 
-An AI Suite for Dashagent, the desktop app that runs suites on your own agents. It keeps a small sales pipeline, qualifies new leads, scores
-them and drafts follow-ups that wait for your approval. Replace this paragraph with what your suite does.
+The source of **Sales Desk**, an AI Suite for Dashagent: a CRM with prospecting and outreach, where agents do the
+legwork and nothing is sent without your OK. What it does, its setup, keys and costs: [`suite/README.md`](suite/README.md).
 
-The suite is in `suite/`. Everything at the top (this file, `AGENTS.md`, `package.json`) is for building it.
-
-## Three commands
+The suite is in `suite/`. Everything at the top is for building it: `PLAN.md` (the product and the tasks),
+`DECISIONS.md`, `STATUS.md`, `AGENTS.md` (for a coding agent), `tools/` and `test/` (dev-only, not shipped).
 
 ```sh
 npm install                  # once: installs the dashagent CLI
 npx dashagent validate       # checks the suite the way the app will
-npx dashagent dev            # the dashboard on a local page, live, on sample data
+npx dashagent dev            # the dashboard on a local page, live, on sample data (--data empty | worst)
+npx dashagent pack           # writes the .dsuite
 ```
 
-Then `npx dashagent open` opens it in the Dashagent app with developer mode, and `npx dashagent pack` writes a
-`.dsuite` file you can share. `npx dashagent docs` prints all the docs.
+- `node tools/make-demo.mjs` regenerates the demo data in `suite/data/`, dated around today.
+- `node test/smtp-sink.mjs` is a fake SMTP server on 127.0.0.1:9631 for testing the send action;
+  `node test/fake-site.mjs` serves a fake company website on 127.0.0.1:9634 for enrichment.
 
-Building it with a coding agent (Claude Code, Codex, OpenCode, Antigravity)? Ask it for what you want: `AGENTS.md`
-and the `dashagent-suite` skill teach it the rest.
+Third-party code and licences: `suite/THIRD_PARTY.md` and `suite/third_party/`.
