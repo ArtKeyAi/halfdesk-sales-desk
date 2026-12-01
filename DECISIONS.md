@@ -1,0 +1,40 @@
+# Decisions
+
+*Made by the Sales Desk session without asking, as `SUITE-RULES.md` says. Newest last.*
+
+1. **Onboarding lives in the dashboard, not in `setup:`.** A dashboard can't read setup answers, and a required setup
+   field would block the first run. The profile goes to `data/profile.json` and `data/playbook/*.md`, which the
+   dashboard and every agent read, and which `pack` leaves out (it's the user's own). Same choice as SEO Studio.
+2. **Every key and MCP server is optional.** The desk works on local data and free public sources. Keys unlock
+   sending (SMTP or Resend) and a paid email finder (Hunter); MCP servers unlock reply reading, CRM sync and calendar.
+3. **One send action owns the mail keys.** A key has one owner, so `send-email` sends one email or every due one. Its
+   gate is the only way mail leaves. Do-not-contact, opt-outs, replies, bad addresses, failed voice checks and the
+   daily cap are refused in the script's code, not left to a prompt.
+4. **Sequences never send on their own.** A sequence is draft rows in `emails`. Approving a draft schedules it; the
+   gated send action sends what's due. A schedule may run the send action, and it still waits at its gate unless the
+   user chose "Approve all future runs" in the app.
+5. **No IMAP.** A key that reads the mailbox would reach every agent (only gated actions reserve keys), and an app
+   password usually sends mail too. Replies come from a mailbox MCP server the user connects (its send and delete
+   tools gated), or are logged by hand in Outreach.
+6. **Email by SMTP with vendored nodemailer v9.1.1** (MIT-0, the last plain-JS release; v10 ships TypeScript built to
+   `dist/`), or Resend's HTTPS API. The same choice as SEO Studio, so the two suites behave alike.
+7. **Free enrichment means public pages only:** the company's own site (a few pages, a timeout, a plain user agent),
+   DNS MX records and two domain lists. A guessed address is marked `guessed`, never `valid`. No scraping of LinkedIn
+   or search engines (their terms forbid it). Paid lookups are one optional action behind a money gate.
+8. **"Never invented facts" is enforced twice:** each email row keeps `facts` (the source of every specific claim),
+   and the `write-outreach` instructions refuse a claim without one. The voice check flags the usual AI tells.
+9. **The humanizer's examples are replaced.** The skill is MIT, but some of its example sentences are quoted from
+   Wikipedia's "Signs of AI writing" (CC BY-SA, not on the allowed list; found by an 8-word overlap check against the
+   page's source). The patterns and the method are kept; the examples are my own sales emails.
+10. **Deleting from the UI is the user's own click** (a deal, a task, a do-not-contact entry), with a confirm, and is
+    kept in the row's history. Deleting in bulk (merging duplicates, clearing sample rows) is an action behind a
+    `delete` gate.
+11. **Sample data ships as a fixture, not as data.** `pack` leaves out `data/`, so a new install starts on the
+    onboarding. "Explore with sample data" runs `load-samples`, which dates the rows around today and marks them
+    `sample`; `clear-samples` removes them behind a delete gate. `data/` in the project holds the same rows for `dev`.
+12. **People are keyed by id, not by email.** Leads found on public pages often have no email yet. The id is the
+    lowercased email when there is one, else `name@domain`; import and enrichment compute it the same way, so an upsert
+    dedupes.
+13. **Fourteen of Anthropic's 36 sales skills.** AUTHORING asks for a home for every user-facing skill; the 14 cover the
+    product's scope (prospecting, research, outreach, pipeline, forecast). The rest (renewals, team views, expansion,
+    assets) fit a larger team and are left out.
