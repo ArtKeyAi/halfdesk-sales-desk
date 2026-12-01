@@ -13,6 +13,8 @@ import {
 } from './lib/records.mjs';
 
 const OPT_OUT = "If this isn't relevant, reply 'no thanks' and I won't email again.";
+/** A body that already says how to opt out (the writer usually adds its own line): no second one is added. */
+const OPTED_OUT_LINE = /no,? thanks|won['’]?t (?:email|write|follow up|reach out|contact)|will not (?:email|write|follow up)|not relevant|isn['’]?t relevant|unsubscribe|opt[- ]?out|stop (?:emailing|writing)|take you off|off (?:my|the|our) list|rather not hear/i;
 const MIN_VOICE = 60;
 const GAP_HOURS = 20;
 
@@ -105,7 +107,7 @@ async function main() {
         refuse(email, `${person.name} is disqualified.`);
         continue;
       }
-      if ((status === 'replied' || status === 'meeting') && email.sequence !== 'reply') {
+      if ((status === 'replied' || status === 'meeting') && !conversation(email)) {
         stop(email, `${person.name} already replied, so the sequence stops. Answer them yourself, or as a "reply" email.`);
         continue;
       }
@@ -158,7 +160,7 @@ async function main() {
         }
       }
 
-      const text = withFooter(String(email.body ?? '').trimEnd(), email.sequence === 'reply');
+      const text = withFooter(String(email.body ?? '').trimEnd(), conversation(email));
       mailer ??= openMailer(settings);
       let sent;
       try {
@@ -211,11 +213,21 @@ async function main() {
   finish(`${parts.join('; ')}.${warning}`, { sent, refused, held, results });
 }
 
-/** The body with the opt-out line and the postal address under it, when they aren't there yet. */
-function withFooter(body, isReply) {
-  if (isReply) return body;
+/**
+ * True for an email in a conversation the person is already in, rather than a cold sequence: an answer to their reply
+ * (sequence "reply"), a call follow-up (sequence "call follow-up", from the call-summary skill), or an email about a
+ * deal. Those still go to people who replied or have a meeting, and get no opt-out line.
+ */
+function conversation(email) {
+  const sequence = String(email.sequence ?? '').trim().toLowerCase();
+  return sequence === 'reply' || sequence === 'call follow-up' || filled(email.deal);
+}
+
+/** The body with the postal address under it, and the opt-out line only when the body has none of its own. */
+function withFooter(body, isConversation) {
   const lines = [];
-  if (!/no thanks|won'?t email (you )?again|unsubscribe|opt out/i.test(body)) lines.push(OPT_OUT);
+  // Every email gets the address; a cold one gets the opt-out line when the writer didn't put one in.
+  if (!isConversation && !OPTED_OUT_LINE.test(body)) lines.push(OPT_OUT);
   const address = clean(profile.address);
   if (address && !clean(body).toLowerCase().includes(address.toLowerCase())) lines.push(address);
   return lines.length > 0 ? `${body}\n\n${lines.join('\n')}` : body;

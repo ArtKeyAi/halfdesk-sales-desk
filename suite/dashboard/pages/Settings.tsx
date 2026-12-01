@@ -1,13 +1,13 @@
 import { ActionButton, Button, Page, Parameters as Preferences, proposeSchedule, Schedules, Section, useCollection, useSchedules } from '@dashagent/dashboard';
-
-type Target = Parameters<typeof proposeSchedule>[0]['target'];
 import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
 
-const SUGGESTED: Array<{ title: string; cron: string; target: Target; why: string }> = [
-  { title: 'Send due emails on weekday mornings', cron: '0 9 * * 1-5', target: { workflow: 'send-due' }, why: 'Still asks you before anything goes out, unless you choose otherwise in Dashagent.' },
+type ProposedTarget = Parameters<typeof proposeSchedule>[0]['target'];
+
+const SUGGESTED: Array<{ title: string; cron: string; target: ProposedTarget; why: string }> = [
+  { title: 'Send due emails on weekday mornings', cron: '0 9 * * 1-5', target: { kind: 'action', name: 'send-email' }, why: 'Still asks you before anything goes out, unless you choose otherwise in Dashagent.' },
   { title: 'Sort replies on weekday mornings', cron: '30 8 * * 1-5', target: { workflow: 'sort-replies' }, why: 'Needs a mailbox server connected to read new replies.' },
-  { title: 'Plan my day on weekday mornings', cron: '0 7 * * 1-5', target: { workflow: 'plan-my-day' }, why: 'Checks the pipeline for stalled deals, then lines up the day as tasks and a short brief.' },
+  { title: 'Check the pipeline every morning', cron: '0 7 * * *', target: { kind: 'action', name: 'check-pipeline' }, why: 'Flags stalled and risky deals before your day starts. No agent, no cost.' },
   { title: 'Write the forecast on Friday afternoons', cron: '0 15 * * 5', target: { workflow: 'weekly-forecast' }, why: 'The commit, best case and pipeline story for the week.' },
 ];
 

@@ -1,25 +1,25 @@
 {
-  "loadedAt": "2026-12-01T20:55:45.714Z",
+  "loadedAt": "2026-12-01T21:06:50.827Z",
   "files": [
     {
       "path": "data/profile.json",
-      "sha1": "8b05b390a5392aa2b8f3e14b898ef2241fd1a508"
+      "sha1": "1fe8935065c88a202fd44d25ec704e804c1e9d04"
     },
     {
       "path": "data/playbook/icp.md",
-      "sha1": "0bdf8c35c43cb53dfb9d82440ccf5871264f6268"
+      "sha1": "cc9e3ae0b0ff18269795254a6712a9f601adce51"
     },
     {
       "path": "data/playbook/value.md",
-      "sha1": "ef3890eee6f36dceb76229f961726cf2af8eaab8"
+      "sha1": "f0b7002702bfc8db32dbc2201745e77935adc1d6"
     },
     {
       "path": "data/playbook/voice.md",
-      "sha1": "09a17cb5aaa0b7f55a60ada82e89a672b6ba5df6"
+      "sha1": "b492a8f93789f0b4d9ca0ce159abd40b04e43333"
     },
     {
       "path": "data/playbook/objections.md",
-      "sha1": "382c60a7792522e45bea00e77908520fd19f3adc"
+      "sha1": "82699a95f8f5fde1db15e45f27ea9702980a4bbc"
     },
     {
       "path": "reports/accounts/harborhvac.test.md",
@@ -48,18 +48,18 @@
   ],
   "records": {
     "dnc": [
-      "greg@pinecrestappliance.test",
-      "dispatchly.test",
-      "billing@clearviewcleaning.test"
+      "grace.liu@pinecrestappliance.test",
+      "info@summitroofing.test",
+      "competitor.test"
     ],
     "forecasts": [
+      "2026-10-05",
       "2026-10-12",
       "2026-10-19",
       "2026-10-26",
       "2026-11-02",
       "2026-11-09",
       "2026-11-16",
-      "2026-11-23",
       "2026-11-30"
     ]
   }

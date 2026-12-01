@@ -1,6 +1,6 @@
 ﻿Full Name;E-mail Address;Job Title;Organisation;Company Website;LinkedIn Profile;Phone Number;City;State/Province;Country;Industry;Headcount;Notes
 Casey Tremblay;ctremblay@redwoodgaragedoorsnorth.test;VP Operations;Redwood Garage Doors North Inc.;http://www.redwoodgaragedoorsnorth.test/about;;;Tulsa;OK;USA;Garage doors;35;"Met at the trade show; ""very interested"""
-Nadia Lewis;;Owner;Maple Garage Doors;maplegaragedoors.test;;(403) 555-0111;Calgary;AB;Canada;Garage doors;18;"Owner; found at a trade show"
+Nadia Lewis;;Owner;Birch Garage Doors;birchgaragedoors.test;;(403) 555-0111;Calgary;AB;Canada;Garage doors;18;"Owner; found at a trade show"
   Quinn   Castillo ;;Office Manager;Upland Pest Control, Inc;uplandpestcontrol.test;;;Fresno;CA;USA;Pest control;18;
 Nguyen Castillo;NCASTILLO@MEADOWLANDSCAPESSOUTH.TEST;Operations Director;Meadow Landscapes South;https://meadowlandscapessouth.test;;;Laval;QC;Canada;Landscaping;11-50;
 Sam Kowalski;sam.kowalski@westfieldcleaningco.test;General Manager;Westfield Cleaning Co.;http://www.westfieldcleaningco.test/about;https://www.linkedin.com/in/sample-sam-kowalski;(521) 555-0115;Omaha;NE;USA;Residential cleaning;11-50;
@@ -73,7 +73,7 @@ Taylor Fischer;taylor.fischer@coppergaragedoorssouth.test;Owner;Copper Garage Do
   Jamie   Brennan ;;President;Acorn Heating & Air, Inc;;;(475) 555-0140;Regina;SK;Canada;HVAC;120;Asked about pricing, call back in Q1
 Chris Singh;chris.singh.sample3@hotmail.com;Office Manager;Silverline Home Services;;;;Knoxville;;;Home services;;Personal address from a webinar sign-up
 Avery Rossi;avery.rossi@acornroofingsouth.test;Office Manager;Acorn Roofing South, Inc;http://www.acornroofingsouth.test/about;;;Hamilton;ON;Canada;Roofing;18;
-Dana Quill;dana@dispatchly.test;Head of Sales;Dispatchly;https://dispatchly.test;;;Austin;TX;USA;Software;40;Competitor
+Dana Quill;dana.quill@competitor.test;Head of Sales;Competitor Sample;https://competitor.test;;;Austin;TX;USA;Software;40;Competitor
 Terry Murphy;tmurphy@coppergaragedoorssouth.test;VP Operations;Copper Garage Doors South Inc.;;;(344) 555-0126;Boise;ID;USA;Garage doors;about 80;
 Taylor Patel;taylor@evergreenelectricnorth.test;VP Operations;Evergreen Electric North Ltd;WWW.EVERGREENELECTRICNORTH.TEST;;;Reno;NV;USA;Electrical;200+;
   Sam   Rossi ;sam@keystonelandscapesnorth.test;President;Keystone Landscapes North Ltd;https://keystonelandscapesnorth.test;;;Omaha;NE;USA;Landscaping;11-50;
@@ -98,7 +98,7 @@ José Singh;JSINGH@ACORNROOFINGSOUTH.TEST;VP Operations;Acorn Roofing South, Inc
 Alex Schmidt;ALEX.SCHMIDT@SILVERLINEPLUMBING.TEST;Operations Director;Silverline Plumbing Ltd;;;;Spokane;WA;USA;Plumbing;51-200;
 Terry Álvarez;;COO;Dogwood Pest Control, LLC;;https://www.linkedin.com/in/sample-terry-alvarez;;Omaha;NE;USA;Pest control;120;
   Jesse   Okafor ;JOKAFOR@HILLSIDEPESTCONTROLSOUTH.TEST;Owner;Hillside Pest Control South LLC;;https://www.linkedin.com/in/sample-jesse-okafor;;Tulsa;OK;USA;Pest control;11-50;
-Greg Hall;greg@pinecrestappliance.test;Owner;Pinecrest Appliance Repair;pinecrestappliance.test;;;Halifax;NS;Canada;Appliance repair;14;
+Grace Liu;grace.liu@pinecrestappliance.test;Owner;Pinecrest Appliance Repair;pinecrestappliance.test;;;Halifax;NS;Canada;Appliance repair;14;
 Dale Kim;DKIM@JUNIPERROOFINGSOUTH.TEST;Operations Director;Juniper Roofing South, LLC;https://juniperroofingsouth.test;https://www.linkedin.com/in/sample-dale-kim;;Tulsa;OK;USA;Roofing;35;
   Taylor   O'Neil ;TAYLOR@FAIRWAYPESTCONTROLNORTH.TEST;General Manager;Fairway Pest Control North Co;fairwaypestcontrolnorth.test;https://www.linkedin.com/in/sample-taylor-oneil;(486) 555-0175;Hamilton;ON;Canada;Pest control;11-50;
 ;info3@bluebirdlandscapesnorth.test;;Bluebird Landscapes North Corp.;bluebirdlandscapesnorth.test;;;;;;Landscaping;;Generic inbox from a directory
@@ -157,7 +157,7 @@ Jesse Singh;JESSE.SINGH@BLUEBIRDLANDSCAPESNORTH.TEST;VP Operations;Bluebird Land
 Alex Fischer;alex.fischer@graniteelectricsouth.test;Office Manager;Granite Electric South Co;https://graniteelectricsouth.test;;;Omaha;NE;USA;Electrical;;
   Lee   Singh ;lee@bluebirdplumbing.test;Owner;Bluebird Plumbing Co;bluebirdplumbing.test;https://www.linkedin.com/in/sample-lee-singh;;Fresno;CA;USA;Plumbing;about 80;
 Zoë Singh;zoe@silverlinelandscapesnorth.test;General Manager;Silverline Landscapes North;;https://www.linkedin.com/in/sample-zoe-singh;;Boise;ID;USA;Landscaping;200+;
-Dana Reyes;DANA@HARBORHVAC.TEST;Operations Director;Harbor HVAC;https://www.harborhvac.test;;(253) 555-0142;Tacoma;WA;USA;HVAC;85;
+Dana Reyes;DANA.REYES@HARBORHVAC.TEST;Operations Director;Harbor HVAC;https://www.harborhvac.test;;(253) 555-0142;Tacoma;WA;USA;HVAC;85;
 Taylor Tremblay;taylor@oaklinecleaningco.test;Office Manager;Oakline Cleaning Co. Co;WWW.OAKLINECLEANINGCO.TEST;;(780) 555-0122;Fresno;CA;USA;Residential cleaning;5 to 10;
 ;info4@copperheatingairnorth.test;;Copper Heating & Air North;copperheatingairnorth.test;;;;;;HVAC;;Generic inbox from a directory
   PAT   O'NEIL ;pat@granitegaragedoors.test;VP Operations;Granite Garage Doors Corp.;;https://www.linkedin.com/in/sample-pat-oneil;;Laval;QC;Canada;Garage doors;35;

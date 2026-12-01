@@ -4,4 +4,4 @@
 
 ## App issues
 
-1. **`proposeSchedule` takes only workflow targets** (kit 0.1.0, `dashboard/src/react/actions.d.ts`: its target is `{ workflow, inputs?, record? }`), while AUTHORING.md's Schedules section shows `target: { kind: 'action', name, inputs }`. Workaround: a `send-due` workflow that runs the send action, and the daily pipeline check folded into `plan-my-day`.
+1. **Fixed in CLI `5566454`:** `proposeSchedule` took only workflow targets, though AUTHORING.md showed action targets. The suite now schedules the send and pipeline-check actions directly.

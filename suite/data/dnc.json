@@ -1,23 +1,23 @@
 [
   {
-    "updatedAt": "2026-12-01T20:55:45.714Z",
-    "value": "greg@pinecrestappliance.test",
+    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "value": "grace.liu@pinecrestappliance.test",
     "kind": "email",
     "reason": "Replied asking to be taken off the list",
-    "added": "2026-11-19"
+    "added": "2026-11-07"
   },
   {
-    "updatedAt": "2026-12-01T20:55:45.714Z",
-    "value": "dispatchly.test",
-    "kind": "domain",
-    "reason": "Competitor",
-    "added": "2026-10-02"
-  },
-  {
-    "updatedAt": "2026-12-01T20:55:45.714Z",
-    "value": "billing@clearviewcleaning.test",
+    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "value": "info@summitroofing.test",
     "kind": "email",
-    "reason": "Shared billing inbox; they asked us to write to people directly",
+    "reason": "Shared inbox; they asked us to write to people directly",
     "added": "2026-11-01"
+  },
+  {
+    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "value": "competitor.test",
+    "kind": "domain",
+    "reason": "A competitor",
+    "added": "2026-09-02"
   }
 ]

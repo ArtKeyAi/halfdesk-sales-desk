@@ -27,6 +27,53 @@ export function suiteCopy(dir, editYaml) {
   return copy;
 }
 
+/**
+ * The collections' fields as suite.yaml declares them (`{ collection: { field: { type, options } } }`), read from its
+ * one-line flow mappings, so a test can refuse what the app would refuse.
+ */
+export function fieldSpecs(yaml = readFileSync(join(SUITE, 'suite.yaml'), 'utf8')) {
+  const specs = {};
+  let inCollections = false;
+  let collection = null;
+  for (const line of yaml.split(/\r?\n/)) {
+    if (/^\S/.test(line)) inCollections = /^collections:\s*$/.test(line);
+    if (!inCollections) continue;
+    const name = /^ {2}([a-z][a-z0-9-]*):\s*$/.exec(line);
+    if (name) specs[(collection = name[1])] = {};
+    const field = /^ {6}([A-Za-z_][A-Za-z0-9_]*):\s*\{(.*)\}\s*$/.exec(line);
+    if (field && collection) {
+      const type = /type:\s*(\w+)/.exec(field[2])?.[1];
+      const options = /options:\s*\[([^\]]*)\]/.exec(field[2])?.[1].split(',').map((option) => option.trim()) ?? [];
+      specs[collection][field[1]] = { type, options };
+    }
+  }
+  return specs;
+}
+
+const SPECS = fieldSpecs();
+
+/** What the app's records check would refuse in these changes: unknown fields and values of the wrong type. */
+export function fieldProblems(changes, specs = SPECS) {
+  const problems = [];
+  for (const change of changes) {
+    const spec = specs[change.collection];
+    if (!spec) {
+      problems.push(`Unknown collection ${change.collection}`);
+      continue;
+    }
+    for (const [name, value] of Object.entries(change.fields ?? {})) {
+      const field = spec[name];
+      if (!field) problems.push(`${change.collection}.${name} isn't a field`);
+      else if (value === null) continue;
+      else if ((field.type === 'text' || field.type === 'longText') && typeof value !== 'string') problems.push(`${change.collection}.${name} must be text`);
+      else if (field.type === 'number' && !(typeof value === 'number' && Number.isFinite(value))) problems.push(`${change.collection}.${name} must be a number`);
+      else if (field.type === 'toggle' && typeof value !== 'boolean') problems.push(`${change.collection}.${name} must be true or false`);
+      else if (field.type === 'choice' && !field.options.includes(value)) problems.push(`${change.collection}.${name}: "${value}" isn't an option`);
+    }
+  }
+  return problems;
+}
+
 /** Only the system variables a script needs, plus `env`: no keys leak in from the developer's shell. */
 function baseEnv() {
   const keep = ['PATH', 'Path', 'SystemRoot', 'SYSTEMROOT', 'TEMP', 'TMP', 'HOME', 'USERPROFILE', 'APPDATA', 'LOCALAPPDATA', 'ComSpec', 'windir'];
@@ -61,6 +108,9 @@ export function runScript(name, args, { records = {}, env = {}, cwd, suiteDir = 
       const changes = readFileSync(out, 'utf8').split('\n').filter(Boolean).map((line) => JSON.parse(line));
       const text = readFileSync(output, 'utf8');
       const result = stdout.split(/\r?\n/).filter((line) => line.startsWith('RESULT:')).pop()?.slice(7).trim() ?? null;
+      // Every line must pass the app's field check (the real suite.yaml; a test's own copy declares more).
+      const problems = suiteDir === SUITE ? fieldProblems(changes) : [];
+      if (problems.length > 0) return reject(new Error(`${name} wrote changes the app would refuse: ${[...new Set(problems)].slice(0, 5).join('; ')}`));
       done({ code, stdout, stderr, result, changes, output: text ? JSON.parse(text) : null });
     });
   });

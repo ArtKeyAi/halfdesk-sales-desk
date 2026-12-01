@@ -23,11 +23,11 @@ describe('import, find duplicates, merge', () => {
     mkdirSync(join(dir, 'imports'), { recursive: true });
     copyFileSync(join(PROJECT, 'test', 'fixtures', 'messy-leads.csv'), join(dir, 'imports', 'messy.csv'));
     const records = {
-      people: [{ id: 'dana@harborhvac.test', name: 'Dana Reyes', company: 'harborhvac.test', email: 'dana@harborhvac.test', email_status: 'valid', status: 'meeting' }],
+      people: [{ id: 'dana.reyes@harborhvac.test', name: 'Dana Reyes', company: 'harborhvac.test', email: 'dana.reyes@harborhvac.test', email_status: 'valid', status: 'meeting' }],
       companies: [{ id: 'harborhvac.test', domain: 'harborhvac.test', name: 'Harbor HVAC' }],
       dnc: [
-        { id: 'greg@pinecrestappliance.test', value: 'greg@pinecrestappliance.test', kind: 'email' },
-        { id: 'dispatchly.test', value: 'dispatchly.test', kind: 'domain' },
+        { id: 'grace.liu@pinecrestappliance.test', value: 'grace.liu@pinecrestappliance.test', kind: 'email' },
+        { id: 'competitor.test', value: 'competitor.test', kind: 'domain' },
       ],
     };
     const run = await runScript('import-leads.mjs', ['imports/messy.csv', 'Test list'], { records, cwd: dir });
@@ -38,13 +38,13 @@ describe('import, find duplicates, merge', () => {
     assert.ok(existsSync(join(dir, 'imports', 'messy.report.md')));
     const after = applyChanges(records, run.changes);
     // Dana was already there: her row gets her empty phone filled, nothing overwritten.
-    assert.equal(byId(after.people, 'dana@harborhvac.test').status, 'meeting');
-    assert.equal(byId(after.people, 'dana@harborhvac.test').phone, '(253) 555-0142');
+    assert.equal(byId(after.people, 'dana.reyes@harborhvac.test').status, 'meeting');
+    assert.equal(byId(after.people, 'dana.reyes@harborhvac.test').phone, '(253) 555-0142');
     const statuses = Object.fromEntries(after.people.map((row) => [row.email ?? row.id, row.email_status]));
     assert.equal(statuses['temp.person.sample@mailinator.com'], 'invalid', 'disposable is invalid, not personal');
     assert.equal(statuses['bob@@brokenmail.test'], 'invalid');
     assert.ok(Object.entries(statuses).some(([email, status]) => email.endsWith('@gmail.com') && status === 'personal'));
-    assert.ok(!after.people.some((row) => String(row.email).includes('pinecrest') || String(row.email).includes('dispatchly')));
+    assert.ok(!after.people.some((row) => String(row.email).includes('grace.liu') || String(row.email).includes('competitor.test')));
     // Ids: lowercased email, else name@domain.
     assert.ok(after.people.every((row) => row.id === row.id.toLowerCase()));
     // Sizes as numbers.
@@ -230,6 +230,38 @@ describe('send-email', () => {
     assert.match(second.output.results[0].reason, /20 hours/);
   });
 
+  test('adds the postal address, and an opt-out line only when the body has none', async () => {
+    const before = existsSync(outbox) ? readFileSync(outbox, 'utf8').split('\n').filter(Boolean).length : 0;
+    const input = records();
+    input.emails = [
+      good('own-line', { to: 'dana@harborhvac.test', person: 'dana@harborhvac.test', company: 'harborhvac.test', body: `${good('x').body}\n\nIf it's not relevant, say so and I won't follow up.` }),
+      good('answer', { to: 'rachel@cedar.test', person: 'rachel@cedar.test', company: 'cedar.test', sequence: 'reply', subject: 'Re: Routes', body: 'Hi Rachel,\n\nYes, Cedar Pest Control routes can come straight from the plans.\n\nSam' }),
+    ];
+    const run = await runScript('send-email.mjs', [''], { records: input, cwd: dir, env: smtpEnv });
+    assert.equal(run.code, 0, run.stdout);
+    const sent = readFileSync(outbox, 'utf8').split('\n').filter(Boolean).slice(before).map((line) => JSON.parse(line));
+    assert.equal(sent.length, 2);
+    for (const message of sent) {
+      assert.match(message.raw, /PO Box 1200/);
+      assert.doesNotMatch(message.raw, /reply 'no thanks'/);
+    }
+  });
+
+  test('a call follow-up or deal email still reaches someone in a meeting, with no opt-out line', async () => {
+    const before = existsSync(outbox) ? readFileSync(outbox, 'utf8').split('\n').filter(Boolean).length : 0;
+    const input = records();
+    input.people.push({ id: 'priya@volt.test', name: 'Priya Nair', company: 'volt.test', email: 'priya@volt.test', email_status: 'valid', status: 'meeting' });
+    input.emails = [
+      good('call', { to: 'priya@volt.test', person: 'priya@volt.test', company: 'volt.test', sequence: 'call follow-up', subject: 'Our call', body: 'Hi Priya,\n\nThanks for the call. Volt & Co gets the agreement by Friday.\n\nSam' }),
+      good('cold', { to: 'marcus@brightline.test', person: 'marcus@brightline.test', sequence: 'cold intro 2026-12-01', body: 'Hi Marcus,\n\nBrightline came up again. Worth a look?\n\nSam' }),
+    ];
+    const run = await runScript('send-email.mjs', [''], { records: input, cwd: dir, env: smtpEnv });
+    assert.deepEqual(run.output.results.map((result) => [result.id, result.outcome]), [['call', 'sent'], ['cold', 'stopped']]);
+    const [message] = readFileSync(outbox, 'utf8').split('\n').filter(Boolean).slice(before).map((line) => JSON.parse(line));
+    assert.doesNotMatch(message.raw, /no thanks/);
+    assert.match(message.raw, /PO Box 1200/);
+  });
+
   test('with no way to send, nothing changes', async () => {
     for (const env of [{}, { SMTP_HOST: 'dev-placeholder-SMTP_HOST', RESEND_API_KEY: 'dev-placeholder-RESEND_API_KEY' }]) {
       const run = await runScript('send-email.mjs', [''], { records: records(), cwd: dir, env });
@@ -320,12 +352,14 @@ describe('samples', () => {
     assert.equal(records.people.length, 30);
     assert.ok(records.people.every((row) => row.sample === true));
     assert.equal(records.forecasts.length, 8);
-    assert.ok(records.tasks.some((row) => row.due === `${day}T11:00`) && records.tasks.some((row) => row.due === `${day}T14:00`));
+    assert.ok(records.tasks.some((row) => row.due === `${day}T14:00`) && records.tasks.some((row) => row.due === `${day}T15:00`));
+    assert.equal(byId(records.deals, 'brightline-pilot').amount, 14400);
+    assert.ok(!records.people.some((row) => /kevin/i.test(row.name)), 'Kevin Park is only in the documents');
     assert.ok(!records.dnc.some((row) => 'sample' in row), 'dnc has no sample field');
     assert.ok(existsSync(join(dir, 'data', 'profile.json')));
     for (const name of ['icp', 'value', 'voice', 'objections']) assert.ok(existsSync(join(dir, 'data', 'playbook', `${name}.md`)));
     const manifest = JSON.parse(readFileSync(join(dir, 'data', 'samples.json'), 'utf8'));
-    assert.deepEqual(manifest.records.dnc.sort(), ['billing@clearviewcleaning.test', 'dispatchly.test', 'greg@pinecrestappliance.test']);
+    assert.deepEqual(manifest.records.dnc.sort(), ['competitor.test', 'grace.liu@pinecrestappliance.test', 'info@summitroofing.test']);
 
     // A report you changed stays.
     const changed = manifest.files.find((file) => file.path.startsWith('reports/'));
@@ -365,6 +399,7 @@ describe('check-pipeline and export', () => {
         { id: 'quiet', name: 'Quiet', stage: 'proposal', amount: 1000, forecast: 'commit', contact: 'a@b.test', close_date: addDays(day, -1), stage_since: addDays(day, -40), last_activity: addDays(day, -20) },
         { id: 'fine', name: 'Fine', stage: 'demo', amount: 2000, forecast: 'best case', contact: 'a@b.test', next_step: 'Call', next_step_date: addDays(day, 1), close_date: addDays(day, 10), stage_since: addDays(day, -2) },
         { id: 'won', name: 'Won', stage: 'won', amount: 5000, close_date: day },
+        { id: 'reviewed', name: 'Reviewed', stage: 'negotiation', amount: 0, forecast: 'omitted', contact: 'a@b.test', next_step: 'Call', next_step_date: addDays(day, 2), close_date: addDays(day, 5), stage_since: addDays(day, -3), last_activity: day, health: 'at risk', risk: 'Pricing gap; single-threaded' },
       ],
       activities: [{ id: 'x', kind: 'call', at: nowStamp(), deal: 'fine' }],
     };
@@ -374,6 +409,21 @@ describe('check-pipeline and export', () => {
     assert.equal(byId(after.deals, 'quiet').health, 'at risk');
     assert.match(byId(after.deals, 'quiet').risk, /No next step; Close date passed; No activity in 20 days; In proposal for 40 days/);
     assert.equal(byId(after.deals, 'fine').health, 'on track');
+    assert.equal(byId(after.deals, 'reviewed').risk, 'Pricing gap; single-threaded', "a review's risks stay");
+    assert.equal(byId(after.deals, 'reviewed').health, 'at risk', "and so does the review's health while they are all the line holds");
+    assert.equal(byId(after.deals, 'quiet').probability, 50, 'the stage default');
+
+    // No ratchet: a review's "watch" goes to "at risk" while two flags fire, then back to computed once they clear.
+    const base = { id: 'r2', name: 'R2', stage: 'demo', amount: 0, contact: 'a@b.test', next_step: 'Call', close_date: addDays(day, 30), last_activity: day, health: 'watch', risk: 'Champion left' };
+    const first = await runScript('check-pipeline.mjs', [], { records: { deals: [{ ...base, next_step_date: addDays(day, -2), stage_since: addDays(day, -40) }] }, cwd: dir });
+    const flagged = applyChanges({ deals: [{ ...base, next_step_date: addDays(day, -2), stage_since: addDays(day, -40) }] }, first.changes);
+    assert.equal(byId(flagged.deals, 'r2').health, 'at risk');
+    assert.equal(byId(flagged.deals, 'r2').risk, 'Champion left; Next step overdue; In demo for 40 days');
+    const fixed = { deals: [{ ...byId(flagged.deals, 'r2'), next_step_date: addDays(day, 2), stage_since: addDays(day, -2) }] };
+    const second = await runScript('check-pipeline.mjs', [], { records: fixed, cwd: dir });
+    const cleared = applyChanges(fixed, second.changes);
+    assert.equal(byId(cleared.deals, 'r2').risk, 'Champion left');
+    assert.equal(byId(cleared.deals, 'r2').health, 'on track');
     assert.ok(run.changes.every((change) => !('stage' in (change.fields ?? {})) && !('amount' in (change.fields ?? {})) && !('close_date' in (change.fields ?? {}))));
     const week = after.forecasts[0];
     assert.deepEqual([week.commit, week.best_case, week.pipeline, week.won, week.open_deals], [1000, 3000, 3000, 5000, 2]);

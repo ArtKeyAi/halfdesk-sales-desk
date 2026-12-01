@@ -70,3 +70,69 @@ Each skill's source is `https://github.com/anthropics/knowledge-work-plugins/blo
 ### Original skills (Apache-2.0, like the suite)
 
 - `skills/icp/SKILL.md`, `skills/find-leads/SKILL.md`: written for Sales Desk; they use the prospecting skill's method and references.
+
+## Scripts
+
+Copied with `tools/vendor.mjs` (in the developer project) from read-only clones; nothing in a clone was run.
+
+### d3-dsv: `scripts/lib/dsv.mjs`
+
+- Source: https://github.com/d3/d3-dsv, commit 485751b00344f95f0fd9aee75e262ee09eef7f88 (`src/dsv.js`, `src/csv.js`).
+- Licence: ISC. Copyright 2013-2026 Mike Bostock. The licence text is at the top of the file and in
+  `third_party/d3-dsv/LICENSE`.
+- Changed: the two files merged into one ES module; `export default function(delimiter)` became the named export
+  `dsvFormat`; TSV and `autoType` left out. Parser and formatter code unchanged. Added at the end (marked): `detectDelimiter`
+  (comma, semicolon or tab, from the first line outside quotes) and `readDelimited` (drops a UTF-8 BOM, detects the
+  separator, skips empty rows).
+
+### cleanco: `scripts/lib/legal-terms.mjs` and `scripts/lib/company-name.mjs`
+
+- Source: https://github.com/psolin/cleanco, commit 0c10684c62cff9b51472ba30153f27e17415a654 (`cleanco/termdata.py`,
+  `cleanco/clean.py`).
+- Licence: MIT. Copyright (c) 2015 Paul Solin. Licence text at the top of `legal-terms.mjs`, credit in
+  `company-name.mjs`, and `third_party/cleanco/LICENSE`.
+- Changed: `legal-terms.mjs` is generated: the terms of `terms_by_type` and `terms_by_country` merged, de-duplicated and
+  sorted (697 terms). `company-name.mjs` ports `prepare_default_terms`, `strip_tail` and `custom_basename` (suffix only)
+  to JavaScript; it never strips a whole name; accents are removed with NFKD plus a short map of our own (cleanco's
+  `non_nfkd_map.py`, itself from a Stack Overflow answer, is not ported); `basename()` then lowercases, reads "&" as
+  "and" and drops punctuation, for matching.
+
+### free-email-domains: `scripts/lib/free-email-domains.json`
+
+- Source: https://github.com/microlinkhq/free-email-domains, commit 975428090378f75be00c0643606d1c7f831d5762
+  (`domains.json`, 35,283 domains).
+- Licence: MIT. Copyright © 2017 Microlink <hello@microlink.io> (microlink.io). `third_party/free-email-domains/LICENSE`.
+- Changed: minified only. Note: the list also holds disposable domains, so the scripts check the disposable list first.
+
+### disposable-email-domains: `scripts/lib/disposable-domains.json`
+
+- Source: https://github.com/disposable-email-domains/disposable-email-domains, commit
+  41ba78282d3e9a0b4f27d5d5f2c1d1d59ea82518 (`disposable_email_blocklist.conf`, 10,487 domains).
+- Licence: CC0 1.0 (public domain dedication); no copyright line. `third_party/disposable-email-domains/LICENSE`.
+- Changed: one domain a line turned into a JSON array (lowercased, de-duplicated).
+
+### nodemailer v9.1.1: `scripts/vendor/nodemailer/`
+
+- Source: https://github.com/nodemailer/nodemailer, tag v9.1.1, commit ad4513f2a179e0484f9c95948211c186ba3ce7c9.
+- Licence: MIT-0. Copyright (c) 2011-2023 Andris Reinman. `third_party/nodemailer/LICENSE`.
+- Changed: nothing. `lib/` copied as it is to `vendor/nodemailer/lib/`, plus the package's `package.json` beside it
+  (`lib/` requires `../package.json` and `../../package.json` for its name and version, and with no `"type"` field it
+  keeps `lib/*.js` CommonJS wherever the suite is installed). Loaded from `lib/mail.mjs` with `createRequire`.
+- Read before vendoring: no dependencies (only Node built-ins), no install scripts that run (its `scripts` are test
+  and lint commands), no network on load (the Ethereal URLs are only used by `createTestAccount`, which we never call;
+  `sendmail-transport` requires `child_process` but is never used).
+
+### Atomic CRM: `scripts/lib/columns.mjs` (column names only)
+
+- Source: https://github.com/marmelab/atomic-crm, commit 0ca1989b3a0f64d6a2032c52adfb0584d6f090bd
+  (`src/components/atomic-crm/contacts/useContactImport.tsx`).
+- Licence: MIT. Copyright (c) 2024-present, Francois Zaninotto, Marmelab. `third_party/atomic-crm/LICENSE`.
+- Changed: only the contact import's column names (first_name, last_name, title, company, email_work, email_home,
+  email_other, phone_work, phone_home, phone_other, background, linkedin_url) are reused, as header names in the
+  import's column map; no code is copied.
+
+### Our own scripts (no third-party code)
+
+`records.mjs`, `similarity.mjs` (Jaro-Winkler), `voice.mjs`, `mail.mjs`, `samples.mjs` and the eleven action scripts;
+`tools/vendor.mjs`, `tools/make-demo.mjs`; everything in `test/`. The voice rules follow the suite's human-voice skill
+(MIT, blader/humanizer), but no text of it is copied.

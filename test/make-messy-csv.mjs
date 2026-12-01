@@ -87,8 +87,8 @@ for (let k = 0; k < 3; k += 1) {
 }
 
 // Do not contact: an address and a domain on the demo data's list.
-rows.push(['Greg Hall', 'greg@pinecrestappliance.test', 'Owner', 'Pinecrest Appliance Repair', 'pinecrestappliance.test', '', '', 'Halifax', 'NS', 'Canada', 'Appliance repair', '14', '']);
-rows.push(['Dana Quill', 'dana@dispatchly.test', 'Head of Sales', 'Dispatchly', 'https://dispatchly.test', '', '', 'Austin', 'TX', 'USA', 'Software', '40', 'Competitor']);
+rows.push(['Grace Liu', 'grace.liu@pinecrestappliance.test', 'Owner', 'Pinecrest Appliance Repair', 'pinecrestappliance.test', '', '', 'Halifax', 'NS', 'Canada', 'Appliance repair', '14', '']);
+rows.push(['Dana Quill', 'dana.quill@competitor.test', 'Head of Sales', 'Competitor Sample', 'https://competitor.test', '', '', 'Austin', 'TX', 'USA', 'Software', '40', 'Competitor']);
 
 // Free and disposable mail (made-up people at real providers; nobody is ever emailed in tests).
 const FREE = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com'];
@@ -107,8 +107,8 @@ rows.push(['Nora Noat', 'nora.noatsign.test', 'Office Manager', 'Noat Cleaning',
 for (let k = 0; k < 6; k += 1) rows.push(['', `info${k}@${companies[k + 20].domain}`, '', companies[k + 20].name, companies[k + 20].domain, '', '', '', '', '', companies[k + 20].industry, '', 'Generic inbox from a directory']);
 
 // People already in the demo data: one with a new phone (fills an empty field), one exactly as it is.
-rows.push(['Dana Reyes', 'DANA@HARBORHVAC.TEST', 'Operations Director', 'Harbor HVAC', 'https://www.harborhvac.test', '', '(253) 555-0142', 'Tacoma', 'WA', 'USA', 'HVAC', '85', '']);
-rows.push(['Nadia Lewis', '', 'Owner', 'Maple Garage Doors', 'maplegaragedoors.test', '', '(403) 555-0111', 'Calgary', 'AB', 'Canada', 'Garage doors', '18', 'Owner; found at a trade show']);
+rows.push(['Dana Reyes', 'DANA.REYES@HARBORHVAC.TEST', 'Operations Director', 'Harbor HVAC', 'https://www.harborhvac.test', '', '(253) 555-0142', 'Tacoma', 'WA', 'USA', 'HVAC', '85', '']);
+rows.push(['Nadia Lewis', '', 'Owner', 'Birch Garage Doors', 'birchgaragedoors.test', '', '(403) 555-0111', 'Calgary', 'AB', 'Canada', 'Garage doors', '18', 'Owner; found at a trade show']);
 
 // Shuffle lightly (keeps the file deterministic) and write.
 for (let i = rows.length - 1; i > 0; i -= 1) {

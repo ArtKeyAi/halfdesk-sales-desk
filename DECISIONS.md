@@ -33,7 +33,7 @@
     onboarding. "Explore with sample data" runs `load-samples`, which dates the rows around today and marks them
     `sample`; `clear-samples` removes them behind a delete gate. `data/` in the project holds the same rows for `dev`.
 12. **People are keyed by id, not by email.** Leads found on public pages often have no email yet. The id is the
-    lowercased email when there is one, else `name@domain`; import and enrichment compute it the same way, so an upsert
+    lowercased email when there is one, else `firstname-lastname@domain`; import and enrichment compute it the same way, so an upsert
     dedupes.
 13. **Fourteen of Anthropic's 36 sales skills.** AUTHORING asks for a home for every user-facing skill; the 14 cover the
     product's scope (prospecting, research, outreach, pipeline, forecast). The rest (renewals, team views, expansion,
@@ -48,5 +48,5 @@
     quarter's. Default odds by stage: lead 10, discovery 20, demo 40, proposal 50, negotiation 70.
 17. **Out of office stops the sequence** (as sort-replies says) rather than pausing it, and the return date goes in the
     suggested next step. Simpler and safer: nothing restarts on its own.
-18. **Schedules for actions go through small workflows** (`send-due`, and the pipeline check inside `plan-my-day`),
-    because the SDK's `proposeSchedule` takes only workflow targets (App issue 1 in STATUS.md).
+18. **Schedules target the actions themselves** (send due emails, check the pipeline): no agent run, no cost. An
+    earlier `send-due` workaround workflow was removed once the kit took action targets.

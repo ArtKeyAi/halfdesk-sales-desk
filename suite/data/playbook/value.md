@@ -1,6 +1,6 @@
 ---
 title: Value and proof
-updated: 2026-11-01
+updated: "2026-11-01"
 sample: true
 ---
 
@@ -8,18 +8,19 @@ sample: true
 
 ## What changes for the customer
 
-- **One live board.** The office sees who is free, who is running late and which job is next, across every yard.
+- **One live board for every shop.** The office sees who is free, who is running late and what's next, across locations.
+- **A one-screen app for technicians.** Today's jobs, a map and one tap for "on my way". One login.
 - **Fewer "where's my tech" calls.** Customers get a text with the arrival window and another when the tech is on the way.
-- **Routes built from service plans.** Recurring visits (pest control, maintenance plans) land on the week's routes without retyping.
-- **Job costing.** Labor, parts and drive time per job, so owners see which jobs pay.
+- **Invoices sync both ways** with the common small-business accounting tools, so nobody types a job in twice.
 
 ## Proof (sample customers)
 
-- A 25 person pest control team in Raleigh cut weekly routing from about four hours to under one.
-- Volt & Co Electric (120 staff, Austin) moved two shops onto one board in three weeks.
-- Clearview Cleaning's pilot crew cut drive time by about 15% in its first month.
+- Copperline Plumbing started with one crew and moved every crew over within the month.
+- Maple Ridge Mechanical put its first shop on the board in a week, then added the second.
+- Keel Street Electric's dispatcher stopped re-typing jobs into the accounting software.
 
 ## Pricing
 
-- Pilot: 1,800 per technician for 60 days, setup included.
-- Annual: from 300 per technician a year, plus a one-time setup fee of 2,500 (waived after a pilot).
+- 720 per technician a year (60 a month), billed yearly.
+- Technicians added mid-year are prorated.
+- A one-crew or one-shop start is fine; the rest follows at the same price.
