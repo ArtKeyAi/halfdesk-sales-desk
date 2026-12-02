@@ -162,7 +162,7 @@ export function Leads() {
               value: (row) => text(row, 'email'),
               render: (row) => (text(row, 'email') ? <TwoLine title={<span className="font-normal">{text(row, 'email')}</span>} caption={<AddressStatus row={row} />} /> : <span className="text-fg-tertiary">No email yet</span>),
             },
-            { key: 'fit', title: 'Fit', numeric: true, width: '72px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => (num(row, 'fit_score') === null ? <span className="text-fg-tertiary">–</span> : String(num(row, 'fit_score'))) },
+            { key: 'fit', title: 'Fit', numeric: true, width: '72px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => { const fit = num(row, 'fit_score'); return fit === null || fit < 0 || fit > 100 ? <span className="text-fg-tertiary">–</span> : String(Math.round(fit)); } },
             { key: 'status', title: 'Status', width: '140px', value: (row) => text(row, 'status'), render: (row) => <PersonStatus row={row} /> },
             { key: 'touch', title: 'Last touch', width: '120px', value: (row) => text(row, 'last_touch'), render: (row) => <span className="text-fg-secondary">{formatRelative(text(row, 'last_touch'))}</span> },
           ]}
