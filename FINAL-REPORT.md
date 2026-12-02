@@ -39,7 +39,18 @@ light and dark), `empty\`, `worst\`, and `app\` (the test instance).
   gated ones exit 4 at their gate.
 - Every page on demo, empty and worst-case data; fixes for each break found.
 
-TEST-INSTANCE-RESULTS
+- **Test instance** (`win-unpacked` at `7ab7a46`, port 9635, Codex as the agent); screens in `screenshots\app\`:
+  - Imported the folder and the packed `.dsuite` (147 files, hashes match). Setup reads "Everything it needs is
+    connected", 0 of 10 optional, so nothing blocks a first run.
+  - The fresh `.dsuite` opens on the onboarding; walked it to the end (business, ideal customer, connections, first
+    win). Its CSV import, pasted, ran the `import-leads` action: 3 people and 2 companies added, the duplicate skipped.
+  - **The real run:** Log a call on the Brightline deal, in Auto mode, on Codex. It finished in under two minutes and
+    wrote a call activity, tasks and a follow-up draft to Marcus Webb with a source for every claim.
+  - **The gates held:** Send now on that draft stopped at the send gate ("Waiting for your OK" on Outreach, the dot in
+    the sidebar, 1 waiting in the app bar), and the fake SMTP server (9631) got nothing. Rejected: still nothing. Sent
+    again and approved (my click in my own test instance, fake keys, fake server): the email arrived from "Sam Carter
+    <sam@fieldnote.test>" with the postal address added, the row turned `sent` with its message id, and the timeline
+    logged it. Then the instance was stopped, the lock freed and the test keychain entries deleted.
 
 ## Not tested, and why
 
@@ -57,3 +68,8 @@ TEST-INSTANCE-RESULTS
    keys instead.
 4. A table column without `render` reads `row[key]`, not `row.fields[key]`, for record rows: easy to get wrong, worth a
    line in AUTHORING.md.
+5. The import review lists every helper module an action script imports, and vendored libraries (here 45 files under
+   `scripts/lib` and `scripts/vendor/nodemailer`), as "scripts without an action" and "found, not declared", so a suite
+   that vendors a library looks alarming at import. Modules reached only through an action script's `import` or
+   `require` could count as part of that action.
+6. The kit's `DialogContent` has no padding (its AlertDialog has `p-6`); dashboards must add it themselves.
