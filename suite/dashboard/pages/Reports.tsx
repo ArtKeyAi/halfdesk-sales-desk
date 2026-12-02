@@ -18,7 +18,7 @@ import {
   type RecordRow,
 } from '@dashagent/dashboard';
 import { useMemo, useState } from 'react';
-import { Health } from '../components/bits';
+import { Health, RowButtons } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { formatDay, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, quarterOf, stageLabel, text, today, useProfile, useRows } from '../lib/data';
 
@@ -135,9 +135,11 @@ export function Reports() {
               sortable: false,
               width: '104px',
               render: (row) => (
-                <WorkflowButton workflow="review-deal" inputs={{ deal: row.id }} size="sm" variant="ghost">
-                  Review
-                </WorkflowButton>
+                <RowButtons width={96}>
+                  <WorkflowButton workflow="review-deal" inputs={{ deal: row.id }} size="sm" variant="ghost">
+                    Review
+                  </WorkflowButton>
+                </RowButtons>
               ),
             },
           ]}

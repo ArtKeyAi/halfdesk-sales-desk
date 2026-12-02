@@ -86,17 +86,6 @@ export function Accounts() {
             { key: 'open', title: 'Open pipeline', numeric: true, width: '140px', value: (row) => stats.get(row.id)?.open ?? 0, render: (row) => ((stats.get(row.id)?.open ?? 0) > 0 ? money(stats.get(row.id)?.open ?? 0, currency) : <span className="text-fg-tertiary">–</span>) },
             { key: 'contacts', title: 'Contacts', numeric: true, width: '96px', value: (row) => stats.get(row.id)?.people ?? 0, render: (row) => stats.get(row.id)?.people ?? 0 },
             { key: 'touch', title: 'Last touch', width: '120px', value: (row) => stats.get(row.id)?.touch ?? '', render: (row) => <span className="text-fg-secondary">{formatRelative(stats.get(row.id)?.touch ?? '')}</span> },
-            {
-              key: 'actions',
-              title: '',
-              sortable: false,
-              width: '140px',
-              render: (row) => (
-                <WorkflowButton workflow="research-account" inputs={{ domain: row.id }} size="sm" variant="ghost">
-                  {text(row, 'researched_at') ? 'Refresh brief' : 'Research'}
-                </WorkflowButton>
-              ),
-            },
           ]}
         />
       )}

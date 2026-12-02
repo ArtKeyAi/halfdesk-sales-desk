@@ -142,3 +142,12 @@ export function Labelled({ label, children, hint }: { label: string; children: R
 
 export const options = (values: readonly string[]) => values.map((value) => ({ value, label: sentence(value) }));
 export { sentence };
+
+/** A table cell's buttons, kept wide enough for their labels (a truncating label otherwise shrinks to its icon). */
+export function RowButtons({ width, children }: { width: number; children: ReactNode }) {
+  return (
+    <div className="flex justify-end" style={{ minWidth: width }}>
+      {children}
+    </div>
+  );
+}

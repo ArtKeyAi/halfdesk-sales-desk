@@ -165,22 +165,6 @@ export function Leads() {
             { key: 'fit', title: 'Fit', numeric: true, width: '72px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => (num(row, 'fit_score') === null ? <span className="text-fg-tertiary">–</span> : String(num(row, 'fit_score'))) },
             { key: 'status', title: 'Status', width: '140px', value: (row) => text(row, 'status'), render: (row) => <PersonStatus row={row} /> },
             { key: 'touch', title: 'Last touch', width: '120px', value: (row) => text(row, 'last_touch'), render: (row) => <span className="text-fg-secondary">{formatRelative(text(row, 'last_touch'))}</span> },
-            {
-              key: 'actions',
-              title: '',
-              sortable: false,
-              width: '156px',
-              render: (row) =>
-                ['new', 'ready', 'nurture'].includes(text(row, 'status') || 'new') && text(row, 'email') ? (
-                  <WorkflowButton workflow="write-outreach" collection="people" record={row} inputs={{ person: row.id }} size="sm" variant="ghost">
-                    Write sequence
-                  </WorkflowButton>
-                ) : text(row, 'company') ? (
-                  <WorkflowButton workflow="research-account" inputs={{ domain: text(row, 'company'), person: row.id }} size="sm" variant="ghost">
-                    Research
-                  </WorkflowButton>
-                ) : null,
-            },
           ]}
         />
       )}
