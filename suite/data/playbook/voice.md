@@ -1,6 +1,6 @@
 ---
 title: Voice
-updated: "2026-11-01"
+updated: "2026-11-02"
 sample: true
 ---
 

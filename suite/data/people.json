@@ -1,7 +1,7 @@
 [
   {
     "id": "dana.reyes@harborhvac.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Dana Reyes",
     "title": "Operations Director",
     "company": "harborhvac.test",
@@ -14,14 +14,14 @@
     "fit_reason": "Owns scheduling and both dispatchers; signs up to $20,000.",
     "source": "Website form",
     "source_url": "https://harborhvac.test/team",
-    "last_touch": "2026-11-27",
-    "next_touch": "2026-12-01",
+    "last_touch": "2026-11-28",
+    "next_touch": "2026-12-02",
     "notes": "Champion. The owner signs above $20,000 and isn't named on the site.",
     "sample": true
   },
   {
     "id": "marcus.webb@brightlineplumbing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Marcus Webb",
     "title": "Owner",
     "company": "brightlineplumbing.test",
@@ -33,13 +33,13 @@
     "fit_score": 82,
     "fit_reason": "Owner; saw the demo and the proposal.",
     "source": "Outbound",
-    "last_touch": "2026-11-22",
-    "next_touch": "2026-12-03",
+    "last_touch": "2026-11-23",
+    "next_touch": "2026-12-04",
     "sample": true
   },
   {
     "id": "marcus-web@brightlineplumbing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Marcus Web",
     "title": "Owner",
     "company": "brightlineplumbing.test",
@@ -50,7 +50,7 @@
   },
   {
     "id": "jen-ortiz@brightlineplumbing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Jen Ortiz",
     "title": "Office Manager",
     "company": "brightlineplumbing.test",
@@ -63,7 +63,7 @@
   },
   {
     "id": "priya.nair@voltandco.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Priya Nair",
     "title": "COO",
     "company": "voltandco.test",
@@ -75,13 +75,13 @@
     "fit_score": 88,
     "fit_reason": "Runs operations for both shops; owns the contract.",
     "source": "Referral",
-    "last_touch": "2026-11-22",
-    "next_touch": "2026-12-01",
+    "last_touch": "2026-11-23",
+    "next_touch": "2026-12-02",
     "sample": true
   },
   {
     "id": "sean.murphy@voltandco.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Sean Murphy",
     "title": "Dispatch Manager",
     "company": "voltandco.test",
@@ -90,12 +90,12 @@
     "location": "Austin, TX",
     "status": "meeting",
     "source": "Referral",
-    "last_touch": "2026-11-01",
+    "last_touch": "2026-11-02",
     "sample": true
   },
   {
     "id": "tom.alvarez@northsidehome.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Tom Alvarez",
     "title": "General Manager",
     "company": "northsidehome.test",
@@ -107,13 +107,13 @@
     "fit_score": 76,
     "fit_reason": "Runs the office and the one dispatcher.",
     "source": "Outbound",
-    "last_touch": "2026-11-30",
-    "next_touch": "2026-12-01",
+    "last_touch": "2026-12-01",
+    "next_touch": "2026-12-02",
     "sample": true
   },
   {
     "id": "erin.walsh@northsidehome.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Erin Walsh",
     "title": "Dispatcher",
     "company": "northsidehome.test",
@@ -127,7 +127,7 @@
   },
   {
     "id": "rosa.diaz@copperline.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Rosa Diaz",
     "title": "Owner",
     "company": "copperline.test",
@@ -136,12 +136,12 @@
     "location": "Spokane, WA",
     "status": "customer",
     "source": "Referral",
-    "last_touch": "2026-10-22",
+    "last_touch": "2026-10-23",
     "sample": true
   },
   {
     "id": "ben.tran@copperline.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Ben Tran",
     "title": "Dispatcher",
     "company": "copperline.test",
@@ -154,7 +154,7 @@
   },
   {
     "id": "hannah.brooks@mapleridgemech.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Hannah Brooks",
     "title": "General Manager",
     "company": "mapleridgemech.test",
@@ -163,12 +163,12 @@
     "location": "Hamilton, ON",
     "status": "customer",
     "source": "Inbound",
-    "last_touch": "2026-08-28",
+    "last_touch": "2026-08-29",
     "sample": true
   },
   {
     "id": "luis.ortega@mapleridgemech.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Luis Ortega",
     "title": "Office Manager",
     "company": "mapleridgemech.test",
@@ -181,7 +181,7 @@
   },
   {
     "id": "owen.price@keelstreet.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Owen Price",
     "title": "Owner",
     "company": "keelstreet.test",
@@ -190,12 +190,12 @@
     "location": "Boise, ID",
     "status": "customer",
     "source": "Event",
-    "last_touch": "2026-07-04",
+    "last_touch": "2026-07-05",
     "sample": true
   },
   {
     "id": "kim.ward@keelstreet.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Kim Ward",
     "title": "Dispatcher",
     "company": "keelstreet.test",
@@ -208,7 +208,7 @@
   },
   {
     "id": "victor.hughes@ironwoodair.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Victor Hughes",
     "title": "Owner",
     "company": "ironwoodair.test",
@@ -218,14 +218,14 @@
     "status": "nurture",
     "fit_score": 74,
     "source": "Outbound",
-    "last_touch": "2026-09-17",
-    "next_touch": "2026-12-31",
+    "last_touch": "2026-09-18",
+    "next_touch": "2027-01-01",
     "notes": "Lost on price against Crewlane; check back before the spring rush.",
     "sample": true
   },
   {
     "id": "aisha.patel@lakeshoredrain.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Aisha Patel",
     "title": "Operations Manager",
     "company": "lakeshoredrain.test",
@@ -234,12 +234,12 @@
     "location": "Milwaukee, WI",
     "status": "nurture",
     "source": "Outbound",
-    "last_touch": "2026-07-04",
+    "last_touch": "2026-07-05",
     "sample": true
   },
   {
     "id": "rachel.kim@cedarpestcontrol.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Rachel Kim",
     "title": "Operations Director",
     "company": "cedarpestcontrol.test",
@@ -251,13 +251,13 @@
     "fit_reason": "Owns routing for the quarterly plans.",
     "source": "Find leads",
     "source_url": "https://cedarpestcontrol.test/team",
-    "last_touch": "2026-11-25",
-    "next_touch": "2026-12-02",
+    "last_touch": "2026-11-26",
+    "next_touch": "2026-12-03",
     "sample": true
   },
   {
     "id": "david.ross@cedarpestcontrol.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "David Ross",
     "title": "Owner",
     "company": "cedarpestcontrol.test",
@@ -273,7 +273,7 @@
   },
   {
     "id": "tara-singh@cedarpestcontrol.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Tara Singh",
     "title": "Office Manager",
     "company": "cedarpestcontrol.test",
@@ -284,7 +284,7 @@
   },
   {
     "id": "laura.chen@clearviewcleaning.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Laura Chen",
     "title": "VP Operations",
     "company": "clearviewcleaning.test",
@@ -297,12 +297,12 @@
     "fit_reason": "Runs about 40 crews; hiring crew leads.",
     "source": "Find leads",
     "source_url": "https://clearviewcleaning.test/about",
-    "last_touch": "2026-12-01",
+    "last_touch": "2026-12-02",
     "sample": true
   },
   {
     "id": "sofia.martin@clearviewcleaning.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Sofia Martin",
     "title": "Operations Lead",
     "company": "clearviewcleaning.test",
@@ -317,7 +317,7 @@
   },
   {
     "id": "paul.gagnon@clearviewcleaning.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Paul Gagnon",
     "title": "Owner",
     "company": "clearviewcleaning.test",
@@ -331,7 +331,7 @@
   },
   {
     "id": "jordan.lee@summitroofing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Jordan Lee",
     "title": "General Manager",
     "company": "summitroofing.test",
@@ -343,12 +343,12 @@
     "fit_score": 70,
     "fit_reason": "Runs crew scheduling; busy through storm season.",
     "source": "Find leads",
-    "next_touch": "2026-12-03",
+    "next_touch": "2026-12-04",
     "sample": true
   },
   {
     "id": "mia.torres@summitroofing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Mia Torres",
     "title": "Operations Director",
     "company": "summitroofing.test",
@@ -364,7 +364,7 @@
   },
   {
     "id": "chris.morgan@summitroofing.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Chris Morgan",
     "title": "Dispatch Lead",
     "company": "summitroofing.test",
@@ -378,7 +378,7 @@
   },
   {
     "id": "ryan.cole@freemail.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Ryan Cole",
     "title": "Service Manager",
     "company": "summitroofing.test",
@@ -392,7 +392,7 @@
   },
   {
     "id": "ben.clarke@birchgaragedoors.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Ben Clarke",
     "title": "General Manager",
     "company": "birchgaragedoors.test",
@@ -404,12 +404,12 @@
     "fit_reason": "Juggles same-day repairs around installs.",
     "source": "Find leads",
     "source_url": "https://birchgaragedoors.test/contact",
-    "next_touch": "2026-12-04",
+    "next_touch": "2026-12-05",
     "sample": true
   },
   {
     "id": "nadia-lewis@birchgaragedoors.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Nadia Lewis",
     "title": "Owner",
     "company": "birchgaragedoors.test",
@@ -421,7 +421,7 @@
   },
   {
     "id": "grace.liu@pinecrestappliance.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Grace Liu",
     "title": "Owner",
     "company": "pinecrestappliance.test",
@@ -430,13 +430,13 @@
     "location": "Halifax, NS",
     "status": "do not contact",
     "source": "Trade show list",
-    "last_touch": "2026-11-07",
+    "last_touch": "2026-11-08",
     "notes": "Asked to be taken off the list.",
     "sample": true
   },
   {
     "id": "noah.bennett@pinecrestappliance.test",
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "name": "Noah Bennett",
     "title": "Office Manager",
     "company": "pinecrestappliance.test",

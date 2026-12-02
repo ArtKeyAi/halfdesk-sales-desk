@@ -113,12 +113,14 @@ function CompanyForm() {
     }
   };
   return (
-    <form
+    <div
       className="flex flex-col gap-4"
       style={{ maxWidth: 640 }}
-      onSubmit={(event) => {
-        event.preventDefault();
-        void submit();
+      onKeyDown={(event) => {
+        if (event.key === 'Enter' && !event.defaultPrevented && (event.target as HTMLElement).tagName === 'INPUT') {
+          event.preventDefault();
+          void submit();
+        }
       }}
     >
       {profile?.sample && <Notice>This is the sample company. Clear the sample data in Settings to set up your own.</Notice>}
@@ -155,10 +157,10 @@ function CompanyForm() {
       </Labelled>
       {error && <Notice tone="failed">{error}</Notice>}
       <div className="flex items-center gap-3">
-        <Button type="submit">Save</Button>
+        <Button type="button" onClick={() => void submit()}>Save</Button>
         {saved && <span className="text-caption text-fg-tertiary">Saved</span>}
       </div>
-    </form>
+    </div>
   );
 }
 
@@ -221,11 +223,13 @@ function DoNotContact() {
   };
   return (
     <Section title="Do not contact" count={dnc.data?.length} description="Addresses and whole domains that never get an email. The send action refuses them in its own code, and unsubscribes land here on their own.">
-      <form
+      <div
         className="mb-4 flex flex-wrap items-end gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void add();
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.defaultPrevented && (event.target as HTMLElement).tagName === 'INPUT') {
+            event.preventDefault();
+            void add();
+          }
         }}
       >
         <Labelled label="Email or domain">
@@ -234,10 +238,10 @@ function DoNotContact() {
         <Labelled label="Reason">
           <Input value={reason} onChange={(event) => setReason(event.target.value)} placeholder="Asked not to be contacted" style={{ width: 240 }} />
         </Labelled>
-        <Button type="submit" disabled={!value.trim()}>
+        <Button type="button" onClick={() => void add()} disabled={!value.trim()}>
           Add
         </Button>
-      </form>
+      </div>
       <Table<RecordRow>
         rows={dnc.data}
         loading={dnc.loading}

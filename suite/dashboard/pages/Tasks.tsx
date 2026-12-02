@@ -128,11 +128,13 @@ function AddTaskDialog({ open, onOpenChange, link }: { open: boolean; onOpenChan
       <DialogContent>
         <DialogTitle>Add task</DialogTitle>
         <DialogDescription>Something to do, and when. Link it to a deal to see it there too.</DialogDescription>
-        <form
+        <div
           className="mt-4 flex flex-col gap-4"
-          onSubmit={(event) => {
-            event.preventDefault();
-            void submit();
+          onKeyDown={(event) => {
+            if (event.key === 'Enter' && !event.defaultPrevented && (event.target as HTMLElement).tagName === 'INPUT') {
+              event.preventDefault();
+              void submit();
+            }
           }}
         >
           <Labelled label="Task">
@@ -181,11 +183,11 @@ function AddTaskDialog({ open, onOpenChange, link }: { open: boolean; onOpenChan
             <Button type="button" variant="ghost" onClick={() => onOpenChange(false)}>
               Cancel
             </Button>
-            <Button type="submit" variant="primary" disabled={!title.trim()}>
+            <Button type="button" onClick={() => void submit()} variant="primary" disabled={!title.trim()}>
               Add task
             </Button>
           </div>
-        </form>
+        </div>
       </DialogContent>
     </Dialog>
   );

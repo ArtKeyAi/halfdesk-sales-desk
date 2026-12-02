@@ -1,23 +1,23 @@
 [
   {
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "value": "grace.liu@pinecrestappliance.test",
     "kind": "email",
     "reason": "Replied asking to be taken off the list",
-    "added": "2026-11-07"
+    "added": "2026-11-08"
   },
   {
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "value": "info@summitroofing.test",
     "kind": "email",
     "reason": "Shared inbox; they asked us to write to people directly",
-    "added": "2026-11-01"
+    "added": "2026-11-02"
   },
   {
-    "updatedAt": "2026-12-01T21:06:50.827Z",
+    "updatedAt": "2026-12-02T00:55:54.093Z",
     "value": "competitor.test",
     "kind": "domain",
     "reason": "A competitor",
-    "added": "2026-09-02"
+    "added": "2026-09-03"
   }
 ]

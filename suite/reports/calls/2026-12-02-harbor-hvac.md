@@ -4,7 +4,7 @@ kind: call prep
 account: harborhvac.test
 deal: harbor-hvac-rollout
 person: dana.reyes@harborhvac.test
-date: "2026-12-01"
+date: "2026-12-02"
 ---
 
 ## The call
@@ -13,18 +13,18 @@ Today at 2:00 pm, 45 minutes, demo. Dana Reyes (Operations Director) and Kevin P
 
 ## Account snapshot
 
-Heating and cooling contractor, about 85 people, Tacoma and a second shop in Olympia opened 2026-10-12. Deal: Harbor HVAC rollout, demo stage, $28,800 a year for about 40 technicians, closing 2026-12-31, best case. Brief: reports/accounts/harborhvac.test.md.
+Heating and cooling contractor, about 85 people, Tacoma and a second shop in Olympia opened 2026-10-13. Deal: Harbor HVAC rollout, demo stage, $28,800 a year for about 40 technicians, closing 2027-01-01, best case. Brief: reports/accounts/harborhvac.test.md.
 
 ## Who's in the room
 
 - **Dana Reyes, Operations Director.** Champion. Signs up to $20,000; the owner signs above. Wants both shops on one board before the spring rush.
-- **Kevin Park, Dispatch Manager.** New to us: Dana added him to the invite on 2026-11-27; no record in People yet. Runs the whiteboard day to day, so he will judge the board, and he will feel the change first (inference).
+- **Kevin Park, Dispatch Manager.** New to us: Dana added him to the invite on 2026-11-28; no record in People yet. Runs the whiteboard day to day, so he will judge the board, and he will feel the change first (inference).
 
 ## What's happened so far
 
-- 2026-11-10: Dana's website form: "opening a second shop and the whiteboard won't scale."
-- 2026-11-23: discovery call. Two dispatchers for about 40 techs; whiteboard plus a shared spreadsheet; techs phone in for every change; after-hours calls go to voicemail; they tried Crewlane last year and the techs stopped using it (too many logins, Dana said); want to be live before March.
-- 2026-11-26: we confirmed the demo by email; 2026-11-27: Dana replied adding Kevin.
+- 2026-11-11: Dana's website form: "opening a second shop and the whiteboard won't scale."
+- 2026-11-24: discovery call. Two dispatchers for about 40 techs; whiteboard plus a shared spreadsheet; techs phone in for every change; after-hours calls go to voicemail; they tried Crewlane last year and the techs stopped using it (too many logins, Dana said); want to be live before March.
+- 2026-11-27: we confirmed the demo by email; 2026-11-28: Dana replied adding Kevin.
 
 ## Open threads
 
@@ -40,7 +40,7 @@ Heating and cooling contractor, about 85 people, Tacoma and a second shop in Oly
 4. Who besides the owner needs to see this before you start a trial?
 
 **Likely objections**
-- "The techs won't use another app." Concern underneath: the last rollout failed. Show the tech view (today's jobs, one tap to "on my way") and offer to start with one Olympia crew for 30 days. Proof: their own 2026-11-23 answer that the logins were the problem.
+- "The techs won't use another app." Concern underneath: the last rollout failed. Show the tech view (today's jobs, one tap to "on my way") and offer to start with one Olympia crew for 30 days. Proof: their own 2026-11-24 answer that the logins were the problem.
 - "Per-tech pricing grows as we hire." Concern underneath: cost as they add six techs. New technicians are prorated mid-year (playbook, objections).
 
 **Bring**
@@ -49,8 +49,8 @@ Heating and cooling contractor, about 85 people, Tacoma and a second shop in Oly
 
 ## Sources
 
-- Tasks: "Harbor HVAC demo", due 2026-12-01T14:00
-- Activities: website form 2026-11-10; discovery call 2026-11-23; email out 2026-11-26
-- Reply from Dana Reyes, 2026-11-27
+- Tasks: "Harbor HVAC demo", due 2026-12-02T14:00
+- Activities: website form 2026-11-11; discovery call 2026-11-24; email out 2026-11-27
+- Reply from Dana Reyes, 2026-11-28
 - Deal harbor-hvac-rollout; reports/accounts/harborhvac.test.md
 - data/playbook/objections.md

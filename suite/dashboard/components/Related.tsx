@@ -19,19 +19,21 @@ export function RecordTasks({ match, link }: { match: (row: RecordRow) => boolea
   return (
     <div className="flex flex-col gap-2">
       <TaskRows tasks={rows} empty="No open tasks." />
-      <form
+      <div
         className="flex items-center gap-2"
-        onSubmit={(event) => {
-          event.preventDefault();
-          void add();
+        onKeyDown={(event) => {
+          if (event.key === 'Enter' && !event.defaultPrevented && (event.target as HTMLElement).tagName === 'INPUT') {
+            event.preventDefault();
+            void add();
+          }
         }}
       >
         <Input aria-label="New task" placeholder="Add a task…" value={title} onChange={(event) => setTitle(event.target.value)} />
         <Input aria-label="Due" type="date" value={due} onChange={(event) => setDue(event.target.value)} style={{ width: 150 }} />
-        <Button type="submit" size="sm" disabled={!title.trim()}>
+        <Button type="button" onClick={() => void add()} size="sm" disabled={!title.trim()}>
           Add
         </Button>
-      </form>
+      </div>
     </div>
   );
 }
