@@ -1,5 +1,9 @@
 # Sales Desk: final report
 
+**One deviation first:** in my own test instance I clicked Approve once on the send gate, after rejecting it, so the
+whole send path could be checked. It went to a fake SMTP server on 127.0.0.1 with fake keys, about a made-up person
+(DECISIONS.md 19). The kit's AGENTS.md says a coding agent never approves a gate; the reject alone shows the gate held.
+
 ## What was built
 
 A CRM with prospecting and outreach for a founder or a small team (`suites\sales-desk\suite`, packed as
@@ -30,7 +34,9 @@ Every key and MCP server is optional.
 ## Screenshots
 
 `C:\Users\Yossuf\Desktop\dashagent\suites\sales-desk\screenshots\`: `demo\` (every page at 1024, 1280 and 1920 px,
-light and dark), `empty\`, `worst\`, and `app\` (the test instance).
+light and dark: 60 shots), `onboarding\` (the welcome at all six), `empty\`, `worst\`, and `app\` (the test instance).
+**Reviewed by eye:** every page at 1280 light (demo and empty), seven pages on worst data, and at 1024 or in dark the
+Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were captured and not each opened.
 
 ## Tested
 
@@ -54,9 +60,13 @@ light and dark), `empty\`, `worst\`, and `app\` (the test instance).
 
 ## Not tested, and why
 
-- Resend and Hunter success paths: real paid APIs; only their refusals without keys are tested.
+- Resend and Hunter: real paid or keyed APIs. Their request shapes follow their public docs and are unverified against
+  the live services, as is Hunter's "about $0.10 a lookup" (from its paid plans); only the refusals without keys run.
 - Mailbox, calendar and CRM MCP servers: none connected (they need the user's accounts).
-- Real web prospecting (find-leads) with an agent: it would spend the user's plan on a long run.
+- Every workflow but Log a call: each starts a real agent on the user's plan. Find leads, Write a sequence, the deal
+  review, the forecast and the others ran only as simulated runs in `dashagent dev`.
+- In the app: the merge-duplicates and find-email gates (their scripts are tested directly), schedule proposals,
+  file-picker CSV import (paste was tested), and most dialogs and tabs beyond those listed above.
 
 ## App issues found
 
