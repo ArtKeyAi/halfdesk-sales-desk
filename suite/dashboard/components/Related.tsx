@@ -1,5 +1,5 @@
 import { Button, DocumentView, Input, Section, useFiles, type DashboardFile, type RecordRow } from '@halfdesk/dashboard';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { addDays, formatDay, text, today, useRows } from '../lib/data';
 import { save } from '../lib/mutations';
 import { EmailStatus } from './bits';
@@ -70,13 +70,18 @@ const field = (file: DashboardFile, name: string) => (file.fields?.[name] === un
 export function RecordDocs({ match }: { match: (file: DashboardFile) => boolean }) {
   const files = useFiles('reports/**/*.md', { fields: true });
   const [openPath, setOpenPath] = useState<string | null>(null);
+  const opened = useRef<HTMLLIElement | null>(null);
+  // An opened document can land below the fold of a long sheet: bring its title to the top.
+  useEffect(() => {
+    if (openPath) opened.current?.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }, [openPath]);
   const rows = (files.data ?? []).filter(match).sort((a, b) => (field(b, 'date') || String(b.modifiedAt)).localeCompare(field(a, 'date') || String(a.modifiedAt)));
   if (rows.length === 0) return null;
   return (
     <Section title="Documents" count={rows.length}>
       <ul className="flex flex-col divide-y divide-border">
         {rows.map((file) => (
-          <li key={file.path} className="flex flex-col py-2">
+          <li key={file.path} ref={openPath === file.path ? opened : undefined} className="flex flex-col py-2" style={{ scrollMarginTop: 16 }}>
             <button
               type="button"
               className="flex items-center gap-3 rounded-sm text-left cursor-pointer hover:bg-bg-muted"

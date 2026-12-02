@@ -1,5 +1,6 @@
 import {
   Button,
+  Combobox,
   Notice,
   Section,
   Skeleton,
@@ -98,6 +99,20 @@ export function DealView({ id }: { id: string }) {
           </Labelled>
           <Labelled label="Next step by">
             <InlineText label="Next step by" type="date" value={text(deal, 'next_step_date')} onSave={(value) => set('next_step_date', value)} />
+          </Labelled>
+          <Labelled label="Company">
+            <Combobox
+              value={domain}
+              onValueChange={(value) => {
+                if (value === domain) return;
+                // The contact works at the old company: keep them only if they're at the new one too.
+                const keep = contact && text(contact, 'company') === value;
+                void save('deals', deal.id, { company: value || null, ...(keep ? {} : { contact: null }) });
+              }}
+              placeholder="Choose a company"
+              noun={['company', 'companies']}
+              options={(companies.data ?? []).map((row) => ({ value: row.id, label: text(row, 'name') || row.id, description: row.id }))}
+            />
           </Labelled>
           <Labelled label="Contact">
             {contacts.length > 0 ? (

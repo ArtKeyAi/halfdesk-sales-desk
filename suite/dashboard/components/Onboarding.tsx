@@ -67,8 +67,15 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
   const [adding, setAdding] = useState(false);
   const index = ORDER.indexOf(step);
 
-  const setField = (field: keyof Profile, value: string | number) => setProfile((current) => ({ ...current, [field]: value }));
-  const setC = (field: keyof Customer, value: string) => setCustomer((current) => ({ ...current, [field]: value }));
+  // Typing clears the last problem: it was about what was there before.
+  const setField = (field: keyof Profile, value: string | number) => {
+    setError(null);
+    setProfile((current) => ({ ...current, [field]: value }));
+  };
+  const setC = (field: keyof Customer, value: string) => {
+    setError(null);
+    setCustomer((current) => ({ ...current, [field]: value }));
+  };
   const next = () => setStep(ORDER[Math.min(index + 1, ORDER.length - 1)] ?? 'start');
   const back = () => setStep(ORDER[Math.max(index - 1, 0)] ?? 'welcome');
 
@@ -106,7 +113,7 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
   const finish = () => void saveProfile({ onboarded: true });
 
   return (
-    <div className="mx-auto flex w-full flex-col gap-8 py-8" style={{ maxWidth: 640 }}>
+    <div className="mx-auto flex w-full flex-col gap-6 py-6" style={{ maxWidth: 640 }}>
       {step !== 'welcome' && (
         <div className="flex items-center gap-3">
           <span className="text-caption text-fg-tertiary tabular-nums">
@@ -141,7 +148,7 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
       )}
 
       {step === 'business' && (
-        <StepBody title="Your business" lead="Every email, brief and forecast starts here. You can change it any time in Playbook.">
+        <StepBody title="Your business" lead="Every email, brief and forecast starts here. You can change it any time in Playbook." onSubmit={() => void continueBusiness()}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Labelled label="Company">
               <Input autoFocus value={profile.company ?? ''} onChange={(event) => setField('company', event.target.value)} placeholder="Fieldnote" />
@@ -151,17 +158,15 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
             </Labelled>
           </div>
           <Labelled label="What you sell, in one or two sentences" hint="Who it's for and the problem it solves. Agents use your words, so write it the way you'd say it.">
-            <Textarea rows={3} value={profile.product ?? ''} onChange={(event) => setField('product', event.target.value)} placeholder="Scheduling and dispatch software for home-service companies, so office managers stop juggling spreadsheets and techs get to more jobs a day." />
+            <Textarea rows={2} value={profile.product ?? ''} onChange={(event) => setField('product', event.target.value)} placeholder="Scheduling and dispatch software for home-service companies, so office managers stop juggling spreadsheets and techs get to more jobs a day." />
           </Labelled>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
             <Labelled label="Your name">
               <Input value={profile.name ?? ''} onChange={(event) => setField('name', event.target.value)} placeholder="Sam Carter" />
             </Labelled>
             <Labelled label="Your role">
               <Input value={profile.role ?? ''} onChange={(event) => setField('role', event.target.value)} placeholder="Founder" />
             </Labelled>
-          </div>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <Labelled label="Currency">
               <Select value={profile.currency ?? 'USD'} onValueChange={(value) => setField('currency', value)}>
                 <SelectTrigger aria-label="Currency">
@@ -181,21 +186,21 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
             </Labelled>
           </div>
           <Labelled label="Email signature">
-            <Textarea rows={3} value={profile.signature ?? ''} onChange={(event) => setField('signature', event.target.value)} placeholder={'Sam Carter\nFounder, Fieldnote'} />
+            <Textarea rows={2} value={profile.signature ?? ''} onChange={(event) => setField('signature', event.target.value)} placeholder={'Sam Carter\nFounder, Fieldnote'} />
           </Labelled>
           <Labelled label="Postal address" hint="Cold email laws (CAN-SPAM, CASL) want a real address under every email. The send action adds it.">
             <Input value={profile.address ?? ''} onChange={(event) => setField('address', event.target.value)} placeholder="Fieldnote Inc., 100 Main St, Austin, TX 78701" />
           </Labelled>
           <Footer error={error} onBack={back}>
-            <Button variant="primary" onClick={() => void continueBusiness()} disabled={saving}>
+            <LoadingButton type="submit" variant="primary" loading={saving}>
               Continue
-            </Button>
+            </LoadingButton>
           </Footer>
         </StepBody>
       )}
 
       {step === 'customer' && (
-        <StepBody title="Your ideal customer" lead="Who you win with. Leads are scored against it, and outreach speaks to its pains. Fill what you know, or let an agent draft it from your website.">
+        <StepBody title="Your ideal customer" lead="Who you win with. Leads are scored against it, and outreach speaks to its pains. Fill what you know, or let an agent draft it from your website." onSubmit={() => void continueCustomer(false)}>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <Labelled label="Industries">
               <Input autoFocus value={customer.industries} onChange={(event) => setC('industries', event.target.value)} placeholder="Plumbing, HVAC, electrical" />
@@ -220,8 +225,12 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
             <Input value={customer.dealbreakers} onChange={(event) => setC('dealbreakers', event.target.value)} placeholder="Under 5 staff, franchise HQ buys centrally" />
           </Labelled>
           <Footer error={error} onBack={back}>
-            {profile.website ? <Button onClick={() => void continueCustomer(true)}>Draft it from my website</Button> : null}
-            <Button variant="primary" onClick={() => void continueCustomer(false)}>
+            {profile.website ? (
+              <Button type="button" onClick={() => void continueCustomer(true)}>
+                Draft it from my website
+              </Button>
+            ) : null}
+            <Button type="submit" variant="primary">
               Continue
             </Button>
           </Footer>
@@ -265,15 +274,35 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
   );
 }
 
-function StepBody({ title, lead, children }: { title: string; lead: string; children: ReactNode }) {
+/** One step. With `onSubmit` its fields are a form: Enter in any field continues, as the primary button does. */
+function StepBody({ title, lead, children, onSubmit }: { title: string; lead: string; children: ReactNode; onSubmit?: () => void }) {
+  const head = (
+    <div className="flex flex-col gap-2">
+      <h1 className="text-title text-fg">{title}</h1>
+      <p className="text-body text-fg-secondary">{lead}</p>
+    </div>
+  );
+  const className = 'flex flex-col gap-4 starting:opacity-0 transition-opacity duration-240';
+  if (!onSubmit) {
+    return (
+      <section className={className}>
+        {head}
+        {children}
+      </section>
+    );
+  }
   return (
-    <section className="flex flex-col gap-5 starting:opacity-0 transition-opacity duration-240">
-      <div className="flex flex-col gap-2">
-        <h1 className="text-title text-fg">{title}</h1>
-        <p className="text-body text-fg-secondary">{lead}</p>
-      </div>
+    <form
+      className={className}
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSubmit();
+      }}
+    >
+      {head}
       {children}
-    </section>
+    </form>
   );
 }
 
@@ -282,7 +311,7 @@ function Footer({ error, onBack, children }: { error: string | null; onBack: () 
     <div className="flex flex-col gap-3 pt-2">
       {error && <Notice tone="failed">{error}</Notice>}
       <div className="flex items-center justify-between gap-2">
-        <Button variant="ghost" onClick={onBack}>
+        <Button type="button" variant="ghost" onClick={onBack}>
           Back
         </Button>
         <div className="flex items-center gap-2">{children}</div>

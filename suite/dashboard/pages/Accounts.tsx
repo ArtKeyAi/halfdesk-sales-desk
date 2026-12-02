@@ -1,5 +1,6 @@
-import { BriefcaseIcon, EmptyState, formatCount, Notice, Page, SearchInput, Segmented, Table, Toolbar, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
+import { BriefcaseIcon, Button, EmptyState, formatCount, Notice, Page, SearchInput, Segmented, Table, Toolbar, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
+import { AddAccountDialog } from '../components/AddAccount';
 import { Avatar, TwoLine } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { formatRelative, isOpenDeal, money, num, text, useProfile, useRows } from '../lib/data';
@@ -15,6 +16,7 @@ export function Accounts() {
   const { open, shown } = useSheets();
   const [query, setQuery] = useState('');
   const [tier, setTier] = useState<Tier>('all');
+  const [adding, setAdding] = useState(false);
 
   const stats = useMemo(() => {
     const map = new Map<string, { people: number; open: number; touch: string }>();
@@ -38,9 +40,12 @@ export function Accounts() {
       title="Accounts"
       description="Every company you sell to or might. Open one for its brief, its people and its deals."
       actions={
-        <WorkflowButton workflow="research-account" variant="primary">
-          Research account
-        </WorkflowButton>
+        <div className="flex flex-wrap items-start gap-2">
+          <Button onClick={() => setAdding(true)}>Add account</Button>
+          <WorkflowButton workflow="research-account" variant="primary">
+            Research account
+          </WorkflowButton>
+        </div>
       }
     >
       {companies.error && <Notice tone="failed">{companies.error}</Notice>}
@@ -63,7 +68,7 @@ export function Accounts() {
         <SearchInput value={query} onChange={setQuery} placeholder="Search accounts" />
       </Toolbar>
       {!companies.loading && (companies.data ?? []).length === 0 ? (
-        <EmptyState icon={BriefcaseIcon} title="No accounts yet" action={<WorkflowButton workflow="find-leads" inputs={{ count: 10 }}>Find leads</WorkflowButton>}>
+        <EmptyState icon={BriefcaseIcon} title="No accounts yet" action={<div className="flex gap-2"><WorkflowButton workflow="find-leads" inputs={{ count: 10 }}>Find leads</WorkflowButton><Button onClick={() => setAdding(true)}>Add account</Button></div>}>
           Companies arrive with your leads: found on public pages, imported from a list, or added with a deal.
         </EmptyState>
       ) : (
@@ -89,6 +94,7 @@ export function Accounts() {
           ]}
         />
       )}
+      <AddAccountDialog open={adding} onOpenChange={setAdding} />
     </Page>
   );
 }

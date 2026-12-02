@@ -18,6 +18,7 @@ import {
 } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { AddressStatus, Avatar, PersonStatus, TwoLine } from '../components/bits';
+import { AddLeadDialog } from '../components/AddLead';
 import { ImportLeadsDialog } from '../components/ImportLeads';
 import { useSheets } from '../components/Sheets';
 import { formatRelative, LIMIT, num, text, useRows } from '../lib/data';
@@ -45,6 +46,7 @@ export function Leads() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState('prospecting');
   const [importing, setImporting] = useState(false);
+  const [adding, setAdding] = useState(false);
 
   const company = useMemo(() => {
     const byDomain = new Map<string, RecordRow>();
@@ -79,6 +81,7 @@ export function Leads() {
       }
     >
       <div className="flex flex-wrap items-start gap-2">
+        <Button onClick={() => setAdding(true)}>Add lead</Button>
         <Button onClick={() => setImporting(true)}>Import CSV</Button>
         <ActionButton name="enrich-leads" inputs={{ limit: 25 }}>
           {unenriched > 0 ? `Enrich ${unenriched.toLocaleString()} ${unenriched === 1 ? 'company' : 'companies'}` : 'Enrich'}
@@ -126,6 +129,9 @@ export function Leads() {
                 Find 10 leads
               </WorkflowButton>
               <Button onClick={() => setImporting(true)}>Import CSV</Button>
+              <Button variant="ghost" onClick={() => setAdding(true)}>
+                Add one by hand
+              </Button>
             </div>
           }
         >
@@ -170,6 +176,7 @@ export function Leads() {
       )}
       {all.length >= LIMIT && <p className="text-caption text-fg-tertiary">Showing the {LIMIT.toLocaleString()} most recently changed people. Search narrows it down.</p>}
       <ImportLeadsDialog open={importing} onOpenChange={setImporting} />
+      <AddLeadDialog open={adding} onOpenChange={setAdding} />
     </Page>
   );
 }
