@@ -15,10 +15,11 @@ import {
 } from '@halfdesk/dashboard';
 import { useMemo, useState, type DragEvent, type KeyboardEvent } from 'react';
 import { AddDealDialog } from '../components/AddDeal';
-import { Health } from '../components/bits';
+import { Health, TwoLine, Wrap } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { getDealsByStage, moveDealLocal, type DealsByStage } from '../lib/board';
 import { daysBetween, formatDay, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, STAGES, stageLabel, text, today, useProfile, useRows } from '../lib/data';
+import { useWideBox } from '../lib/layout';
 import { setDealStage } from '../lib/mutations';
 import { CloseDealDialog } from '../components/CloseDeal';
 
@@ -293,10 +294,13 @@ function DealCard({
 
 function DealTable({ rows, currency, companyName }: { rows: RecordRow[]; currency: string; companyName: (domain: string) => string }) {
   const { open, shown } = useSheets();
+  const [box, wide] = useWideBox();
   return (
+    <div ref={box} className="min-w-0">
     <Table<RecordRow>
       rows={rows}
       rowKey={(row) => row.id}
+      minWidth={720}
       caption="Deals"
       initialSort={{ key: 'close', direction: 'asc' }}
       selectedKey={shown?.kind === 'deal' ? shown.id : null}
@@ -304,14 +308,15 @@ function DealTable({ rows, currency, companyName }: { rows: RecordRow[]; currenc
       limit={50}
       empty="No deals match."
       columns={[
-        { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium">{text(row, 'name')}</span> },
-        { key: 'company', title: 'Company', value: (row) => companyName(text(row, 'company')), render: (row) => companyName(text(row, 'company')) },
-        { key: 'stage', title: 'Stage', width: '120px', value: (row) => STAGES.findIndex((s) => s.value === text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },
+        { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <TwoLine max={wide ? 280 : 240} title={text(row, 'name')} caption={wide ? undefined : companyName(text(row, 'company')) || 'No company'} /> },
+        ...(wide ? [{ key: 'company', title: 'Company', value: (row: RecordRow) => companyName(text(row, 'company')), render: (row: RecordRow) => <Wrap>{companyName(text(row, 'company')) || '–'}</Wrap> }] : []),
+        { key: 'stage', title: 'Stage', width: '112px', value: (row) => STAGES.findIndex((s) => s.value === text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },
         { key: 'amount', title: 'Amount', numeric: true, width: '120px', value: (row) => num(row, 'amount') ?? -1, render: (row) => money(num(row, 'amount'), currency) },
-        { key: 'close', title: 'Close date', width: '130px', value: (row) => text(row, 'close_date') || '9999', render: (row) => formatDay(text(row, 'close_date')) },
-        { key: 'health', title: 'Health', width: '120px', value: (row) => text(row, 'health'), render: (row) => (isOpenDeal(row) ? <Health row={row} /> : '–') },
-        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step'), render: (row) => text(row, 'next_step') || <span className="text-fg-tertiary">–</span> },
+        { key: 'close', title: 'Close date', width: '120px', value: (row) => text(row, 'close_date') || '9999', render: (row) => formatDay(text(row, 'close_date')) },
+        { key: 'health', title: 'Health', width: '112px', value: (row) => text(row, 'health'), render: (row) => (isOpenDeal(row) ? <Health row={row} /> : '–') },
+        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step'), render: (row) => (text(row, 'next_step') ? <Wrap>{text(row, 'next_step')}</Wrap> : <span className="text-fg-tertiary">–</span>) },
       ]}
     />
+    </div>
   );
 }

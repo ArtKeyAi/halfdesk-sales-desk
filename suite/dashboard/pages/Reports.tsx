@@ -18,7 +18,7 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
-import { Health, RowButtons } from '../components/bits';
+import { Health, RowButtons, Wrap } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { formatDay, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, quarterOf, stageLabel, text, today, useProfile, useRows } from '../lib/data';
 
@@ -126,11 +126,11 @@ export function Reports() {
           limit={10}
           empty={openDeals.length === 0 ? 'No open deals yet. Add one on Pipeline.' : 'Every open deal is moving. Check pipeline flags the ones that stall.'}
           columns={[
-            { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium">{text(row, 'name')}</span> },
+            { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium"><Wrap>{text(row, 'name')}</Wrap></span> },
             { key: 'stage', title: 'Stage', width: '120px', value: (row) => stageLabel(text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },
             { key: 'amount', title: 'Amount', numeric: true, width: '120px', value: (row) => num(row, 'amount') ?? 0, render: (row) => money(num(row, 'amount'), currency) },
             { key: 'health', title: 'Health', width: '110px', value: (row) => text(row, 'health'), render: (row) => <Health row={row} /> },
-            { key: 'risk', title: 'Why', value: (row) => text(row, 'risk'), render: (row) => text(row, 'risk') },
+            { key: 'risk', title: 'Why', value: (row) => text(row, 'risk'), render: (row) => <Wrap muted>{text(row, 'risk')}</Wrap> },
             {
               key: 'actions',
               title: '',

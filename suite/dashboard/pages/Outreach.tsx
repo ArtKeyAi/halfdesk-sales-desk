@@ -26,7 +26,7 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useEffect, useMemo, useState } from 'react';
-import { EmailStatus, InlineSelect, Labelled, options } from '../components/bits';
+import { EmailStatus, InlineSelect, Labelled, options, RowButtons, Wrap } from '../components/bits';
 import { useSheets } from '../components/Sheets';
 import { Waiting } from '../components/Waiting';
 import { domainOf, formatDay, localDateTime, num, text, today, useRows } from '../lib/data';
@@ -279,7 +279,7 @@ function Scheduled({ rows }: { rows: RecordRow[] }) {
       onRowClick={(row) => text(row, 'person') && open({ kind: 'person', id: text(row, 'person') })}
       columns={[
         { key: 'to', title: 'To', value: (row) => text(row, 'to'), render: (row) => text(row, 'to') },
-        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => text(row, 'subject') },
+        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => <Wrap>{text(row, 'subject')}</Wrap> },
         { key: 'step', title: 'Email', numeric: true, width: '72px', value: (row) => num(row, 'step') ?? 1, render: (row) => num(row, 'step') ?? 1 },
         {
           key: 'on',
@@ -293,7 +293,7 @@ function Scheduled({ rows }: { rows: RecordRow[] }) {
             </span>
           ),
         },
-        { key: 'actions', title: '', sortable: false, width: '136px', render: (row) => <Button size="sm" variant="ghost" onClick={(event) => { event.stopPropagation(); void save('emails', row.id, { status: 'draft' }); }}>Back to draft</Button> },
+        { key: 'actions', title: '', sortable: false, width: '136px', render: (row) => <RowButtons width={112}><Button size="sm" variant="ghost" onClick={() => void save('emails', row.id, { status: 'draft' })}>Back to draft</Button></RowButtons> },
       ]}
     />
   );
@@ -312,10 +312,10 @@ function Sent({ rows }: { rows: RecordRow[] }) {
       onRowClick={(row) => text(row, 'person') && open({ kind: 'person', id: text(row, 'person') })}
       columns={[
         { key: 'to', title: 'To', value: (row) => text(row, 'to'), render: (row) => text(row, 'to') },
-        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => text(row, 'subject') },
+        { key: 'subject', title: 'Subject', value: (row) => text(row, 'subject'), render: (row) => <Wrap>{text(row, 'subject')}</Wrap> },
         { key: 'sent', title: 'Sent', width: '130px', value: (row) => text(row, 'sent_at'), render: (row) => formatDay(text(row, 'sent_at')) },
         { key: 'status', title: 'Status', width: '120px', value: (row) => text(row, 'status'), render: (row) => <EmailStatus row={row} /> },
-        { key: 'error', title: 'Problem', value: (row) => text(row, 'error'), render: (row) => <span className="text-fg-secondary">{text(row, 'error') || ''}</span> },
+        { key: 'error', title: 'Problem', value: (row) => text(row, 'error'), render: (row) => <Wrap muted>{text(row, 'error') || ''}</Wrap> },
       ]}
     />
   );

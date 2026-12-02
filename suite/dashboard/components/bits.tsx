@@ -143,11 +143,33 @@ export function Labelled({ label, children, hint }: { label: string; children: R
 export const options = (values: readonly string[]) => values.map((value) => ({ value, label: sentence(value) }));
 export { sentence };
 
-/** A table cell's buttons, kept wide enough for their labels (a truncating label otherwise shrinks to its icon). */
+/**
+ * A table cell's buttons, kept wide enough for their labels (a truncating label otherwise shrinks to its icon). A click
+ * or a key on them stays theirs: it never also opens the row.
+ */
 export function RowButtons({ width, children }: { width: number; children: ReactNode }) {
   return (
-    <div className="flex justify-end" style={{ minWidth: width }}>
+    <div className="flex justify-end" style={{ minWidth: width }} onClick={(event) => event.stopPropagation()} onKeyDown={(event) => event.stopPropagation()}>
       {children}
     </div>
+  );
+}
+
+/** Plain text in a table cell that may break anywhere, so one long word never widens its column. */
+export function Wrap({ children, muted = false }: { children: ReactNode; muted?: boolean }) {
+  return (
+    <span dir="auto" className={muted ? 'text-fg-secondary' : undefined} style={{ overflowWrap: 'anywhere' }}>
+      {children}
+    </span>
+  );
+}
+
+/** A status (or any short value) with a quiet caption under it: how a folded column still shows on a narrow frame. */
+export function WithCaption({ children, caption }: { children: ReactNode; caption: ReactNode }) {
+  return (
+    <span className="flex min-w-0 flex-col">
+      {children}
+      <span className="truncate text-caption text-fg-tertiary">{caption}</span>
+    </span>
   );
 }

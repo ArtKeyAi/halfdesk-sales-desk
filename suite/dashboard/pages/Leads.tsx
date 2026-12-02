@@ -17,11 +17,12 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
-import { AddressStatus, Avatar, PersonStatus, TwoLine } from '../components/bits';
+import { AddressStatus, Avatar, PersonStatus, TwoLine, WithCaption } from '../components/bits';
 import { AddLeadDialog } from '../components/AddLead';
 import { ImportLeadsDialog } from '../components/ImportLeads';
 import { useSheets } from '../components/Sheets';
 import { formatRelative, LIMIT, num, text, useRows } from '../lib/data';
+import { useWideBox } from '../lib/layout';
 
 const FILTERS = [
   { value: 'prospecting', label: 'Prospecting' },
@@ -47,6 +48,12 @@ export function Leads() {
   const [filter, setFilter] = useState('prospecting');
   const [importing, setImporting] = useState(false);
   const [adding, setAdding] = useState(false);
+  const [box, wide] = useWideBox();
+  const cell = wide ? 220 : 190;
+  const touched = (row: RecordRow) => {
+    const when = formatRelative(text(row, 'last_touch'));
+    return when === '–' ? 'Not touched yet' : `Touched ${when}`;
+  };
 
   const company = useMemo(() => {
     const byDomain = new Map<string, RecordRow>();
@@ -119,6 +126,7 @@ export function Leads() {
         <SearchInput value={query} onChange={setQuery} placeholder="Search leads" />
       </Toolbar>
 
+      <div ref={box} className="min-w-0">
       {!people.loading && all.length === 0 ? (
         <EmptyState
           icon={UsersIcon}
@@ -144,7 +152,7 @@ export function Leads() {
           rowKey={(row) => row.id}
           caption="Leads"
           limit={50}
-          minWidth={880}
+          minWidth={720}
           initialSort={{ key: 'fit', direction: 'desc' }}
           selectedKey={shown?.kind === 'person' ? shown.id : null}
           onRowClick={(row) => open({ kind: 'person', id: row.id })}
@@ -154,26 +162,27 @@ export function Leads() {
               key: 'name',
               title: 'Name',
               value: (row) => text(row, 'name'),
-              render: (row) => <TwoLine lead={<Avatar name={text(row, 'name')} />} title={text(row, 'name')} caption={text(row, 'title') || undefined} />,
+              render: (row) => <TwoLine max={cell + 10} lead={<Avatar name={text(row, 'name')} />} title={text(row, 'name')} caption={text(row, 'title') || undefined} />,
             },
             {
               key: 'company',
               title: 'Company',
               value: (row) => text(company(text(row, 'company')), 'name') || text(row, 'company'),
-              render: (row) => <TwoLine title={text(company(text(row, 'company')), 'name') || text(row, 'company') || '–'} caption={text(row, 'company') || undefined} />,
+              render: (row) => <TwoLine max={cell} title={text(company(text(row, 'company')), 'name') || text(row, 'company') || '–'} caption={text(row, 'company') || undefined} />,
             },
             {
               key: 'email',
               title: 'Email',
               value: (row) => text(row, 'email'),
-              render: (row) => (text(row, 'email') ? <TwoLine title={<span className="font-normal">{text(row, 'email')}</span>} caption={<AddressStatus row={row} />} /> : <span className="text-fg-tertiary">No email yet</span>),
+              render: (row) => (text(row, 'email') ? <TwoLine max={cell} title={<span className="font-normal">{text(row, 'email')}</span>} caption={<AddressStatus row={row} />} /> : <span className="text-fg-tertiary">No email yet</span>),
             },
-            { key: 'fit', title: 'Fit', numeric: true, width: '72px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => { const fit = num(row, 'fit_score'); return fit === null || fit < 0 || fit > 100 ? <span className="text-fg-tertiary">–</span> : String(Math.round(fit)); } },
-            { key: 'status', title: 'Status', width: '140px', value: (row) => text(row, 'status'), render: (row) => <PersonStatus row={row} /> },
-            { key: 'touch', title: 'Last touch', width: '120px', value: (row) => text(row, 'last_touch'), render: (row) => <span className="text-fg-secondary">{formatRelative(text(row, 'last_touch'))}</span> },
+            { key: 'fit', title: 'Fit', numeric: true, width: '64px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => { const fit = num(row, 'fit_score'); return fit === null || fit < 0 || fit > 100 ? <span className="text-fg-tertiary">–</span> : String(Math.round(fit)); } },
+            { key: 'status', title: 'Status', width: wide ? '130px' : '160px', value: (row) => text(row, 'status'), render: (row) => (wide ? <PersonStatus row={row} /> : <WithCaption caption={touched(row)}><PersonStatus row={row} /></WithCaption>) },
+            ...(wide ? [{ key: 'touch', title: 'Last touch', width: '120px', value: (row: RecordRow) => text(row, 'last_touch'), render: (row: RecordRow) => <span className="text-fg-secondary">{formatRelative(text(row, 'last_touch'))}</span> }] : []),
           ]}
         />
       )}
+      </div>
       {all.length >= LIMIT && <p className="text-caption text-fg-tertiary">Showing the {LIMIT.toLocaleString()} most recently changed people. Search narrows it down.</p>}
       <ImportLeadsDialog open={importing} onOpenChange={setImporting} />
       <AddLeadDialog open={adding} onOpenChange={setAdding} />
