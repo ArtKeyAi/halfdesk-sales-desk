@@ -60,7 +60,7 @@ export function AddDealDialog({ open, onOpenChange, person }: { open: boolean; o
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="p-6">
         <DialogTitle>Add deal</DialogTitle>
         <DialogDescription>An opportunity with one company. You can change any of this later.</DialogDescription>
         <div

@@ -424,7 +424,7 @@ function LogReplyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="p-6">
         <DialogTitle>Log a reply</DialogTitle>
         <DialogDescription>Paste a reply from your inbox. Sort replies then sorts it, stops the sequence and drafts an answer.</DialogDescription>
         <div className="mt-4 flex flex-col gap-4">

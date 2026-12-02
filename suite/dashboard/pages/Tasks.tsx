@@ -125,7 +125,7 @@ function AddTaskDialog({ open, onOpenChange, link }: { open: boolean; onOpenChan
   };
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent>
+      <DialogContent className="p-6">
         <DialogTitle>Add task</DialogTitle>
         <DialogDescription>Something to do, and when. Link it to a deal to see it there too.</DialogDescription>
         <div

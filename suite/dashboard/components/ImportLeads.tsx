@@ -100,7 +100,7 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent style={{ maxWidth: 720 }}>
+      <DialogContent className="p-6" style={{ maxWidth: 720 }}>
         <DialogTitle>Import leads</DialogTitle>
         <DialogDescription>A CSV with a header row: names, emails, titles, companies, websites. Duplicates and do-not-contact rows are skipped.</DialogDescription>
         <div className="mt-4 flex flex-col gap-4">

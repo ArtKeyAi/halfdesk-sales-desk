@@ -26,7 +26,7 @@ export function CloseDealDialog({ deal, mode, onDone }: { deal: RecordRow | null
   };
   return (
     <Dialog open={mode !== null} onOpenChange={(value) => !value && onDone()}>
-      <DialogContent>
+      <DialogContent className="p-6">
         <DialogTitle>{mode === 'won' ? 'Mark the deal won' : 'Mark the deal lost'}</DialogTitle>
         <DialogDescription>{mode === 'won' ? 'What won it? The win/loss review learns from these notes.' : 'Why was it lost? The win/loss review learns from these notes.'}</DialogDescription>
         <div className="mt-4 flex flex-col gap-4">
