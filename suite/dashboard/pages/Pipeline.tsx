@@ -70,7 +70,7 @@ export function Pipeline() {
           </div>
         }
       >
-        <SearchInput value={query} onChange={setQuery} placeholder="Search deals, companies or next steps" />
+        <SearchInput value={query} onChange={setQuery} placeholder="Search deals" />
       </Toolbar>
 
       {deals.error && <Notice tone="failed">{deals.error}</Notice>}
@@ -310,7 +310,7 @@ function DealTable({ rows, currency, companyName }: { rows: RecordRow[]; currenc
         { key: 'amount', title: 'Amount', numeric: true, width: '120px', value: (row) => num(row, 'amount') ?? -1, render: (row) => money(num(row, 'amount'), currency) },
         { key: 'close', title: 'Close date', width: '130px', value: (row) => text(row, 'close_date') || '9999', render: (row) => formatDay(text(row, 'close_date')) },
         { key: 'health', title: 'Health', width: '120px', value: (row) => text(row, 'health'), render: (row) => (isOpenDeal(row) ? <Health row={row} /> : '–') },
-        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step'), render: (row) => text(row, 'next_step') },
+        { key: 'next', title: 'Next step', value: (row) => text(row, 'next_step'), render: (row) => text(row, 'next_step') || <span className="text-fg-tertiary">–</span> },
       ]}
     />
   );

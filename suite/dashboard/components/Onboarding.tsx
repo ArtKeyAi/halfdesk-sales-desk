@@ -1,14 +1,20 @@
 import {
   ActionButton,
+  BriefcaseIcon,
   Button,
+  CalendarIcon,
   CheckIcon,
+  InboxIcon,
   Input,
+  LoadingButton,
+  MailIcon,
   Notice,
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
+  SearchIcon,
   startRun,
   Textarea,
   WorkflowButton,
@@ -223,13 +229,13 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
       )}
 
       {step === 'connect' && (
-        <StepBody title="Connect what you use" lead="All optional. The desk works on its own records and public pages; these make it reach further. Set them up in Halfdesk under More, then Settings, in the bar above.">
+        <StepBody title="Connect what you use" lead="All optional. The desk works on its own records and public pages; these make it reach further. Set them up in Halfdesk under More, then Connect, in the bar above.">
           <ul className="flex flex-col divide-y divide-border border-y border-border">
-            <Point title="Send email">Your mailbox over SMTP (host, user and an app password) or a Resend key. Until then, emails wait as drafts you can copy and send yourself.</Point>
-            <Point title="Read replies">A mailbox server (Gmail or Outlook) lets Sort replies read the answers. Without it, log a reply in Outreach.</Point>
-            <Point title="Calendar">Lets Prep a call find your next meeting. Without it, calls come from your tasks.</Point>
-            <Point title="HubSpot or Pipedrive">Two-way sync with the CRM your team already uses.</Point>
-            <Point title="Hunter">A paid email finder, about $0.10 a lookup. Each lookup asks you first.</Point>
+            <Point icon={<MailIcon />} title="Send email" note="Optional">Your mailbox over SMTP (host, user and an app password) or a Resend key. Until then, emails wait as drafts you can copy and send yourself.</Point>
+            <Point icon={<InboxIcon />} title="Read replies" note="Optional">A mailbox server (Gmail or Outlook) lets Sort replies read the answers. Without it, log a reply in Outreach.</Point>
+            <Point icon={<CalendarIcon />} title="Calendar" note="Optional">Lets Prep a call find your next meeting. Without it, calls come from your tasks.</Point>
+            <Point icon={<BriefcaseIcon />} title="HubSpot or Pipedrive" note="Optional">Two-way sync with the CRM your team already uses.</Point>
+            <Point icon={<SearchIcon />} title="Hunter" note="Optional, paid">A paid email finder, about $0.10 a lookup. Each lookup asks you first.</Point>
           </ul>
           <Footer error={error} onBack={back}>
             <Button variant="primary" onClick={next} autoFocus>
@@ -247,9 +253,9 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
             <Choice title="Add a deal you're working" body="Put a live opportunity on the board, then prep the next call for it." action={<Button onClick={() => setAdding(true)}>Add deal</Button>} />
           </ul>
           <Footer error={error} onBack={back}>
-            <Button variant="primary" onClick={finish} disabled={saving}>
-              Go to my desk
-            </Button>
+            <LoadingButton variant="primary" onClick={finish} loading={saving}>
+              {saving ? 'Opening your desk…' : 'Go to my desk'}
+            </LoadingButton>
           </Footer>
           <ImportLeadsDialog open={importing} onOpenChange={setImporting} />
           <AddDealDialog open={adding} onOpenChange={setAdding} />
@@ -285,14 +291,18 @@ function Footer({ error, onBack, children }: { error: string | null; onBack: () 
   );
 }
 
-function Point({ title, children }: { title: string; children: ReactNode }) {
+/** A line with an icon: a check for what the desk promises, a neutral icon for something you may connect. */
+function Point({ title, children, icon, note }: { title: string; children: ReactNode; icon?: ReactNode; note?: string }) {
   return (
     <li className="flex gap-3 py-3">
-      <span className="mt-0.5 text-fg-tertiary">
-        <CheckIcon />
+      <span className="mt-0.5 text-fg-tertiary" aria-hidden>
+        {icon ?? <CheckIcon />}
       </span>
-      <span className="flex flex-col gap-0.5">
-        <span className="text-body font-medium text-fg">{title}</span>
+      <span className="flex min-w-0 flex-1 flex-col gap-0.5">
+        <span className="flex items-baseline justify-between gap-3">
+          <span className="text-body font-medium text-fg">{title}</span>
+          {note && <span className="shrink-0 text-caption text-fg-tertiary">{note}</span>}
+        </span>
         <span className="text-body text-fg-secondary">{children}</span>
       </span>
     </li>

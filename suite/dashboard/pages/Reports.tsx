@@ -65,6 +65,8 @@ export function Reports() {
         .map((row) => ({ week: text(row, 'week'), commit: num(row, 'commit') ?? 0, best: num(row, 'best_case') ?? 0, won: num(row, 'won') ?? 0 })),
     [forecasts.data],
   );
+  // A forecast of nothing but zeros draws a $0 to $1 axis; say what it means instead.
+  const allZero = trend.length > 0 && trend.every((point) => point.commit === 0 && point.best === 0 && point.won === 0);
   const byStage = OPEN_STAGES.map((stage) => ({ stage: stage.label, amount: sum(openDeals.filter((row) => text(row, 'stage') === stage.value)) }));
   const attention = openDeals.filter((row) => ['watch', 'at risk'].includes(text(row, 'health')) || text(row, 'risk'));
 
@@ -89,7 +91,7 @@ export function Reports() {
       <Grid columns={2} gap={8}>
         <Section title="Forecast by week" description="From each week's pipeline check.">
           <LineChart
-            data={forecasts.data ? trend : undefined}
+            data={forecasts.data ? (allZero ? [] : trend) : undefined}
             x="week"
             series={[
               { key: 'best', label: 'Best case' },
@@ -99,7 +101,7 @@ export function Reports() {
             format={(value) => moneyShort(value, currency)}
             formatX={(value) => formatDay(String(value))}
             label="Commit, best case and won by week"
-            empty="The first forecast appears after Check pipeline runs."
+            empty={allZero ? 'Nothing in commit, best case or won yet. Mark a deal commit or best case in its sheet.' : 'The first forecast appears after Check pipeline runs.'}
             height={220}
           />
         </Section>
@@ -122,7 +124,7 @@ export function Reports() {
           initialSort={{ key: 'amount', direction: 'desc' }}
           onRowClick={(row) => open({ kind: 'deal', id: row.id })}
           limit={10}
-          empty="Every open deal is moving. Check pipeline flags the ones that stall."
+          empty={openDeals.length === 0 ? 'No open deals yet. Add one on Pipeline.' : 'Every open deal is moving. Check pipeline flags the ones that stall.'}
           columns={[
             { key: 'name', title: 'Deal', value: (row) => text(row, 'name'), render: (row) => <span className="font-medium">{text(row, 'name')}</span> },
             { key: 'stage', title: 'Stage', width: '120px', value: (row) => stageLabel(text(row, 'stage')), render: (row) => stageLabel(text(row, 'stage')) },

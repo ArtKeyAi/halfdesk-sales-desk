@@ -60,7 +60,7 @@ export function Accounts() {
           />
         }
       >
-        <SearchInput value={query} onChange={setQuery} placeholder="Search companies, domains, industries" />
+        <SearchInput value={query} onChange={setQuery} placeholder="Search accounts" />
       </Toolbar>
       {!companies.loading && (companies.data ?? []).length === 0 ? (
         <EmptyState icon={BriefcaseIcon} title="No accounts yet" action={<WorkflowButton workflow="find-leads" inputs={{ count: 10 }}>Find leads</WorkflowButton>}>
@@ -81,7 +81,7 @@ export function Accounts() {
           columns={[
             { key: 'name', title: 'Company', value: (row) => text(row, 'name') || row.id, render: (row) => <TwoLine lead={<Avatar name={text(row, 'name') || row.id} />} title={text(row, 'name') || row.id} caption={row.id} /> },
             { key: 'industry', title: 'Industry', value: (row) => text(row, 'industry'), render: (row) => text(row, 'industry') || <span className="text-fg-tertiary">–</span> },
-            { key: 'employees', title: 'People', numeric: true, width: '96px', value: (row) => num(row, 'employees') ?? -1, render: (row) => (num(row, 'employees') === null ? '–' : formatCount(num(row, 'employees') ?? 0)) },
+            { key: 'employees', title: 'Employees', numeric: true, width: '96px', value: (row) => num(row, 'employees') ?? -1, render: (row) => (num(row, 'employees') === null ? '–' : formatCount(num(row, 'employees') ?? 0)) },
             { key: 'tier', title: 'Fit', width: '72px', value: (row) => ({ A: 0, B: 1, C: 2 })[text(row, 'tier')] ?? 3, render: (row) => (text(row, 'tier') && text(row, 'tier') !== 'unscored' ? text(row, 'tier') : <span className="text-fg-tertiary">–</span>) },
             { key: 'open', title: 'Open pipeline', numeric: true, width: '140px', value: (row) => stats.get(row.id)?.open ?? 0, render: (row) => ((stats.get(row.id)?.open ?? 0) > 0 ? money(stats.get(row.id)?.open ?? 0, currency) : <span className="text-fg-tertiary">–</span>) },
             { key: 'contacts', title: 'Contacts', numeric: true, width: '96px', value: (row) => stats.get(row.id)?.people ?? 0, render: (row) => stats.get(row.id)?.people ?? 0 },

@@ -152,7 +152,7 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
           </Section>
           <Section title="Deals that need you" count={stalled.length} description={stalled.length ? 'Stalled or at risk, biggest first.' : undefined}>
             {stalled.length === 0 ? (
-              <p className="text-body text-fg-tertiary">{ready ? 'Every open deal is moving.' : ''}</p>
+              <p className="text-body text-fg-tertiary">{!ready ? '' : open_.length === 0 ? 'No open deals yet. Add one on Pipeline.' : 'Every open deal is moving.'}</p>
             ) : (
               <ul className="flex flex-col divide-y divide-border">
                 {stalled.slice(0, 5).map((deal) => (

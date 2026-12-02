@@ -23,7 +23,7 @@ import {
   writeJsonFile,
   type RecordRow,
 } from '@halfdesk/dashboard';
-import { useEffect, useState, type ReactNode } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Labelled } from '../components/bits';
 import { domainOf, formatDay, localDate, PROFILE_PATH, text, useProfile, useRows, type Profile } from '../lib/data';
 import { save } from '../lib/mutations';
@@ -97,9 +97,14 @@ function CompanyForm() {
   const [draft, setDraft] = useState<Profile>({});
   const [saved, setSaved] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  useEffect(() => setDraft(profile ?? {}), [profile]);
+  // Follow the saved profile only while nothing is typed: a refresh from a run never wipes an edit in progress.
+  const dirty = useRef(false);
+  useEffect(() => {
+    if (!dirty.current) setDraft(profile ?? {});
+  }, [profile]);
   if (loading) return <Skeleton className="h-64 w-full" />;
   const set = (field: keyof Profile, value: string | number) => {
+    dirty.current = true;
     setSaved(false);
     setDraft((current) => ({ ...current, [field]: value }));
   };
@@ -107,6 +112,7 @@ function CompanyForm() {
     setError(null);
     try {
       await writeJsonFile({ path: PROFILE_PATH, data: { ...profile, ...draft } });
+      dirty.current = false;
       setSaved(true);
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : String(reason));

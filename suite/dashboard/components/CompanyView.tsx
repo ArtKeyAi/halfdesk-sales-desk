@@ -35,7 +35,7 @@ export function CompanyView({ domain }: { domain: string }) {
           {domain}
         </a>
         {text(company, 'industry') && <span>{text(company, 'industry')}</span>}
-        {num(company, 'employees') !== null && <span className="tabular-nums">{formatCount(num(company, 'employees') ?? 0)} people</span>}
+        {num(company, 'employees') !== null && <span className="tabular-nums">{formatCount(num(company, 'employees') ?? 0)} employees</span>}
         {text(company, 'location') && <span>{text(company, 'location')}</span>}
       </div>
 

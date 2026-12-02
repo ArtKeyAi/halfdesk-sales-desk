@@ -1,4 +1,4 @@
-import { ActionButton, Button, Page, Parameters as Preferences, proposeSchedule, Schedules, Section, useCollection, useSchedules } from '@halfdesk/dashboard';
+import { ActionButton, LoadingButton, Notice, Page, Parameters as Preferences, proposeSchedule, Schedules, Section, useCollection, useSchedules } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
 
@@ -18,6 +18,8 @@ export function Settings() {
   const schedules = useSchedules();
   const samples = useCollection('deals', { where: { sample: true }, limit: 1 }).total ?? 0;
   const [proposed, setProposed] = useState<string[]>([]);
+  const [proposing, setProposing] = useState<string | null>(null);
+  const [problem, setProblem] = useState<{ key: string; message: string } | null>(null);
   const existing = new Set((schedules.data ?? []).map((schedule) => targetKey(schedule.target)));
 
   return (
@@ -41,27 +43,37 @@ export function Settings() {
                 {has ? (
                   <span className="text-caption text-fg-tertiary">Proposed</span>
                 ) : (
-                  <Button
+                  <LoadingButton
                     size="sm"
-                    onClick={() => {
-                      setProposed((current) => [...current, key]);
-                      void proposeSchedule({ title: item.title, cron: item.cron, target: item.target });
+                    loading={proposing === key}
+                    onClick={async () => {
+                      setProposing(key);
+                      setProblem(null);
+                      try {
+                        await proposeSchedule({ title: item.title, cron: item.cron, target: item.target });
+                        setProposed((current) => [...current, key]);
+                      } catch (reason) {
+                        setProblem({ key, message: reason instanceof Error ? reason.message : String(reason) });
+                      } finally {
+                        setProposing(null);
+                      }
                     }}
                   >
                     Propose
-                  </Button>
+                  </LoadingButton>
                 )}
               </li>
             );
           })}
         </ul>
+        {problem && <Notice tone="failed">Couldn't propose “{SUGGESTED.find((item) => targetKey(item.target) === problem.key)?.title}”: {problem.message}</Notice>}
       </Section>
 
       <Section title="Schedules">
         <Schedules propose={false} />
       </Section>
 
-      <Section title="Connections" description="All optional. Set them up in Halfdesk: More, then Settings, in the bar above.">
+      <Section title="Connections" description="All optional. Set them up in Halfdesk: More, then Connect, in the bar above.">
         <ul className="flex flex-col divide-y divide-border">
           <Connection title="Sending" body="SMTP (server, port, user and an app password) or a Resend API key. Only the send action ever gets the password, after you approve a send." />
           <Connection title="Mailbox" body="A Gmail or Outlook server lets Sort replies read the answers. Its send and delete tools always ask you first." />

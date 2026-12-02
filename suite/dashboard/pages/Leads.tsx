@@ -113,7 +113,7 @@ export function Leads() {
           </Select>
         }
       >
-        <SearchInput value={query} onChange={setQuery} placeholder="Search names, titles, emails or companies" />
+        <SearchInput value={query} onChange={setQuery} placeholder="Search leads" />
       </Toolbar>
 
       {!people.loading && all.length === 0 ? (
