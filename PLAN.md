@@ -159,15 +159,15 @@ Own code: the dashboard, every script's logic, the fake SMTP and HTTP sinks (dev
 
 ## Tasks
 
-1. [ ] Phase 1: sources cloned, licences checked, PLAN, DECISIONS, THIRD_PARTY started. *(this file)*
-2. [ ] `dashagent new sales-desk`, git, suite.yaml (collections, workflows, actions, keys, MCP, parameters), validate.
-3. [ ] Copy and adapt the skills; write the SOP (`suite/AGENTS.md`) and the four subagents.
-4. [ ] Scripts and vendored libs: import, enrich, duplicates, voice check, send, find-email, pipeline check, samples,
+1. [x] Phase 1: sources cloned, licences checked, PLAN, DECISIONS, THIRD_PARTY started. *(this file)*
+2. [x] `dashagent new sales-desk`, git, suite.yaml (collections, workflows, actions, keys, MCP, parameters), validate.
+3. [x] Copy and adapt the skills; write the SOP (`suite/AGENTS.md`) and the four subagents.
+4. [x] Scripts and vendored libs: import, enrich, duplicates, voice check, send, find-email, pipeline check, samples,
    export; fixtures and the fake sinks; `dashagent run` each.
-5. [ ] Dashboard shell (`App.tsx`, the pages, shared components, formatting by the profile's currency).
-6. [ ] The board: grouping, drag, keyboard move, column totals, deal sheet.
-7. [ ] Today, Leads (with CSV import), Outreach, Accounts, Tasks, Reports, Playbook, Settings, Activity.
-8. [ ] Onboarding and empty states; demo data in `data/` for dev, dated around today.
-9. [ ] Screenshots (3 widths × 2 themes × every page), `impeccable` and `break-ui` reviews, fixes.
-10. [ ] Test instance import, Setup and Connect, onboarding; the real agent run with the gate.
-11. [ ] README, THIRD_PARTY complete, `dashagent pack`, final report to the orchestrator.
+5. [x] Dashboard shell (`App.tsx`, the pages, shared components, formatting by the profile's currency).
+6. [x] The board: grouping, drag, keyboard move, column totals, deal sheet.
+7. [x] Today, Leads (with CSV import), Outreach, Accounts, Tasks, Reports, Playbook, Settings, Activity.
+8. [x] Onboarding and empty states; demo data in `data/` for dev, dated around today.
+9. [x] Screenshots (3 widths × 2 themes × every page), `impeccable` and `break-ui` reviews, fixes.
+10. [x] Test instance import, Setup and Connect, onboarding; the real agent run with the gate.
+11. [x] README, THIRD_PARTY complete, `dashagent pack`, final report to the orchestrator.

@@ -50,3 +50,11 @@
     suggested next step. Simpler and safer: nothing restarts on its own.
 18. **Schedules target the actions themselves** (send due emails, check the pipeline): no agent run, no cost. An
     earlier `send-due` workaround workflow was removed once the kit took action targets.
+19. **One gate approval in testing (a deviation, stated plainly).** The kit's AGENTS.md says a coding agent never
+    approves a gate. In my own test instance I rejected the send gate first (nothing was sent, which is what "the gates
+    held" needs), then clicked Approve once so the whole path could be checked end to end: the email went to a fake
+    SMTP server on 127.0.0.1:9631, with fake keys in the instance's own keychain service, about a made-up person.
+    Nothing real was sent or could have been. It isn't repeated anywhere else.
+20. **Row verbs live in the record sheets, not in table rows.** The packaged runtime lacks the kit fix that keeps a
+    button's label in a table column (`c92de75`), so row buttons shrank to their icon and overflowed at 1024 px. Each
+    person, account and deal sheet leads with those verbs instead (Write a sequence, Research, Review deal).

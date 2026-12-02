@@ -1,4 +1,4 @@
-import { formatMoney, useCollection, useJsonFile, type RecordRow } from '@dashagent/dashboard';
+import { formatMoney, useCollection, useFiles, useJsonFile, type RecordRow } from '@dashagent/dashboard';
 
 /** The most rows one read takes (the SDK's cap). Lists past it say so. */
 export const LIMIT = 1000;
@@ -200,12 +200,15 @@ export interface Profile {
 export const PROFILE_PATH = 'data/profile.json';
 
 export function useProfile() {
-  const file = useJsonFile<Profile>(PROFILE_PATH);
-  const profile = file.data && typeof file.data === 'object' ? file.data : null;
+  // Read the file only once it exists, so a first run (no profile yet) logs no failed read.
+  const exists = useFiles(PROFILE_PATH);
+  const has = (exists.data?.length ?? 0) > 0;
+  const file = useJsonFile<Profile>(has ? PROFILE_PATH : null);
+  const profile = has && file.data && typeof file.data === 'object' ? file.data : null;
   return {
     profile,
     /** True until the file's first answer. */
-    loading: file.loading,
+    loading: exists.loading || (has && file.loading),
     currency: profile?.currency || 'USD',
     refresh: file.refresh,
   };

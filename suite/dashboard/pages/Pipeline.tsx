@@ -94,7 +94,7 @@ function BoardSkeleton() {
   return (
     <div className="flex gap-3 overflow-hidden">
       {OPEN_STAGES.map((stage) => (
-        <div key={stage.value} className="flex flex-col gap-2 rounded-md border border-border bg-bg-subtle p-2" style={{ flex: '1 0 0', minWidth: 196 }}>
+        <div key={stage.value} className="flex flex-col gap-2 rounded-md border border-border bg-bg-subtle p-2" style={{ flex: '1 0 0', minWidth: 168 }}>
           <Skeleton className="h-5 w-24" />
           <Skeleton className="h-20 w-full" />
           <Skeleton className="h-20 w-full" />
@@ -165,7 +165,7 @@ function Board({ rows, stages, currency, companyName }: { rows: RecordRow[]; sta
               role="listitem"
               aria-label={`${stage.label}: ${column.length} ${column.length === 1 ? 'deal' : 'deals'}`}
               className={`flex flex-col rounded-md border transition-colors duration-120 ${target ? 'border-border-strong bg-bg-muted' : 'border-border bg-bg-subtle'}`}
-              style={{ flex: '1 0 0', minWidth: 196, maxWidth: 320, minHeight: 280 }}
+              style={{ flex: '1 0 0', minWidth: 168, maxWidth: 320, minHeight: 280 }}
               onDragOver={(event: DragEvent) => {
                 if (!dragging) return;
                 event.preventDefault();

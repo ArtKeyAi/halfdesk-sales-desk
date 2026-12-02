@@ -317,7 +317,7 @@ actions:
     args: ['{{inputs.id}}']
     inputs:
       id: { type: text, title: Email, description: Leave empty to send every scheduled email that's due. }
-    gate: { kind: send, label: Send the emails to your prospects, cost: { amount: 0, currency: USD, per: email } }
+    gate: { kind: send, label: Send the emails to your prospects }
     keys: [SMTP_PASSWORD, RESEND_API_KEY]
     timeout: 600
   find-email:
