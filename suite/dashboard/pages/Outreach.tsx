@@ -180,7 +180,8 @@ function DraftEditor({ email, siblings }: { email: RecordRow; siblings: RecordRo
     setResult(null);
     try {
       await persist();
-      const outcome = await runAction(name, { id: email.id });
+      // Send shows the address and subject on its approval, and refuses if either changes before it goes out.
+      const outcome = await runAction(name, name === 'send-email' ? { id: email.id, to: text(email, 'to'), subject: subject.trim() } : { id: email.id });
       if (outcome.kind === 'quick') {
         if (!outcome.ok) throw new Error(outcome.error || outcome.summary || 'The voice check stopped.');
         setResult(outcome.summary);

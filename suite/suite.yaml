@@ -314,9 +314,11 @@ actions:
     title: Send email
     description: Sends one email, or every scheduled email that's due. Refuses do-not-contact, replied and opted-out people, bad addresses, drafts that read like AI, and anything over the daily cap.
     run: scripts/send-email.mjs
-    args: ['{{inputs.id}}']
+    args: ['{{inputs.id}}', '{{inputs.to}}', '{{inputs.subject}}']
     inputs:
       id: { type: text, title: Email, description: Leave empty to send every scheduled email that's due. }
+      to: { type: text, title: To, description: "With one email: the address the approval shows. The send refuses if the email's address changed since." }
+      subject: { type: text, title: Subject, description: 'With one email: the subject the approval shows. The send refuses if the subject was edited since.' }
     gate: { kind: send, label: Send the emails to your prospects }
     keys: [SMTP_PASSWORD, RESEND_API_KEY]
     timeout: 600

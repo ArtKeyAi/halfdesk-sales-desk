@@ -76,7 +76,9 @@ describe('import, find duplicates, merge', () => {
   };
 
   test('find-duplicates marks people by email and by name, clears stale marks, and reports companies it can\'t mark', async () => {
-    const run = await runScript('find-duplicates.mjs', [], { records, cwd: dir });
+    // A suite without companies.duplicate_of (this one declares it; the next test covers that).
+    const without = suiteCopy(dir, (yaml) => yaml.replace('      tags: { type: text, title: Tags }\n      duplicate_of: { type: text, title: Duplicate of }\n', '      tags: { type: text, title: Tags }\n'));
+    const run = await runScript('find-duplicates.mjs', [], { records, cwd: dir, suiteDir: without });
     assert.equal(run.code, 0, run.stdout);
     const after = applyChanges(records, run.changes);
     assert.equal(byId(after.people, 'marcus-web@brightline.test').duplicate_of, 'marcus@brightline.test');
@@ -206,6 +208,25 @@ describe('send-email', () => {
     assert.equal(after.activities.filter((row) => row.kind === 'email out').length, 2);
     // The password goes nowhere it could be read back.
     assert.ok(!run.stdout.includes(FAKE_PASSWORD) && !JSON.stringify(run.output).includes(FAKE_PASSWORD) && !JSON.stringify(run.changes).includes(FAKE_PASSWORD));
+  });
+
+  test('one email sends only as approved: the address and subject the approval showed', async () => {
+    const count = () => (existsSync(outbox) ? readFileSync(outbox, 'utf8').split('\n').filter(Boolean).length : 0);
+    const input = () => ({ ...records(), emails: [good('ok', { to: 'dana@harborhvac.test', person: 'dana@harborhvac.test', company: 'harborhvac.test' })] });
+    const before = count();
+
+    const otherAddress = await runScript('send-email.mjs', ['ok', 'someone@else.test', 'Dispatch at Harbor'], { records: input(), cwd: dir, env: smtpEnv });
+    assert.notEqual(otherAddress.code, 0);
+    assert.match(otherAddress.stdout + otherAddress.stderr, /not someone@else\.test as approved/);
+    const edited = await runScript('send-email.mjs', ['ok', 'dana@harborhvac.test', 'An older subject'], { records: input(), cwd: dir, env: smtpEnv });
+    assert.notEqual(edited.code, 0);
+    assert.match(edited.stdout + edited.stderr, /edited after you approved "An older subject"/);
+    assert.equal(count(), before, 'nothing went out');
+
+    const same = await runScript('send-email.mjs', ['ok', 'Dana@HarborHVAC.test', ' Dispatch at  Harbor '], { records: input(), cwd: dir, env: smtpEnv });
+    assert.equal(same.code, 0, same.stdout + same.stderr);
+    assert.deepEqual(same.output.results.map((result) => result.outcome), ['sent']);
+    assert.equal(count(), before + 1);
   });
 
   test('holds over the daily cap and within 20 hours of the last email', async () => {

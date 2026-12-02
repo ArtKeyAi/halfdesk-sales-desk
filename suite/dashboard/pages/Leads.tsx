@@ -174,7 +174,7 @@ export function Leads() {
               key: 'email',
               title: 'Email',
               value: (row) => text(row, 'email'),
-              render: (row) => (text(row, 'email') ? <TwoLine max={cell} title={<span className="font-normal">{text(row, 'email')}</span>} caption={<AddressStatus row={row} />} /> : <span className="text-fg-tertiary">No email yet</span>),
+              render: (row) => (text(row, 'email') ? <TwoLine max={cell + 30} title={<span className="font-normal">{text(row, 'email')}</span>} caption={<AddressStatus row={row} />} /> : <span className="text-fg-tertiary">No email yet</span>),
             },
             { key: 'fit', title: 'Fit', numeric: true, width: '64px', value: (row) => num(row, 'fit_score') ?? -1, render: (row) => { const fit = num(row, 'fit_score'); return fit === null || fit < 0 || fit > 100 ? <span className="text-fg-tertiary">–</span> : String(Math.round(fit)); } },
             { key: 'status', title: 'Status', width: wide ? '130px' : '160px', value: (row) => text(row, 'status'), render: (row) => (wide ? <PersonStatus row={row} /> : <WithCaption caption={touched(row)}><PersonStatus row={row} /></WithCaption>) },

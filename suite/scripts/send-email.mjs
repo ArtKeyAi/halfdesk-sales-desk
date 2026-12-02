@@ -1,10 +1,11 @@
-// Send email: `node scripts/send-email.mjs [email id]` (gated: send; the only action that gets SMTP_PASSWORD and
+// Send email: `node scripts/send-email.mjs [email id] [to] [subject]` (gated: send; the only action that gets SMTP_PASSWORD and
 // RESEND_API_KEY). With an id it sends that email (draft or scheduled); without, every scheduled email whose send_on is
 // today or earlier. The rules are checked here, in code, for each email: an address that's missing or bad, on the
 // do-not-contact list, or marked invalid; a person who opted out, replied or was disqualified; a draft that reads like
 // AI or still has a placeholder; the daily cap; and a second email to one person within 20 hours. Each email that
 // goes out gets the opt-out line and the postal address, follow-ups thread under the step before, and the timeline
-// and the person are updated.
+// and the person are updated. With one email, `to` and `subject` are what the approval showed: the send refuses when
+// the email no longer matches them, so what you approved is what goes out.
 import { checkVoice, hasPlaceholder } from './lib/voice.mjs';
 import { NO_TRANSPORT, mailSettings, openMailer } from './lib/mail.mjs';
 import {
@@ -19,6 +20,8 @@ const MIN_VOICE = 60;
 const GAP_HOURS = 20;
 
 const id = clean(process.argv[2]);
+const approvedTo = cleanEmail(process.argv[3]);
+const approvedSubject = clean(process.argv[4]);
 const records = readRecords();
 const changes = changeSet(records);
 const emails = rowsOf(records, 'emails');
@@ -36,12 +39,21 @@ if (id) {
   const email = emails.find((row) => row.id === id);
   if (!email) fail(`There's no email "${id}". Nothing was sent.`);
   if (email.status !== 'draft' && email.status !== 'scheduled') fail(`"${email.subject || id}" is ${email.status}, so it isn't sent again. Nothing was sent.`);
+  const mismatch = approvedMismatch(email, approvedTo, approvedSubject);
+  if (mismatch) fail(mismatch);
   targets = [email];
 } else {
   targets = emails
     .filter((row) => row.status === 'scheduled' && (!filled(row.send_on) || dayOf(row.send_on) <= day))
     .sort((a, b) => String(a.send_on ?? '').localeCompare(String(b.send_on ?? '')) || (Number(a.step) || 1) - (Number(b.step) || 1));
 }
+/** Why an email no longer matches what its approval showed, or null when it does (or the approval showed nothing). */
+function approvedMismatch(email, to, subject) {
+  if (to && cleanEmail(email.to) !== to) return `This email now goes to ${email.to || 'no address'}, not ${to} as approved. Nothing was sent: send it again to approve the new address.`;
+  if (subject && clean(email.subject) !== subject) return `"${email.subject || '(no subject)'}" was edited after you approved "${subject}". Nothing was sent: send it again to approve this version.`;
+  return null;
+}
+
 if (targets.length === 0) finish('No scheduled emails are due today. Nothing was sent.', { sent: 0, results: [] });
 else await main();
 

@@ -103,7 +103,7 @@ export function AddLeadDialog({ open, onOpenChange }: { open: boolean; onOpenCha
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="flex flex-col p-6" style={{ maxHeight: 'calc(100vh - 48px)' }}>
+      <DialogContent className="flex flex-col p-6">
         <DialogTitle>Add lead</DialogTitle>
         <DialogDescription>One person you want to sell to. Enrich and Score work on them like any imported lead.</DialogDescription>
         <div className="-mx-1 mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-1" onKeyDown={enterSubmits(() => void submit())}>
