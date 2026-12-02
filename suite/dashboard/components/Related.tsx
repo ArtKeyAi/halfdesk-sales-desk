@@ -1,4 +1,4 @@
-import { Button, DocumentView, Input, Section, useFiles, type DashboardFile, type RecordRow } from '@dashagent/dashboard';
+import { Button, DocumentView, Input, Section, useFiles, type DashboardFile, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { addDays, formatDay, text, today, useRows } from '../lib/data';
 import { save } from '../lib/mutations';

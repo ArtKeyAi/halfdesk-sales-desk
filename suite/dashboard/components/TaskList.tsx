@@ -1,4 +1,4 @@
-import { CheckIcon, StatusDot, type RecordRow } from '@dashagent/dashboard';
+import { CheckIcon, StatusDot, type RecordRow } from '@halfdesk/dashboard';
 import type { ReactNode } from 'react';
 import { daysBetween, formatDay, formatTime, text, today, useRows } from '../lib/data';
 import { setTaskDone } from '../lib/mutations';

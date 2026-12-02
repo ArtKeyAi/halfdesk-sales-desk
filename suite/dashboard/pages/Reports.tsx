@@ -16,7 +16,7 @@ import {
   WorkflowButton,
   type DashboardFile,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Health, RowButtons } from '../components/bits';
 import { useSheets } from '../components/Sheets';

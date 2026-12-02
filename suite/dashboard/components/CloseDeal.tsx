@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, type RecordRow } from '@dashagent/dashboard';
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { setDealStage } from '../lib/mutations';
 import { Labelled, options } from './bits';

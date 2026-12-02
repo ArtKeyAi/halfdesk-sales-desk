@@ -1,10 +1,10 @@
 # Sales Desk: a CRM plus prospecting and outreach for a founder or a small team, with agents doing the legwork.
-# "npx dashagent docs reference" describes every key. Every key and MCP server is optional: the desk works on its own
+# "npx halfdesk docs reference" describes every key. Every key and MCP server is optional: the desk works on its own
 # records and free public sources. Mail leaves only through the gated send-email action.
 name: Sales Desk
 description: A CRM with prospecting and outreach built in. Find and enrich leads, research accounts, prep calls, write sequences in your voice, work deals on a board and forecast the week.
 version: 0.1.0
-author: Dashagent
+author: Halfdesk
 license: Apache-2.0
 minTier: standard
 

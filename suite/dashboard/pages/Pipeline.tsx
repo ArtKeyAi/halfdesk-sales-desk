@@ -12,7 +12,7 @@ import {
   Table,
   Toolbar,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState, type DragEvent, type KeyboardEvent } from 'react';
 import { AddDealDialog } from '../components/AddDeal';
 import { Health } from '../components/bits';

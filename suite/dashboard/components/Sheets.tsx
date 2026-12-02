@@ -1,4 +1,4 @@
-import { Button, ChevronLeftIcon, Sheet } from '@dashagent/dashboard';
+import { Button, ChevronLeftIcon, Sheet } from '@halfdesk/dashboard';
 import { createContext, useCallback, useContext, useMemo, useState, type ReactNode } from 'react';
 import { text, useRows } from '../lib/data';
 import { CompanyView } from './CompanyView';

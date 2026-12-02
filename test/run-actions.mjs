@@ -1,5 +1,5 @@
-// Dev-only: runs every action through the CLI (`dashagent run <action> --json`), the way the dev page does, on a
-// throwaway copy of the project (so a running `dashagent dev` and suite/ are never touched). The ungated ones must
+// Dev-only: runs every action through the CLI (`halfdesk run <action> --json`), the way the dev page does, on a
+// throwaway copy of the project (so a running `halfdesk dev` and suite/ are never touched). The ungated ones must
 // succeed; the gated ones must stop at their gate (exit code 4). Starts the fake site for enrich-leads.
 //   node test/run-actions.mjs
 import { spawn } from 'node:child_process';
@@ -10,14 +10,14 @@ import { startFakeSite } from './fake-site.mjs';
 import { PROJECT, SUITE } from './helpers.mjs';
 
 const copy = mkdtempSync(join(tmpdir(), 'sd-project-'));
-cpSync(SUITE, join(copy, 'suite'), { recursive: true, filter: (path) => !/[\\/](\.dashagent-dev|node_modules|\.test)([\\/]|$)/.test(path) });
+cpSync(SUITE, join(copy, 'suite'), { recursive: true, filter: (path) => !/[\\/](\.halfdesk-dev|node_modules|\.test)([\\/]|$)/.test(path) });
 mkdirSync(join(copy, 'suite', 'imports'), { recursive: true });
 copyFileSync(join(PROJECT, 'test', 'fixtures', 'messy-leads.csv'), join(copy, 'suite', 'imports', 'messy-leads.csv'));
 
 // Async, so the fake site in this process keeps answering while the CLI runs.
 const cli = (args) =>
   new Promise((done) => {
-    const child = spawn('npx', ['dashagent', ...args, '--json'], { cwd: PROJECT, shell: process.platform === 'win32' });
+    const child = spawn('npx', ['halfdesk', ...args, '--json'], { cwd: PROJECT, shell: process.platform === 'win32' });
     let text = '';
     child.stdout.on('data', (chunk) => (text += chunk));
     child.stderr.on('data', (chunk) => (text += chunk));

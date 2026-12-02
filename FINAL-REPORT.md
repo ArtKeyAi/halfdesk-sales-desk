@@ -33,7 +33,7 @@ Every key and MCP server is optional.
 
 ## Screenshots
 
-`C:\Users\Yossuf\Desktop\dashagent\suites\sales-desk\screenshots\`: `demo\` (every page at 1024, 1280 and 1920 px,
+`C:\Users\Yossuf\Desktop\halfdesk\suites\sales-desk\screenshots\`: `demo\` (every page at 1024, 1280 and 1920 px,
 light and dark: 60 shots), `onboarding\` (the welcome at all six), `empty\`, `worst\`, and `app\` (the test instance).
 **Reviewed by eye:** every page at 1280 light (demo and empty), seven pages on worst data, and at 1024 or in dark the
 Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were captured and not each opened.
@@ -41,7 +41,7 @@ Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were ca
 ## Tested
 
 - 17 script tests (`node --test test/scripts.test.mjs`) against a fake SMTP server (9631) and a fake site (9634),
-  including the send refusals, threading, the footer and the cap; every ungated action through `dashagent run`; the
+  including the send refusals, threading, the footer and the cap; every ungated action through `halfdesk run`; the
   gated ones exit 4 at their gate.
 - Every page on demo, empty and worst-case data; fixes for each break found.
 
@@ -71,7 +71,7 @@ Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were ca
   the live services, as is Hunter's "about $0.10 a lookup" (from its paid plans); only the refusals without keys run.
 - Mailbox, calendar and CRM MCP servers: none connected (they need the user's accounts).
 - Every workflow but Log a call: each starts a real agent on the user's plan. Find leads, Write a sequence, the deal
-  review, the forecast and the others ran only as simulated runs in `dashagent dev`.
+  review, the forecast and the others ran only as simulated runs in `halfdesk dev`.
 - In the app: the merge-duplicates and find-email gates (their scripts are tested directly), schedule proposals, drag on the board,
   file-picker CSV import (paste was tested), and most dialogs and tabs beyond those listed above.
 

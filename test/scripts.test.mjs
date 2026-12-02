@@ -1,6 +1,6 @@
 // Dev-only tests of Sales Desk's action scripts, run directly with node the way the app runs them (records in and out
 // through files, cwd = a scratch folder). The gated ones (send-email, merge-duplicates, clear-samples, find-email) are
-// tested only here, since `dashagent run` stops at their gate. Nothing here reaches the internet except DNS lookups of
+// tested only here, since `halfdesk run` stops at their gate. Nothing here reaches the internet except DNS lookups of
 // made-up .test domains; mail goes to the local SMTP sink and enrich reads the local fake site.
 //   node --test test/
 import assert from 'node:assert/strict';

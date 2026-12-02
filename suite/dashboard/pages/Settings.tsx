@@ -1,11 +1,11 @@
-import { ActionButton, Button, Page, Parameters as Preferences, proposeSchedule, Schedules, Section, useCollection, useSchedules } from '@dashagent/dashboard';
+import { ActionButton, Button, Page, Parameters as Preferences, proposeSchedule, Schedules, Section, useCollection, useSchedules } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { Waiting } from '../components/Waiting';
 
 type ProposedTarget = Parameters<typeof proposeSchedule>[0]['target'];
 
 const SUGGESTED: Array<{ title: string; cron: string; target: ProposedTarget; why: string }> = [
-  { title: 'Send due emails on weekday mornings', cron: '0 9 * * 1-5', target: { kind: 'action', name: 'send-email' }, why: 'Still asks you before anything goes out, unless you choose otherwise in Dashagent.' },
+  { title: 'Send due emails on weekday mornings', cron: '0 9 * * 1-5', target: { kind: 'action', name: 'send-email' }, why: 'Still asks you before anything goes out, unless you choose otherwise in Halfdesk.' },
   { title: 'Sort replies on weekday mornings', cron: '30 8 * * 1-5', target: { workflow: 'sort-replies' }, why: 'Needs a mailbox server connected to read new replies.' },
   { title: 'Check the pipeline every morning', cron: '0 7 * * *', target: { kind: 'action', name: 'check-pipeline' }, why: 'Flags stalled and risky deals before your day starts. No agent, no cost.' },
   { title: 'Write the forecast on Friday afternoons', cron: '0 15 * * 5', target: { workflow: 'weekly-forecast' }, why: 'The commit, best case and pipeline story for the week.' },
@@ -27,7 +27,7 @@ export function Settings() {
         <Preferences />
       </Section>
 
-      <Section title="Suggested schedules" description="Each one stays off until you turn it on in Dashagent.">
+      <Section title="Suggested schedules" description="Each one stays off until you turn it on in Halfdesk.">
         <ul className="flex flex-col divide-y divide-border">
           {SUGGESTED.map((item) => {
             const key = targetKey(item.target);
@@ -61,7 +61,7 @@ export function Settings() {
         <Schedules propose={false} />
       </Section>
 
-      <Section title="Connections" description="All optional. Set them up in Dashagent: More, then Settings, in the bar above.">
+      <Section title="Connections" description="All optional. Set them up in Halfdesk: More, then Settings, in the bar above.">
         <ul className="flex flex-col divide-y divide-border">
           <Connection title="Sending" body="SMTP (server, port, user and an app password) or a Resend API key. Only the send action ever gets the password, after you approve a send." />
           <Connection title="Mailbox" body="A Gmail or Outlook server lets Sort replies read the answers. Its send and delete tools always ask you first." />

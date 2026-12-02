@@ -1,4 +1,4 @@
-import { formatMoney, useCollection, useFiles, useJsonFile, type RecordRow } from '@dashagent/dashboard';
+import { formatMoney, useCollection, useFiles, useJsonFile, type RecordRow } from '@halfdesk/dashboard';
 
 /** The most rows one read takes (the SDK's cap). Lists past it say so. */
 export const LIMIT = 1000;

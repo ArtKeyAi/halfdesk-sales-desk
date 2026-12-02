@@ -1,4 +1,4 @@
-import { Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, StatusDot, Textarea, type RecordRow, type StatusTone } from '@dashagent/dashboard';
+import { Input, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, StatusDot, Textarea, type RecordRow, type StatusTone } from '@halfdesk/dashboard';
 import { useEffect, useState, type ReactNode } from 'react';
 import { initials, text } from '../lib/data';
 

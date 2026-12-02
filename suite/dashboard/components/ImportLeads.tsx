@@ -1,4 +1,4 @@
-import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, runAction, Table, Textarea, writeFile } from '@dashagent/dashboard';
+import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, runAction, Table, Textarea, writeFile } from '@halfdesk/dashboard';
 import { useRef, useState } from 'react';
 import { slug, today } from '../lib/data';
 import { Labelled } from './bits';

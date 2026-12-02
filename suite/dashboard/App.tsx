@@ -14,7 +14,7 @@ import {
   useApprovals,
   UsersIcon,
   type PageEntry,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { SheetsProvider } from './components/Sheets';
 import { useProfile } from './lib/data';
 import { Accounts } from './pages/Accounts';

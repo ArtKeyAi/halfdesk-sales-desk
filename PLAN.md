@@ -2,7 +2,7 @@
 
 A complete sales workspace for a founder or a small team: a CRM (people, companies, deals on a board, activities,
 tasks, notes) plus prospecting and outreach, with agents doing the legwork out of sight. It should feel like Attio or
-Linear for sales, not an agent console. Built on the dev kit (`dashagent new`, two-level project: developer files at the
+Linear for sales, not an agent console. Built on the dev kit (`halfdesk new`, two-level project: developer files at the
 top, the suite in `suite/`). Ports 9630–9639.
 
 ## The product
@@ -148,11 +148,11 @@ Own code: the dashboard, every script's logic, the fake SMTP and HTTP sinks (dev
 
 ## Testing
 
-- `dashagent validate` green; `dev` on demo, empty and worst; `log --errors` clean.
-- `dashagent run` for each ungated action on fixtures (import a messy 200-row CSV, enrich against a local fake site,
+- `halfdesk validate` green; `dev` on demo, empty and worst; `log --errors` clean.
+- `halfdesk run` for each ungated action on fixtures (import a messy 200-row CSV, enrich against a local fake site,
   dedupe, voice check, pipeline check, export).
 - Screenshots of every page and the onboarding, light and dark, at 1024, 1280 and 1920.
-- A test instance (`DASHAGENT_TEST_INSTANCE=1`, data in `suite\.test\`… kept outside the shipped folder) imports the
+- A test instance (`HALFDESK_TEST_INSTANCE=1`, data in `suite\.test\`… kept outside the shipped folder) imports the
   suite: Setup and Connect show nothing required; onboarding works.
 - One real run with Codex or OpenCode on a free path: `write-outreach` for a sample lead, then `send-email` to the fake
   SMTP sink on 9631: the send gate holds until approved, and do-not-contact is refused in code.
@@ -160,14 +160,14 @@ Own code: the dashboard, every script's logic, the fake SMTP and HTTP sinks (dev
 ## Tasks
 
 1. [x] Phase 1: sources cloned, licences checked, PLAN, DECISIONS, THIRD_PARTY started. *(this file)*
-2. [x] `dashagent new sales-desk`, git, suite.yaml (collections, workflows, actions, keys, MCP, parameters), validate.
+2. [x] `halfdesk new sales-desk`, git, suite.yaml (collections, workflows, actions, keys, MCP, parameters), validate.
 3. [x] Copy and adapt the skills; write the SOP (`suite/AGENTS.md`) and the four subagents.
 4. [x] Scripts and vendored libs: import, enrich, duplicates, voice check, send, find-email, pipeline check, samples,
-   export; fixtures and the fake sinks; `dashagent run` each.
+   export; fixtures and the fake sinks; `halfdesk run` each.
 5. [x] Dashboard shell (`App.tsx`, the pages, shared components, formatting by the profile's currency).
 6. [x] The board: grouping, drag, keyboard move, column totals, deal sheet.
 7. [x] Today, Leads (with CSV import), Outreach, Accounts, Tasks, Reports, Playbook, Settings, Activity.
 8. [x] Onboarding and empty states; demo data in `data/` for dev, dated around today.
 9. [x] Screenshots (3 widths × 2 themes × every page), `impeccable` and `break-ui` reviews, fixes.
 10. [x] Test instance import, Setup and Connect, onboarding; the real agent run with the gate.
-11. [x] README, THIRD_PARTY complete, `dashagent pack`, final report to the orchestrator.
+11. [x] README, THIRD_PARTY complete, `halfdesk pack`, final report to the orchestrator.

@@ -15,7 +15,7 @@ import {
   WorkflowButton,
   writeJsonFile,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo } from 'react';
 import { Onboarding } from '../components/Onboarding';
 import { useSheets } from '../components/Sheets';

@@ -1,4 +1,4 @@
-import { ActionButton, Button, Notice, Section, Skeleton, WorkflowButton } from '@dashagent/dashboard';
+import { ActionButton, Button, Notice, Section, Skeleton, WorkflowButton } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { domainOf, localDate, text, useRows } from '../lib/data';
 import { save } from '../lib/mutations';

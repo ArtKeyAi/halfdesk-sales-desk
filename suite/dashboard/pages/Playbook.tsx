@@ -22,7 +22,7 @@ import {
   writeFile,
   writeJsonFile,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Labelled } from '../components/bits';
 import { domainOf, formatDay, localDate, PROFILE_PATH, text, useProfile, useRows, type Profile } from '../lib/data';

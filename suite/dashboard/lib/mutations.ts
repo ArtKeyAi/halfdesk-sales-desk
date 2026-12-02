@@ -1,4 +1,4 @@
-import { upsertRecord, type RecordRow } from '@dashagent/dashboard';
+import { upsertRecord, type RecordRow } from '@halfdesk/dashboard';
 import { localDateTime, slug, STAGES, stageLabel, text, today } from './data';
 
 type Value = string | number | boolean | null;

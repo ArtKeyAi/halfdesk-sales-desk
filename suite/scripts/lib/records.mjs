@@ -1,6 +1,6 @@
 // The app's records contract for Sales Desk's actions, and the helpers they share. Rows come in from the JSON file
-// DASHAGENT_RECORDS_IN names (`{ collection: [ { id, ...fields } ] }`, every collection); changes go out, one JSON
-// line each, to the file DASHAGENT_RECORDS_OUT names; the last line printed is `RESULT: <one sentence>`.
+// HALFDESK_RECORDS_IN names (`{ collection: [ { id, ...fields } ] }`, every collection); changes go out, one JSON
+// line each, to the file HALFDESK_RECORDS_OUT names; the last line printed is `RESULT: <one sentence>`.
 //
 // Paths: the user's files (data/, reports/, imports/, exports/, preferences.md) are read from the working folder,
 // which the app sets to the suite folder; the suite's own files (suite.yaml, fixtures/) from beside this file.
@@ -24,8 +24,8 @@ export function fail(message) {
 
 /** The collections' rows, by collection name. */
 export function readRecords() {
-  const input = process.env.DASHAGENT_RECORDS_IN;
-  if (!input) fail('DASHAGENT_RECORDS_IN isn\'t set: run this from the app, or with "npx dashagent run <action>".');
+  const input = process.env.HALFDESK_RECORDS_IN;
+  if (!input) fail('HALFDESK_RECORDS_IN isn\'t set: run this from the app, or with "npx halfdesk run <action>".');
   try {
     const data = JSON.parse(readFileSync(input, 'utf8').replace(/^﻿/, ''));
     return data && typeof data === 'object' ? data : {};
@@ -52,20 +52,20 @@ export function remove(collection, id) {
 
 export const queuedCount = () => queued.length;
 
-/** Writes the queued changes. Without DASHAGENT_RECORDS_OUT they're printed instead. */
+/** Writes the queued changes. Without HALFDESK_RECORDS_OUT they're printed instead. */
 export function flush() {
   if (queued.length === 0) return;
   const lines = queued.map((line) => `${JSON.stringify(line)}\n`).join('');
   queued.length = 0;
-  const out = process.env.DASHAGENT_RECORDS_OUT;
+  const out = process.env.HALFDESK_RECORDS_OUT;
   if (out) appendFileSync(out, lines);
   else process.stdout.write(lines);
 }
 
-/** Writes the changes and the JSON output (DASHAGENT_OUTPUT), then the one-line result. */
+/** Writes the changes and the JSON output (HALFDESK_OUTPUT), then the one-line result. */
 export function finish(summary, output) {
   flush();
-  if (output !== undefined && process.env.DASHAGENT_OUTPUT) writeFileSync(process.env.DASHAGENT_OUTPUT, JSON.stringify(output));
+  if (output !== undefined && process.env.HALFDESK_OUTPUT) writeFileSync(process.env.HALFDESK_OUTPUT, JSON.stringify(output));
   console.log(`RESULT: ${summary}`);
 }
 

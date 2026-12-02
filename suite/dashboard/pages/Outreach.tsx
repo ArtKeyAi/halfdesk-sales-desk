@@ -22,7 +22,7 @@ import {
   WorkflowButton,
   usePages,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useEffect, useMemo, useState } from 'react';
 import { EmailStatus, InlineSelect, Labelled, options } from '../components/bits';
 import { useSheets } from '../components/Sheets';

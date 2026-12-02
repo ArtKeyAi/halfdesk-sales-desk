@@ -1,8 +1,8 @@
-// Copied from the M8b done-check harness (C:/dashagent-e2e/h.mjs, part of the Apache-2.0 app work). Sales Desk uses only
+// Copied from the M8b done-check harness (C:/halfdesk-e2e/h.mjs, part of the Apache-2.0 app work). Sales Desk uses only
 // targets, eval, shot, click*, type, key, text and buttons against its own test instance (start-test-instance.ps1);
 // never `launch`.
 // Windows QA harness (2026-11-30). Every launch is a test instance with its own data, suites folder, keychain service,
-// agent home and shortcut folders, so the user's installed Dashagent and real data are never touched.
+// agent home and shortcut folders, so the user's installed Halfdesk and real data are never touched.
 //   node h.mjs launch <exe> [extra args...]       start the app (QA_RUN picks the data folder, default run1)
 //   node h.mjs targets                            list DevTools page targets
 //   node h.mjs eval <t> <expr>                    evaluate (t = main | suite | suite:<id> | url substring)
@@ -19,19 +19,19 @@ import { spawn } from 'node:child_process';
 import { appendFileSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { win32 as win } from 'node:path';
 
-const DIR = 'C:/dashagent-e2e/inst';
-const SHOTS = 'C:/Users/Yossuf/Desktop/dashagent/suites/sales-desk/screenshots/app';
+const DIR = 'C:/halfdesk-e2e/inst';
+const SHOTS = 'C:/Users/Yossuf/Desktop/halfdesk/suites/sales-desk/screenshots/app';
 const PORT = Number(process.env.QA_PORT ?? 9635);
 const run = process.env.QA_RUN ?? 'run1';
 
 export function testEnv() {
   const env = JSON.parse(readFileSync(`${DIR}/cleanenv.json`, 'utf8').replace(/^\uFEFF/, ''));
   for (const key of Object.keys(env)) if (/KEY|TOKEN|SECRET|PASSWORD/i.test(key)) delete env[key];
-  env.DASHAGENT_TEST_INSTANCE = '1';
-  env.DASHAGENT_USER_DATA = win.normalize(`${DIR}/${run}/userdata`);
-  env.DASHAGENT_SUITES_DIR = win.normalize(`${DIR}/${run}/suites`);
-  env.DASHAGENT_KEYCHAIN_SERVICE = 'Dashagent-m8b-test';
-  env.DASHAGENT_AGENT_HOME = win.normalize(`${DIR}/${run}/agenthome`);
+  env.HALFDESK_TEST_INSTANCE = '1';
+  env.HALFDESK_USER_DATA = win.normalize(`${DIR}/${run}/userdata`);
+  env.HALFDESK_SUITES_DIR = win.normalize(`${DIR}/${run}/suites`);
+  env.HALFDESK_KEYCHAIN_SERVICE = 'Halfdesk-m8b-test';
+  env.HALFDESK_AGENT_HOME = win.normalize(`${DIR}/${run}/agenthome`);
   return env;
 }
 

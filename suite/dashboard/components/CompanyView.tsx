@@ -1,4 +1,4 @@
-import { ActionButton, DocumentView, formatCount, Notice, Section, Skeleton, useFiles, WorkflowButton } from '@dashagent/dashboard';
+import { ActionButton, DocumentView, formatCount, Notice, Section, Skeleton, useFiles, WorkflowButton } from '@halfdesk/dashboard';
 import { isOpenDeal, money, num, stageLabel, text, useProfile, useRows } from '../lib/data';
 import { Avatar, Facts, Health, PersonStatus } from './bits';
 import { RecordDocs } from './Related';

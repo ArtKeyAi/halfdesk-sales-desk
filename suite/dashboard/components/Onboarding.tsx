@@ -14,7 +14,7 @@ import {
   WorkflowButton,
   writeFile,
   writeJsonFile,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState, type ReactNode } from 'react';
 import { PROFILE_PATH, type Profile } from '../lib/data';
 import { AddDealDialog } from './AddDeal';
@@ -223,7 +223,7 @@ export function Onboarding({ initial }: { initial: Profile | null }) {
       )}
 
       {step === 'connect' && (
-        <StepBody title="Connect what you use" lead="All optional. The desk works on its own records and public pages; these make it reach further. Set them up in Dashagent under More, then Settings, in the bar above.">
+        <StepBody title="Connect what you use" lead="All optional. The desk works on its own records and public pages; these make it reach further. Set them up in Halfdesk under More, then Settings, in the bar above.">
           <ul className="flex flex-col divide-y divide-border border-y border-border">
             <Point title="Send email">Your mailbox over SMTP (host, user and an app password) or a Resend key. Until then, emails wait as drafts you can copy and send yourself.</Point>
             <Point title="Read replies">A mailbox server (Gmail or Outlook) lets Sort replies read the answers. Without it, log a reply in Outreach.</Point>

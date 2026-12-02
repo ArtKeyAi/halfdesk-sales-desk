@@ -1,5 +1,5 @@
 // Dev-only helpers for the script tests: run one of suite/scripts/*.mjs the way the app does (cwd = a folder of the
-// test's own, DASHAGENT_RECORDS_IN / _OUT / DASHAGENT_OUTPUT files), and fold its changes into the records.
+// test's own, HALFDESK_RECORDS_IN / _OUT / HALFDESK_OUTPUT files), and fold its changes into the records.
 import { spawn } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
@@ -96,7 +96,7 @@ export function runScript(name, args, { records = {}, env = {}, cwd, suiteDir = 
   return new Promise((done, reject) => {
     const child = spawn(process.execPath, [join(suiteDir, 'scripts', name), ...args], {
       cwd,
-      env: { ...baseEnv(), DASHAGENT_RECORDS_IN: input, DASHAGENT_RECORDS_OUT: out, DASHAGENT_OUTPUT: output, ...env },
+      env: { ...baseEnv(), HALFDESK_RECORDS_IN: input, HALFDESK_RECORDS_OUT: out, HALFDESK_OUTPUT: output, ...env },
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     let stdout = '';

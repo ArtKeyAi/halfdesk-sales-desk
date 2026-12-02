@@ -1,6 +1,6 @@
 # Sales Desk
 
-A complete sales workspace for a founder or a small team, as an AI Suite for Dashagent: a CRM (people, companies,
+A complete sales workspace for a founder or a small team, as an AI Suite for Halfdesk: a CRM (people, companies,
 deals on a board, activities, tasks and notes) with prospecting and outreach built in. Agents do the legwork out of
 sight: they find and enrich leads, research accounts, prep your calls, write sequences in your own voice, sort
 replies, flag stuck deals and write the weekly forecast. You decide; nothing is sent, paid for or deleted without
@@ -25,7 +25,7 @@ your OK.
 Nothing is required. Import the suite, open it, and the onboarding asks for your business and your ideal customer.
 "Explore with sample data" loads a made-up pipeline (marked as sample, removable in Settings).
 
-Everything below is optional, in Dashagent under More, then Settings:
+Everything below is optional, in Halfdesk under More, then Settings:
 
 | Connection | Keys or server | What it unlocks |
 |---|---|---|

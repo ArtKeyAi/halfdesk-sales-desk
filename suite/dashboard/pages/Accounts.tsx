@@ -1,4 +1,4 @@
-import { BriefcaseIcon, EmptyState, formatCount, Notice, Page, SearchInput, Segmented, Table, Toolbar, WorkflowButton, type RecordRow } from '@dashagent/dashboard';
+import { BriefcaseIcon, EmptyState, formatCount, Notice, Page, SearchInput, Segmented, Table, Toolbar, WorkflowButton, type RecordRow } from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Avatar, TwoLine } from '../components/bits';
 import { useSheets } from '../components/Sheets';

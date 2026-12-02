@@ -19,7 +19,7 @@ import {
   Skeleton,
   WorkflowButton,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { Labelled, options } from '../components/bits';
 import { TaskRows } from '../components/TaskList';

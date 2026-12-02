@@ -15,7 +15,7 @@ import {
   UsersIcon,
   WorkflowButton,
   type RecordRow,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useMemo, useState } from 'react';
 import { AddressStatus, Avatar, PersonStatus, TwoLine } from '../components/bits';
 import { ImportLeadsDialog } from '../components/ImportLeads';

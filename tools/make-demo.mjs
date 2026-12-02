@@ -1,4 +1,4 @@
-// Dev-only: writes the demo data `dashagent dev` shows, dated around today, from the same fixture load-samples uses.
+// Dev-only: writes the demo data `halfdesk dev` shows, dated around today, from the same fixture load-samples uses.
 //   node tools/make-demo.mjs [YYYY-MM-DD]
 // Writes suite/data/<collection>.json (snapshot files: a JSON array of { id, updatedAt, ...fields }), the sample
 // profile and playbook in suite/data/, suite/reports/** from suite/fixtures/reports/** when there are any, and

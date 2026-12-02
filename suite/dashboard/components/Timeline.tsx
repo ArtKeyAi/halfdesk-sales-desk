@@ -1,4 +1,4 @@
-import { Button, Notice, Skeleton, Textarea, type RecordRow } from '@dashagent/dashboard';
+import { Button, Notice, Skeleton, Textarea, type RecordRow } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { formatDay, formatTime, text, useRows } from '../lib/data';
 import { logActivity } from '../lib/mutations';

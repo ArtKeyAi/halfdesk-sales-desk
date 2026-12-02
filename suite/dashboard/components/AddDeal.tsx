@@ -1,4 +1,4 @@
-import { Button, Combobox, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@dashagent/dashboard';
+import { Button, Combobox, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { addDays, domainOf, OPEN_STAGES, text, today, useProfile, useRows } from '../lib/data';
 import { logActivity, newDealId, save } from '../lib/mutations';

@@ -4,7 +4,7 @@ import {
   Section,
   Skeleton,
   WorkflowButton,
-} from '@dashagent/dashboard';
+} from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { money, num, probabilityOf, STAGES, text, useProfile, useRows } from '../lib/data';
 import { save, setDealStage } from '../lib/mutations';

@@ -6,7 +6,7 @@
  * at commit 0ca1989. Changed by Sales Desk: works on record rows; a deal with an unknown stage goes to the first
  * column; columns sort by close date then amount instead of a stored index, so a move writes one row, not the column.
  */
-import type { RecordRow } from '@dashagent/dashboard';
+import type { RecordRow } from '@halfdesk/dashboard';
 import { num, text, type Stage } from './data';
 
 export type DealsByStage = Record<string, RecordRow[]>;
