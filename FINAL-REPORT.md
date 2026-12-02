@@ -57,6 +57,13 @@ Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were ca
     again and approved (my click in my own test instance, fake keys, fake server): the email arrived from "Sam Carter
     <sam@fieldnote.test>" with the postal address added, the row turned `sent` with its message id, and the timeline
     logged it. Then the instance was stopped, the lock freed and the test keychain entries deleted.
+  - **A second short session (no agent run)** on a fresh `.dsuite` import: "Explore with sample data" ran
+    `load-samples` and Today replaced the onboarding without a reload; the deal, person and company sheets opened and
+    stacked with Back (the company sheet shows its brief); Alt+ArrowRight moved a deal on the board twice, each move
+    written by the dashboard with a stage-change entry in the timeline (drag itself not driven, CDP can't); Add deal
+    saved on Enter; Clear sample data stopped at its delete gate (waiting card on Settings, the sidebar dot, "1
+    waiting"), was rejected, and nothing was deleted. While the dashboard was in use, the app offered one of its own
+    suggested updates ("Open deals by week"); I left it alone.
 
 ## Not tested, and why
 
@@ -65,7 +72,7 @@ Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were ca
 - Mailbox, calendar and CRM MCP servers: none connected (they need the user's accounts).
 - Every workflow but Log a call: each starts a real agent on the user's plan. Find leads, Write a sequence, the deal
   review, the forecast and the others ran only as simulated runs in `dashagent dev`.
-- In the app: the merge-duplicates and find-email gates (their scripts are tested directly), schedule proposals,
+- In the app: the merge-duplicates and find-email gates (their scripts are tested directly), schedule proposals, drag on the board,
   file-picker CSV import (paste was tested), and most dialogs and tabs beyond those listed above.
 
 ## App issues found
