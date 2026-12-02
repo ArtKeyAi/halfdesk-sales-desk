@@ -11,10 +11,10 @@ your OK.
 | Page | What you do there |
 |---|---|
 | **Today** | Your numbers (open pipeline, weighted forecast, won against target, replies, tasks due), today's calls with Prep, what's due, deals that need you, and the quick actions: Prep my next call, Draft follow-ups for stalled deals, Find leads, Sort replies, Plan my day, Log a call. The first time, a short onboarding sets up your business and ideal customer. |
-| **Leads** | Everyone you're prospecting. Import a CSV (with a column preview), find leads on public pages, enrich them from company websites, score them against your ideal customer, find and merge duplicates, and write a sequence for each good fit. |
+| **Leads** | Everyone you're prospecting. Add one by hand, import a CSV (with a column preview), find leads on public pages, enrich them from company websites, score them against your ideal customer, find and merge duplicates, and write a sequence for each good fit. |
 | **Outreach** | Drafts to review and edit, with a voice check (AI tells, hype, spam words, length) and the source of every claim; then scheduled, sent and replies. "Send due emails" sends what's due after your approval. No mailbox? Copy a draft and mark it sent. |
-| **Pipeline** | Deals on a board by stage: drag them, or Alt and an arrow key. Each deal opens with its details (edited in place), health and risks, contact, tasks, timeline, emails and documents, plus Review deal, Prep call, Log a call, Draft follow-up, Plan the close and Handle objection. |
-| **Accounts** | Companies with their fit, open pipeline and last touch. Each opens with its one-page brief, people, deals and signals. |
+| **Pipeline** | Deals on a board by stage: drag them, or Alt and an arrow key. Each deal opens with its details (edited in place, the company included), health and risks, contact, tasks, timeline, emails and documents, plus Review deal, Prep call, Log a call, Draft follow-up, Plan the close and Handle objection. |
+| **Accounts** | Companies with their fit, open pipeline and last touch; add one by hand or research one. Each opens with its one-page brief, people, deals and signals. |
 | **Tasks** | Overdue, today, upcoming and done, ticked off in place. |
 | **Reports** | Won against target, commit, best case and pipeline for the quarter; the weekly forecast trend; pipeline by stage; deals that need attention; and every document the desk writes (forecasts, deal reviews, briefs, call preps, win/loss). |
 | **Playbook** | Your company, ideal customer, value and proof, voice samples, objections and the do-not-contact list: what every agent reads first. |
@@ -25,7 +25,7 @@ your OK.
 Nothing is required. Import the suite, open it, and the onboarding asks for your business and your ideal customer.
 "Explore with sample data" loads a made-up pipeline (marked as sample, removable in Settings).
 
-Everything below is optional, in Halfdesk under More, then Settings:
+Everything below is optional, in Halfdesk under More, then Connect:
 
 | Connection | Keys or server | What it unlocks |
 |---|---|---|
@@ -51,7 +51,8 @@ replies by hand.
 
 ## Safety
 
-- Every email goes out through one gated action, after your approval. It checks, in code, the do-not-contact list,
+- Every email goes out through one gated action, after your approval. The approval for one email shows its address
+  and subject, and the send refuses if either changed after you approved. It checks, in code, the do-not-contact list,
   people who replied or opted out, bad addresses, drafts that read like AI and your daily cap, and adds an opt-out
   line and your postal address.
 - Agents never send, pay or delete. Merging duplicates and clearing sample data ask first.
