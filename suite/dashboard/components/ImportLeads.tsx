@@ -1,5 +1,5 @@
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, runAction, Table, Textarea, writeFile } from '@halfdesk/dashboard';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { slug, today } from '../lib/data';
 import { Labelled } from './bits';
 
@@ -65,6 +65,13 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (!open) return;
+    setCsv('');
+    setName('');
+    setSource('');
+    setError(null);
+  }, [open]);
 
   const rows = csv ? parseCsv(csv, 6) : [];
   const headers = rows[0] ?? [];
@@ -88,9 +95,6 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
       await writeFile({ path: file, text: csv });
       await runAction('import-leads', { file, source: source.trim() || 'CSV import' });
       onOpenChange(false);
-      setCsv('');
-      setName('');
-      setSource('');
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : String(reason));
     } finally {
@@ -100,10 +104,10 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="p-6" style={{ maxWidth: 720 }}>
+      <DialogContent className="flex flex-col p-6" style={{ maxWidth: 720, maxHeight: 'calc(100vh - 48px)' }}>
         <DialogTitle>Import leads</DialogTitle>
         <DialogDescription>A CSV with a header row: names, emails, titles, companies, websites. Duplicates and do-not-contact rows are skipped.</DialogDescription>
-        <div className="mt-4 flex flex-col gap-4">
+        <div className="-mx-1 mt-4 flex min-h-0 flex-1 flex-col gap-4 overflow-y-auto px-1 pb-1">
           <div
             className="flex flex-col items-center gap-2 rounded-md border border-border-strong bg-bg-subtle p-6 text-center"
             onDragOver={(event) => event.preventDefault()}
@@ -120,7 +124,7 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
           </div>
           {!name && (
             <Labelled label="Or paste the CSV">
-              <Textarea rows={4} value={csv} onChange={(event) => setCsv(event.target.value)} placeholder={'name,email,title,company,website\nDana Reyes,dana@harborhvac.com,Operations Director,Harbor HVAC,harborhvac.com'} className="font-mono" />
+              <Textarea rows={csv ? 3 : 4} value={csv} onChange={(event) => setCsv(event.target.value)} placeholder={'name,email,title,company,website\nDana Reyes,dana@harborhvac.com,Operations Director,Harbor HVAC,harborhvac.com'} className="font-mono" />
             </Labelled>
           )}
           {headers.length > 1 && (
@@ -143,7 +147,7 @@ export function ImportLeadsDialog({ open, onOpenChange }: { open: boolean; onOpe
           </Labelled>
           {error && <Notice tone="failed">{error}</Notice>}
         </div>
-        <div className="mt-6 flex justify-end gap-2">
+        <div className="mt-6 flex shrink-0 justify-end gap-2">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>

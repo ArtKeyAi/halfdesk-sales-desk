@@ -1,5 +1,5 @@
 import { Button, Dialog, DialogContent, DialogDescription, DialogTitle, Select, SelectContent, SelectItem, SelectTrigger, SelectValue, Textarea, type RecordRow } from '@halfdesk/dashboard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { setDealStage } from '../lib/mutations';
 import { Labelled, options } from './bits';
 
@@ -10,6 +10,11 @@ export function CloseDealDialog({ deal, mode, onDone }: { deal: RecordRow | null
   const [notes, setNotes] = useState('');
   const [reason, setReason] = useState('price');
   const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    if (!mode) return;
+    setNotes('');
+    setReason('price');
+  }, [mode, deal?.id]);
   const submit = async () => {
     if (!mode || !deal) return;
     setSaving(true);
@@ -18,7 +23,6 @@ export function CloseDealDialog({ deal, mode, onDone }: { deal: RecordRow | null
         outcome_notes: notes.trim() || null,
         ...(mode === 'lost' ? { loss_reason: reason } : {}),
       });
-      setNotes('');
       onDone();
     } finally {
       setSaving(false);

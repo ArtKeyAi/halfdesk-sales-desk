@@ -20,6 +20,13 @@ export function num(row: RecordRow | undefined | null, field: string): number | 
 
 export const isSample = (row: RecordRow) => row.fields.sample === true;
 
+/** True when a person's email can't take a sequence: marked as bouncing, or not an address at all. */
+export function badAddress(row: RecordRow | undefined | null): boolean {
+  const email = text(row, 'email').trim();
+  if (!email) return false;
+  return text(row, 'email_status') === 'invalid' || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
 /* Dates: stored as YYYY-MM-DD or YYYY-MM-DDTHH:mm, in the user's local time. */
 
 const pad = (n: number) => String(n).padStart(2, '0');

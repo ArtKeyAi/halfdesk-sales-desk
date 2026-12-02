@@ -11,9 +11,11 @@ import {
   Grid,
   InboxIcon,
   Input,
+  LoadingButton,
   MailIcon,
   Notice,
   Page,
+  runAction,
   Segmented,
   Skeleton,
   StatusDot,
@@ -112,7 +114,7 @@ function Drafts({ rows, loading }: { rows: RecordRow[]; loading: boolean }) {
             <li key={row.id}>
               <button
                 type="button"
-                aria-current={active}
+                aria-current={active ? 'true' : undefined}
                 onClick={() => setSelected(row.id)}
                 className={`flex w-full flex-col gap-0.5 px-3 py-2 text-left cursor-pointer transition-colors duration-120 ${active ? 'bg-bg-emphasis' : 'hover:bg-bg-muted'}`}
               >
@@ -139,6 +141,8 @@ function DraftEditor({ email, siblings }: { email: RecordRow; siblings: RecordRo
   const [sendOn, setSendOn] = useState(text(email, 'send_on') || today());
   const [copied, setCopied] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [running, setRunning] = useState<'check-voice' | 'send-email' | null>(null);
+  const [result, setResult] = useState<string | null>(null);
   useEffect(() => {
     setSubject(text(email, 'subject'));
     setBody(text(email, 'body'));
@@ -170,12 +174,28 @@ function DraftEditor({ email, siblings }: { email: RecordRow; siblings: RecordRo
     await logActivity({ kind: 'email out', person: text(email, 'person') || undefined, company: text(email, 'company') || undefined, deal: text(email, 'deal') || undefined, subject, summary: 'Sent by you from your own mail app.' });
     if (text(email, 'person')) await save('people', text(email, 'person'), { last_touch: today() });
   });
+  // Check voice and Send now first save what's in the editor, so they never run on the text before the last edit.
+  const run = (name: 'check-voice' | 'send-email') => act(async () => {
+    setRunning(name);
+    setResult(null);
+    try {
+      await persist();
+      const outcome = await runAction(name, { id: email.id });
+      if (outcome.kind === 'quick') {
+        if (!outcome.ok) throw new Error(outcome.error || outcome.summary || 'The voice check stopped.');
+        setResult(outcome.summary);
+      } else setResult('Waiting for your OK at the top of the page.');
+    } finally {
+      setRunning(null);
+    }
+  });
   const copy = async () => {
     await navigator.clipboard.writeText(`${subject}\n\n${body}`);
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1600);
   };
   const voice = num(email, 'voice');
+  const failsVoice = !changed && voice !== null && voice < 60;
   const words = body.trim() ? body.trim().split(/\s+/).length : 0;
 
   return (
@@ -193,7 +213,6 @@ function DraftEditor({ email, siblings }: { email: RecordRow; siblings: RecordRo
         </span>
         <span>
           Email {text(email, 'step') || 1} of {siblings.length}
-          {text(email, 'sequence') ? ` · ${text(email, 'sequence')}` : ''}
         </span>
         <span className="inline-flex items-center gap-1.5">
           {voice !== null && voice < 60 && <StatusDot tone="failed" />}
@@ -219,13 +238,15 @@ function DraftEditor({ email, siblings }: { email: RecordRow; siblings: RecordRo
         </Labelled>
         <Button onClick={() => void schedule()}>Schedule</Button>
         {siblings.length > 1 && <Button onClick={() => void scheduleAll()}>Schedule all {siblings.length}</Button>}
-        <ActionButton name="send-email" inputs={{ id: email.id }}>
+        <LoadingButton loading={running === 'send-email'} disabled={failsVoice || running !== null} onClick={() => void run('send-email')} title={failsVoice ? 'Reads under 60 of 100: rewrite the flagged parts, then check the voice again.' : undefined}>
           Send now
-        </ActionButton>
-        <ActionButton name="check-voice" inputs={{ id: email.id }} variant="ghost">
+        </LoadingButton>
+        <LoadingButton variant="ghost" loading={running === 'check-voice'} disabled={running === 'send-email'} onClick={() => void run('check-voice')}>
           Check voice
-        </ActionButton>
+        </LoadingButton>
       </div>
+      {failsVoice && <p className="text-caption text-fg-tertiary">Send now waits until the email reads at least 60 of 100. Rewrite the flagged parts, then check the voice again.</p>}
+      {result && <p className="text-caption text-fg-secondary">{result}</p>}
       <div className="flex flex-wrap items-center gap-2 border-t border-border pt-3">
         <span className="text-caption text-fg-tertiary">No mailbox connected? Send it yourself:</span>
         <Button size="sm" variant="ghost" onClick={() => void copy()}>
@@ -331,7 +352,7 @@ function Replies() {
               <li key={row.id}>
                 <button
                   type="button"
-                  aria-current={current?.id === row.id}
+                  aria-current={current?.id === row.id ? 'true' : undefined}
                   onClick={() => setSelected(row.id)}
                   className={`flex w-full flex-col gap-0.5 px-3 py-2 text-left cursor-pointer transition-colors duration-120 ${current?.id === row.id ? 'bg-bg-emphasis' : 'hover:bg-bg-muted'}`}
                 >
@@ -397,6 +418,12 @@ function LogReplyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
   const [subject, setSubject] = useState('');
   const [body, setBody] = useState('');
   const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    if (!open) return;
+    setFrom('');
+    setSubject('');
+    setBody('');
+  }, [open]);
   const submit = async () => {
     const address = from.trim().toLowerCase();
     if (!address || !body.trim()) return;
@@ -414,9 +441,6 @@ function LogReplyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
         kind: 'unsorted',
       });
       if (person) await logActivity({ kind: 'email in', person: person.id, company: text(person, 'company') || undefined, subject: subject.trim() || 'Reply', summary: body.trim().slice(0, 500) });
-      setFrom('');
-      setSubject('');
-      setBody('');
       onOpenChange(false);
     } finally {
       setSaving(false);
@@ -427,7 +451,14 @@ function LogReplyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
       <DialogContent className="p-6">
         <DialogTitle>Log a reply</DialogTitle>
         <DialogDescription>Paste a reply from your inbox. Sort replies then sorts it, stops the sequence and drafts an answer.</DialogDescription>
-        <div className="mt-4 flex flex-col gap-4">
+        <form
+          id="log-reply"
+          className="mt-4 flex flex-col gap-4"
+          onSubmit={(event) => {
+            event.preventDefault();
+            void submit();
+          }}
+        >
           <Labelled label="From">
             <Input autoFocus type="email" value={from} onChange={(event) => setFrom(event.target.value)} placeholder="dana@harborhvac.com" />
           </Labelled>
@@ -437,12 +468,12 @@ function LogReplyDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (
           <Labelled label="Reply">
             <Textarea rows={6} value={body} onChange={(event) => setBody(event.target.value)} />
           </Labelled>
-        </div>
+        </form>
         <div className="mt-6 flex justify-end gap-2">
           <Button variant="ghost" onClick={() => onOpenChange(false)}>
             Cancel
           </Button>
-          <Button variant="primary" onClick={() => void submit()} disabled={saving || !from.trim() || !body.trim()}>
+          <Button type="submit" form="log-reply" variant="primary" disabled={saving || !from.trim() || !body.trim()}>
             Log reply
           </Button>
         </div>

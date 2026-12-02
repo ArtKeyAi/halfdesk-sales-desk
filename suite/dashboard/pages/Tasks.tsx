@@ -20,7 +20,7 @@ import {
   WorkflowButton,
   type RecordRow,
 } from '@halfdesk/dashboard';
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Labelled, options } from '../components/bits';
 import { TaskRows } from '../components/TaskList';
 import { addDays, text, today, useRows } from '../lib/data';
@@ -106,6 +106,15 @@ function AddTaskDialog({ open, onOpenChange, link }: { open: boolean; onOpenChan
   const [due, setDue] = useState(today());
   const [time, setTime] = useState('');
   const [deal, setDeal] = useState(link?.deal ?? '');
+  // A fresh form each time it opens: a new task never inherits the last one's deal, kind or date.
+  useEffect(() => {
+    if (!open) return;
+    setTitle('');
+    setKind('to-do');
+    setDue(today());
+    setTime('');
+    setDeal(link?.deal ?? '');
+  }, [open, link?.deal]);
   const submit = async () => {
     if (!title.trim()) return;
     const row: RecordRow | undefined = deals.data?.find((entry) => entry.id === deal);
@@ -119,8 +128,6 @@ function AddTaskDialog({ open, onOpenChange, link }: { open: boolean; onOpenChan
       company: row ? text(row, 'company') || null : (link?.company ?? null),
       person: row ? text(row, 'contact') || null : (link?.person ?? null),
     });
-    setTitle('');
-    setTime('');
     onOpenChange(false);
   };
   return (

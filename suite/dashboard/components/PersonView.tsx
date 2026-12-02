@@ -1,6 +1,6 @@
 import { ActionButton, Button, Notice, Section, Skeleton, WorkflowButton } from '@halfdesk/dashboard';
 import { useState } from 'react';
-import { domainOf, localDate, text, useRows } from '../lib/data';
+import { badAddress, domainOf, localDate, text, useRows } from '../lib/data';
 import { save } from '../lib/mutations';
 import { AddressStatus, Facts, InlineSelect, InlineText, Labelled, options, PersonStatus } from './bits';
 import { RecordDocs, RecordEmails, RecordTasks } from './Related';
@@ -28,6 +28,7 @@ export function PersonView({ id }: { id: string }) {
   const blocked = text(person, 'status') === 'do not contact' || (dnc.data ?? []).some((row) => row.id === email || (domain && row.id === domain));
   const set = (field: string, value: string | null) => void save('people', person.id, { [field]: value === '' ? null : value });
   const linkedin = text(person, 'linkedin');
+  const bounces = badAddress(person);
 
   const block = async () => {
     setBlocking(true);
@@ -54,9 +55,10 @@ export function PersonView({ id }: { id: string }) {
       </div>
 
       {blocked && <Notice>Do not contact. The send action refuses any email to {email || 'this person'}.</Notice>}
+      {!blocked && bounces && <Notice>{email} doesn't work as an address, so there's no sequence to write yet. Fix the email below{domain ? ', or find it with Hunter' : ''}.</Notice>}
 
       <div className="flex flex-wrap items-start gap-2">
-        {!blocked && (
+        {!blocked && !bounces && (
           <WorkflowButton workflow="write-outreach" collection="people" record={person} inputs={{ person: person.id }} variant="primary">
             Write a sequence
           </WorkflowButton>
@@ -69,7 +71,7 @@ export function PersonView({ id }: { id: string }) {
         <WorkflowButton workflow="prep-call" inputs={{ who: person.id }}>
           Prep call
         </WorkflowButton>
-        {!email && domain && (
+        {(!email || bounces) && domain && !blocked && (
           <ActionButton name="find-email" inputs={{ person: person.id }}>
             Find email (Hunter)
           </ActionButton>

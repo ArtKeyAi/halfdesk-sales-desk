@@ -6,7 +6,7 @@ import {
   WorkflowButton,
 } from '@halfdesk/dashboard';
 import { useState } from 'react';
-import { money, num, probabilityOf, STAGES, text, useProfile, useRows } from '../lib/data';
+import { badAddress, money, num, probabilityOf, STAGES, text, useProfile, useRows } from '../lib/data';
 import { save, setDealStage } from '../lib/mutations';
 import { Avatar, Health, InlineSelect, InlineText, Labelled, options } from './bits';
 import { CloseDealDialog } from './CloseDeal';
@@ -66,7 +66,7 @@ export function DealView({ id }: { id: string }) {
         <WorkflowButton workflow="log-call" inputs={{ deal: deal.id }}>
           Log a call
         </WorkflowButton>
-        {contact && (
+        {contact && !badAddress(contact) && (
           <WorkflowButton workflow="write-outreach" inputs={{ person: contact.id, kind: 'follow-up after call' }}>
             Draft follow-up
           </WorkflowButton>

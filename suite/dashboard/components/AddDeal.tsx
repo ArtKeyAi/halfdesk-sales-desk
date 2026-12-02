@@ -1,5 +1,5 @@
 import { Button, Combobox, Dialog, DialogContent, DialogDescription, DialogTitle, Input, Notice, Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@halfdesk/dashboard';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { addDays, domainOf, OPEN_STAGES, text, today, useProfile, useRows } from '../lib/data';
 import { logActivity, newDealId, save } from '../lib/mutations';
 import { Labelled } from './bits';
@@ -12,8 +12,9 @@ export function AddDealDialog({ open, onOpenChange, person }: { open: boolean; o
   const { currency } = useProfile();
   const sheets = useSheets();
   const preset = person ? people.data?.find((row) => row.id === person) : undefined;
+  const presetCompany = preset ? text(preset, 'company') : '';
   const [name, setName] = useState('');
-  const [company, setCompany] = useState(preset ? text(preset, 'company') : '');
+  const [company, setCompany] = useState(presetCompany);
   const [newCompany, setNewCompany] = useState('');
   const [contact, setContact] = useState(person ?? '');
   const [amount, setAmount] = useState('');
@@ -21,6 +22,18 @@ export function AddDealDialog({ open, onOpenChange, person }: { open: boolean; o
   const [close, setClose] = useState(addDays(today(), 30));
   const [error, setError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // Every time it opens, it starts from scratch (or from the person it was opened for), never from the last deal.
+  useEffect(() => {
+    if (!open) return;
+    setName('');
+    setCompany(presetCompany);
+    setNewCompany('');
+    setContact(person ?? '');
+    setAmount('');
+    setStage('discovery');
+    setClose(addDays(today(), 30));
+    setError(null);
+  }, [open, person, presetCompany]);
 
   const domain = company === '__new' ? domainOf(newCompany) : company;
   const staff = (people.data ?? []).filter((row) => domain && text(row, 'company') === domain);
@@ -48,8 +61,6 @@ export function AddDealDialog({ open, onOpenChange, person }: { open: boolean; o
       });
       await logActivity({ kind: 'note', deal: id, company: domain || undefined, person: contact || undefined, subject: 'Deal created' });
       onOpenChange(false);
-      setName('');
-      setAmount('');
       sheets.open({ kind: 'deal', id });
     } catch (reason) {
       setError(reason instanceof Error ? reason.message : String(reason));
@@ -78,7 +89,11 @@ export function AddDealDialog({ open, onOpenChange, person }: { open: boolean; o
           <Labelled label="Company">
             <Combobox
               value={company}
-              onValueChange={setCompany}
+              onValueChange={(value) => {
+                setCompany(value);
+                // A contact belongs to one company: keep them only if they work at the new one.
+                setContact((current) => (current && (people.data ?? []).some((row) => row.id === current && text(row, 'company') === value) ? current : ''));
+              }}
               placeholder="Choose a company"
               noun={['company', 'companies']}
               options={[{ value: '__new', label: 'A new company…' }, ...(companies.data ?? []).map((row) => ({ value: row.id, label: text(row, 'name') || row.id, description: row.id }))]}
