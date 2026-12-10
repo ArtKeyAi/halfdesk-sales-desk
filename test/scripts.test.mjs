@@ -284,10 +284,10 @@ describe('send-email', () => {
   });
 
   test('with no way to send, nothing changes', async () => {
-    for (const env of [{}, { SMTP_HOST: 'dev-placeholder-SMTP_HOST', RESEND_API_KEY: 'dev-placeholder-RESEND_API_KEY' }]) {
+    for (const env of [{}, { SMTP_HOST: 'dev-placeholder-SMTP_HOST', RESEND_API_KEY: 'dev-placeholder-RESEND_API_KEY', GMAIL_ADDRESS: 'sam@gmail.test', GMAIL_APP_PASSWORD: 'dev-placeholder-GMAIL_APP_PASSWORD' }]) {
       const run = await runScript('send-email.mjs', [''], { records: records(), cwd: dir, env });
       assert.equal(run.code, 1);
-      assert.equal(run.result, 'failed - No way to send yet: add SMTP or Resend in Connect. Nothing was sent.');
+      assert.equal(run.result, 'failed - No way to send yet: connect Gmail, Resend or a mail server in Connect. Nothing was sent.');
       assert.equal(run.changes.length, 0);
     }
   });
@@ -394,7 +394,7 @@ describe('samples', () => {
     assert.equal(byId(records.companies, 'harborhvac.test').name, 'My own Harbor');
     assert.deepEqual(records.dnc.map((row) => row.id), ['mine.test']);
     assert.equal(records.forecasts.length, 0);
-    assert.ok(!existsSync(join(dir, 'data', 'profile.json')), 'the sample profile goes, so onboarding shows');
+    assert.ok(!existsSync(join(dir, 'data', 'profile.json')), 'the sample profile goes, so the desk starts empty again');
     assert.ok(!existsSync(join(dir, 'data', 'playbook', 'icp.md')));
     if (changed) assert.ok(existsSync(join(dir, changed.path)));
     assert.ok(!existsSync(join(dir, 'data', 'samples.json')));
@@ -402,7 +402,7 @@ describe('samples', () => {
 
   test('clear-samples keeps a profile of your own', async () => {
     mkdirSync(join(dir, 'data', 'playbook'), { recursive: true });
-    writeFileSync(join(dir, 'data', 'profile.json'), JSON.stringify({ company: 'Mine', onboarded: true }));
+    writeFileSync(join(dir, 'data', 'profile.json'), JSON.stringify({ company: 'Mine' }));
     writeFileSync(join(dir, 'data', 'playbook', 'icp.md'), '---\ntitle: Ideal customer\n---\nMine.\n');
     const run = await runScript('clear-samples.mjs', [], { records: {}, cwd: dir });
     assert.equal(run.code, 0);

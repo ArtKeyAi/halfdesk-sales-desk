@@ -1,5 +1,13 @@
 # Status
 
+**0.2.0, M11's setup format, 2026-12-10.** The app's setup chat sets the desk up: `profile` (business, voice,
+audience), five features (Hunter, sending by Gmail, Resend or a mail server, and replies, calendar and CRM sync off at
+first), the services in the catalog's names (Hunter, Resend and Pipedrive by sign-in), four questions and "Draft your
+ideal customer" as the first win. The onboarding is gone; Today shows `<SetupChecklist/>`, and Settings' connections
+open the app's setup. Scripts reach services through `scripts/lib/services.mjs`. `halfdesk validate` (M11 kit) has no
+problems, the type check passes, 26 script tests pass (`node --test test/scripts.test.mjs test/services.test.mjs`),
+and screenshots of Today and Settings look right. Not tried in the app: sign-ins, the just-in-time waits, real keys.
+
 **Done (Phase 3 complete).** Validate green (0 errors, 0 warnings). Every page screenshotted: demo data in light and
 dark at 1024, 1280 and 1920 px, plus empty and worst-case passes. Imported in a test instance: Setup shows no
 blockers, and the onboarding and CSV import work. One real Codex run (Log a call): its send gate held, was rejected

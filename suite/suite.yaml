@@ -1,55 +1,76 @@
 # Sales Desk: a CRM plus prospecting and outreach for a founder or a small team, with agents doing the legwork.
-# "npx halfdesk docs reference" describes every key. Every key and MCP server is optional: the desk works on its own
-# records and free public sources. Mail leaves only through the gated send-email action.
+# "npx halfdesk docs reference" describes every key. Every service and MCP server is optional: the desk works on its
+# own records and free public sources. The app's setup chat connects what the picked features need ("npx halfdesk docs
+# services"), and asks for anything else when it's first needed. Mail leaves only through the gated send-email action.
 name: Sales Desk
-description: A CRM with prospecting and outreach built in. Find and enrich leads, research accounts, prep calls, write sequences in your voice, work deals on a board and forecast the week.
-version: 0.1.0
+description: A CRM with prospecting and outreach built in. Find leads, research accounts, write emails in your voice and work your deals.
+version: 0.2.0
 author: Halfdesk
 license: Apache-2.0
 minTier: standard
 
+# "About you": the business, how it sounds and who it sells to. Emails are plain text, so the brand's look isn't used.
+profile: [business, voice, audience]
+
+features:
+  - id: find-emails
+    title: Find work emails with Hunter
+    unlocks: Looks up a lead's work email when the free search finds none, after you approve the cost.
+    needs: [hunter]
+  - id: send
+    title: Send your emails
+    unlocks: Emails you approve go out from your Gmail, Resend or your own mail server.
+    needs: [[gmail, resend, smtp]]
+  - id: replies
+    title: Read replies from your mailbox
+    unlocks: Sort replies reads the answers to your emails, so you don't log them by hand.
+    needs: [mail]
+    recommended: false
+  - id: calendar
+    title: Your calendar for call prep
+    unlocks: Prep a call finds your next meeting on its own.
+    needs: [calendar]
+    recommended: false
+  - id: crm
+    title: Sync with your CRM
+    unlocks: People, companies and deals stay in step with Pipedrive or HubSpot.
+    needs: [[pipedrive, crm]]
+    recommended: false
+
+services:
+  # Hunter's MCP tools aren't documented for scripts: Find email needs the key; agents may use the sign-in.
+  hunter: { mcp: official, key: HUNTER_API_KEY }
+  # Gmail sends through its mail server (smtp.gmail.com) with an app password: the same mail code as smtp.
+  gmail: { key: [GMAIL_ADDRESS, GMAIL_APP_PASSWORD] }
+  resend: { mcp: official, key: RESEND_API_KEY }
+  smtp: { key: [SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM] }
+  # Pipedrive only by sign-in: Sync with your CRM uses its MCP tools, and no script talks to its API.
+  pipedrive: { mcp: official }
+
 keys:
-  SMTP_HOST:
-    title: SMTP server
-    description: Your mail server's address for sending, such as smtp.gmail.com or smtp.office365.com. Leave empty to send with Resend instead.
-    required: false
-    secret: false
-  SMTP_PORT:
-    title: SMTP port
-    description: Usually 587 (STARTTLS) or 465 (TLS). Default 587.
-    required: false
-    secret: false
-  SMTP_USER:
-    title: SMTP user
-    description: The mailbox you send from, usually its address.
-    required: false
-    secret: false
   EMAIL_FROM:
-    title: From
-    description: 'The sender people see, such as "Dana Reyes <dana@yourco.com>". Default: the SMTP user.'
+    title: Send as
+    description: 'Your sender, such as "Dana Reyes <dana@yourco.com>". With Resend, on a domain you verified there.'
     required: false
     secret: false
-  SMTP_PASSWORD:
-    title: SMTP password
-    description: An app password for the mailbox (Gmail and Outlook make one under security settings). Only the send action gets it, after you approve the send.
-    required: false
-  RESEND_API_KEY:
-    title: Resend API key
-    description: Send through Resend (resend.com) instead of SMTP. Only the send action gets it, after you approve the send.
-    required: false
-  HUNTER_API_KEY:
-    title: Hunter API key
-    description: Optional paid email finder (hunter.io). Only the Find email action gets it, after you approve the cost.
-    required: false
+
+setup:
+  questions:
+    - { ask: How should your emails sound?, choices: [warm, direct, formal], default: warm, saves: tone }
+    - { ask: How long should a cold email be?, choices: [short, standard], default: short, saves: length }
+    - { ask: Which currency are your deals in?, choices: [USD, EUR, GBP, CAD, AUD, INR, SGD, JPY], default: USD, saves: currency }
+    - { ask: What postal address goes under your cold emails?, saves: postal_address }
+  firstWin: { run: define-icp, title: Draft your ideal customer }
 
 domains:
-  - { host: api.resend.com, why: 'Sending email through Resend, when you use it instead of SMTP.' }
+  - { host: api.resend.com, why: Sending email through Resend. }
+  - { host: smtp.gmail.com, why: 'Sending email from your Gmail, with an app password.' }
   - { host: api.hunter.io, why: The optional paid email finder. }
 
 mcp:
   mail:
     title: Mailbox
-    why: Reads replies to your outreach (Gmail, Outlook or any mail server). Optional; without it you log replies by hand.
+    why: Reads replies to your outreach (Gmail, Outlook or any mail server). Without it, you log replies by hand.
     required: false
     tools:
       send_message: { gate: { kind: send, label: Send an email from your mailbox } }
@@ -60,15 +81,35 @@ mcp:
       trash_thread: { gate: { kind: delete, label: Move a thread to the trash } }
       delete_draft: { gate: { kind: delete, label: Delete a draft in your mailbox } }
   crm:
-    title: HubSpot or Pipedrive
-    why: Syncs people, companies and deals with the CRM your team already uses. Optional.
+    title: HubSpot or another CRM
+    why: "Syncs people, companies and deals through your CRM's own MCP server, such as HubSpot's."
     required: false
   calendar:
     title: Calendar
-    why: Reads today's meetings, so call prep knows who you're meeting. Optional.
+    why: "Reads today's meetings, so call prep knows who you're meeting."
     required: false
     tools:
       delete_event: { gate: { kind: delete, label: Delete a calendar event } }
+  # Signed in to Resend or Hunter, agents could send or spend credits through their MCP tools: those wait at the same
+  # kind of gate as Send email and Find email. Hunter's tool names: https://hunter.io/llms-full.txt
+  resend:
+    required: false
+    tools:
+      send-email: { gate: { kind: send, label: Send an email through Resend } }
+  hunter:
+    required: false
+    tools:
+      Email-Finder: { gate: { kind: money, label: Look up an email with Hunter (uses credits) } }
+      Email-Verifier: { gate: { kind: money, label: Verify an email with Hunter (uses credits) } }
+      Domain-Search: { gate: { kind: money, label: Search a domain with Hunter (uses credits) } }
+      Bulk-Domain-Search: { gate: { kind: money, label: Search domains with Hunter (uses credits) } }
+      Reveal-Emails: { gate: { kind: money, label: Reveal emails with Hunter (uses credits) } }
+      Person-Enrichment: { gate: { kind: money, label: Enrich a person with Hunter (uses credits) } }
+      Company-Enrichment: { gate: { kind: money, label: Enrich a company with Hunter (uses credits) } }
+      Combined-Enrichment: { gate: { kind: money, label: Enrich a person and company with Hunter (uses credits) } }
+      Start-Sequence: { gate: { kind: send, label: Start sending a Hunter sequence } }
+      Resume-Sequence: { gate: { kind: send, label: Resume sending a Hunter sequence } }
+      Add-Sequence-Recipients: { gate: { kind: send, label: Add recipients to a Hunter sequence } }
 
 parameters:
   tone:
@@ -102,6 +143,16 @@ parameters:
     title: A deal stalls after (days)
     description: Days without activity before a deal is flagged.
     default: 14
+  # No default: until it's set, the currency and address in Playbook's older profile (data/profile.json) count.
+  currency:
+    type: choice
+    title: Currency
+    description: Deal amounts and the forecast.
+    options: [USD, EUR, GBP, CAD, AUD, NZD, CHF, SEK, INR, AED, SGD, JPY]
+  postal_address:
+    type: text
+    title: Postal address
+    description: Added under every cold email, as the law asks.
 
 agents:
   prospector:
@@ -320,7 +371,7 @@ actions:
       to: { type: text, title: To, description: "With one email: the address the approval shows. The send refuses if the email's address changed since." }
       subject: { type: text, title: Subject, description: 'With one email: the subject the approval shows. The send refuses if the subject was edited since.' }
     gate: { kind: send, label: Send the emails to your prospects }
-    keys: [SMTP_PASSWORD, RESEND_API_KEY]
+    keys: [SMTP_PASSWORD, GMAIL_APP_PASSWORD, RESEND_API_KEY]
     timeout: 600
   find-email:
     title: Find email (Hunter)
@@ -331,6 +382,7 @@ actions:
       person: { type: text, title: Person, description: The person's id in People., required: true }
     gate: { kind: money, label: Look up an email with Hunter, cost: { amount: 0.1, currency: USD, per: lookup } }
     keys: [HUNTER_API_KEY]
+    needs: [hunter]
     timeout: 60
   check-pipeline:
     title: Check pipeline
@@ -362,11 +414,12 @@ actions:
 workflows:
   define-icp:
     title: Draft my ideal customer
-    description: Reads your profile, your website and your won deals, and writes your ideal customer profile to the playbook.
+    description: Reads About you, your website and your won deals, and writes your ideal customer profile to the playbook.
     instructions: >-
-      Use the icp skill. Read data/profile.json, data/playbook/ and the won deals, and read the company's website when
-      the profile has one. Write data/playbook/icp.md in the skill's format. Only state what the sources support, and
-      mark every guess as an assumption to confirm.
+      Use the icp skill. Read About you (the business, its website and its audience), data/profile.json when there is
+      one, data/playbook/ and the won deals, and read the company's website when About you or the profile names one.
+      Write data/playbook/icp.md in the skill's format. Only state what the sources support, and mark every guess as an
+      assumption to confirm.
     agents: [researcher]
   find-leads:
     title: Find leads
@@ -521,12 +574,14 @@ workflows:
     agents: [analyst]
   sync-crm:
     title: Sync with your CRM
-    description: Two-way sync of people, companies and deals with HubSpot or Pipedrive, through the crm server.
+    description: Two-way sync of people, companies and deals with Pipedrive, or HubSpot through its own server.
     inputs:
       direction: { type: choice, title: Direction, options: [pull, push, both], default: pull }
     instructions: >-
-      Use the crm server (HubSpot or Pipedrive) to sync people, companies and deals in the direction in the inputs.
-      Match companies by domain and people by email; never create duplicates. Pull fills empty fields and adds missing
-      rows; push creates or updates records there. Every write there asks the user first. Report what changed.
+      Use the CRM that's connected: Pipedrive (its mcp__pipedrive__ tools) or the crm server (HubSpot's or another
+      CRM's), to sync people, companies and deals in the direction in the inputs. When neither is connected, stop and
+      say so in one line: the user connects one from the app's setup (Sync with your CRM). Match companies by domain
+      and people by email; never create duplicates. Pull fills empty fields and adds missing rows; push creates or
+      updates records there. Every write there asks the user first. Report what changed.
 
 outputs: [reports/**, imports/**, exports/**]

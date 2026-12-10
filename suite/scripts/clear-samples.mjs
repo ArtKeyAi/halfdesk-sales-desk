@@ -1,7 +1,7 @@
 // Clear sample data: `node scripts/clear-samples.mjs` (gated: delete). Removes every row marked `sample: true` in every
 // collection (and the do-not-contact and forecast rows load-samples listed by id, since those have no sample field),
 // the files load-samples listed in data/samples.json that are unchanged since, and, when data/profile.json is the
-// sample profile, that profile and the sample playbook, so the onboarding shows again. Files you changed are kept.
+// sample profile, that profile and the sample playbook, so the desk starts empty again. Files you changed are kept.
 import { existsSync, readFileSync, rmSync } from 'node:fs';
 import { join } from 'node:path';
 import { HOME, declaresField, finish, insideHome, plural, readJson, readProfile, readRecords, remove, rowsOf } from './lib/records.mjs';
@@ -71,6 +71,6 @@ const parts = COLLECTIONS.filter((collection) => removed[collection] > 0).map((c
 finish(
   total === 0 && deleted.length === 0
     ? 'There was no sample data to remove.'
-    : `Removed ${plural(total, 'sample row')}${parts.length ? ` (${parts.join(', ')})` : ''} and ${plural(deleted.length, 'file')}${sampleProfile ? ', including the sample profile, so the onboarding shows again' : ''}.${keptFiles.length ? ` Kept ${plural(keptFiles.length, 'file')} you changed: ${keptFiles.slice(0, 3).join(', ')}.` : ''}`,
+    : `Removed ${plural(total, 'sample row')}${parts.length ? ` (${parts.join(', ')})` : ''} and ${plural(deleted.length, 'file')}${sampleProfile ? ', including the sample profile and playbook' : ''}.${keptFiles.length ? ` Kept ${plural(keptFiles.length, 'file')} you changed: ${keptFiles.slice(0, 3).join(', ')}.` : ''}`,
   { removed, files: deleted, kept: keptFiles },
 );

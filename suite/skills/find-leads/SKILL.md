@@ -24,13 +24,13 @@ Find up to the run's count of companies that fit `data/playbook/icp.md` (and the
 | Source | Used for |
 |---|---|
 | `data/playbook/icp.md` | industries, size band, regions, buyer titles, triggers, disqualifiers |
-| `data/profile.json` | what the user sells and where |
+| About you, `data/profile.json` | what the user sells and where |
 | The run's inputs | `count` (companies to find) and `focus` (a niche, a region or a trigger) |
 | `companies`, `people`, `dnc` | what to skip |
 | `deals` won | lookalikes: the directories and associations the won customers belong to |
 | `skills/prospecting/SKILL.md` and its references | the method (`data-sources.md`, `sourcing-and-enrichment.md`, `compliance.md`, `demand-signals.md`, `account-research.md`) |
 
-When `icp.md` is missing, work from `data/profile.json`, say so in the reply, and suggest the define-icp workflow.
+When `icp.md` is missing, work from About you and `data/profile.json`, say so in the reply, and suggest the define-icp workflow.
 
 ## Step 1 - Plan the search
 

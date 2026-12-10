@@ -58,3 +58,35 @@
 20. **Row verbs live in the record sheets, not in table rows.** The packaged runtime lacks the kit fix that keeps a
     button's label in a table column (`c92de75`), so row buttons shrank to their icon and overflowed at 1024 px. Each
     person, account and deal sheet leads with those verbs instead (Write a sequence, Research, Review deal).
+21. **M11's setup format (0.2.0): the app's setup chat replaces the dashboard's onboarding, superseding 1.**
+    - **Profile: business, voice and audience,** not brand: the emails are plain text, so the look reaches nothing.
+    - **Features follow the owner's row, mapped to what the desk does:** Find work emails (Hunter), Send your emails
+      (`[[gmail, resend, smtp]]`), and three extras, off at first, for the MCP servers the desk already used: Read
+      replies (`mail`), Your calendar (`calendar`) and Sync with your CRM (`[[pipedrive, crm]]`).
+    - **Gmail is offered** because send-email's SMTP path (the vendored nodemailer) sends through smtp.gmail.com:465
+      with the address and an app password, the same as SEO Studio. It's a key, not a sign-in: the catalog's `gmail`
+      has none.
+    - **No `hubspot` service.** The catalog's HubSpot is a service key, and no script talks to HubSpot's API: the desk
+      reaches a CRM only through MCP tools. HubSpot stays the linked `crm` server (its own MCP server); Pipedrive is
+      `mcp: official` with no key, since nothing here would use its API token.
+    - **The mail order is your mail server, Gmail, then Resend** (SEO Studio goes Resend first): mail from your own
+      mailbox gets its replies where Sort replies reads them, and 0.1.0 already put SMTP before Resend. A stored
+      Resend key goes before the Resend sign-in. None of them waits while another may be connected; with none,
+      send-email waits for Gmail, and Later ends it with one line. It has no `needs:`, which can't say "any of".
+    - **Resend by sign-in sends through its documented `send-email` tool.** That tool keeps a send gate under `mcp:`,
+      so an agent can't send around do-not-contact; the price is that each email sent by sign-in asks once more.
+      A Resend key doesn't.
+    - **Hunter by sign-in can't run Find email:** its `Email-Finder` tool is named but its arguments aren't documented
+      (hunter.io/llms-full.txt), so the action stops with one line asking for the key. Agents may use Hunter's tools;
+      the ones that spend credits wait at a money gate and the ones that send at a send gate.
+    - **"Send as" (`EMAIL_FROM`) stays a setting under `keys:`** (it's also the catalog's `smtp` key), as in SEO Studio.
+      Resend needs it; Settings has Set beside it.
+    - **Questions:** tone and length (existing parameters), currency and the postal address (new parameters with no
+      default, so an older profile's currency and address count until they're set; they left Playbook's form). Name,
+      role, signature and the target stay in Playbook (`data/profile.json`).
+    - **The first win is Draft your ideal customer:** one agent run, no paid service, one playbook file, and lead
+      scoring and outreach start from it.
+    - **No key renamed:** the suite's names already matched the catalog. Gmail's two keys are new, and send-email
+      reserves `GMAIL_APP_PASSWORD` with the other passwords.
+    - **The `onboarded` flag is gone.** Getting started shows from the first open, and offers the sample data while
+      the desk is empty.

@@ -130,6 +130,10 @@ function CompanyForm() {
       }}
     >
       {profile?.sample && <Notice>This is the sample company. Clear the sample data in Settings to set up your own.</Notice>}
+      <p className="text-body text-fg-secondary">
+        Agents know your business from About you in Halfdesk. These are the desk's own details: who signs the emails and
+        the target. Your currency and postal address are in Settings, under Preferences.
+      </p>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <Labelled label="Company">
           <Input value={draft.company ?? ''} onChange={(event) => set('company', event.target.value)} />
@@ -148,18 +152,12 @@ function CompanyForm() {
         <Labelled label="Your role">
           <Input value={draft.role ?? ''} onChange={(event) => set('role', event.target.value)} />
         </Labelled>
-        <Labelled label="Currency" hint="A three-letter code, such as USD or EUR.">
-          <Input value={draft.currency ?? 'USD'} maxLength={3} onChange={(event) => set('currency', event.target.value.toUpperCase())} />
-        </Labelled>
         <Labelled label="Quarterly target">
           <Input type="number" min={0} value={draft.target ?? ''} onChange={(event) => set('target', Number(event.target.value))} />
         </Labelled>
       </div>
       <Labelled label="Email signature">
         <Textarea rows={3} value={draft.signature ?? ''} onChange={(event) => set('signature', event.target.value)} />
-      </Labelled>
-      <Labelled label="Postal address" hint="Added under every cold email, as the law asks.">
-        <Input value={draft.address ?? ''} onChange={(event) => set('address', event.target.value)} />
       </Labelled>
       {error && <Notice tone="failed">{error}</Notice>}
       <div className="flex items-center gap-3">

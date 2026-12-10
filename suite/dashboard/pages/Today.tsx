@@ -1,4 +1,5 @@
 import {
+  ActionButton,
   BarChart,
   Button,
   CheckIcon,
@@ -8,6 +9,7 @@ import {
   Metrics,
   Page,
   Section,
+  SetupChecklist,
   Skeleton,
   StatusDot,
   usePages,
@@ -17,7 +19,6 @@ import {
   type RecordRow,
 } from '@halfdesk/dashboard';
 import { useMemo } from 'react';
-import { Onboarding } from '../components/Onboarding';
 import { useSheets } from '../components/Sheets';
 import { TaskRows } from '../components/TaskList';
 import { daysBetween, formatDay, formatTime, isOpenDeal, money, moneyFit, moneyShort, num, OPEN_STAGES, probabilityOf, PROFILE_PATH, quarterOf, text, today, useProfile, useRows } from '../lib/data';
@@ -31,7 +32,10 @@ function greeting(name?: string) {
   return first ? `${part}, ${first}` : part;
 }
 
-/** Where the day starts: the numbers that matter, what to do now, and the verbs. */
+/**
+ * Where the day starts: what's left of the setup, the numbers that matter, what to do now, and the verbs. The app's
+ * setup chat sets the desk up (About you, the services, the preferences), not this page.
+ */
 export function Today() {
   const { profile, loading: profileLoading, currency } = useProfile();
   if (profileLoading) {
@@ -41,14 +45,7 @@ export function Today() {
       </Page>
     );
   }
-  if (!profile?.onboarded) {
-    return (
-      <Page>
-        <Onboarding initial={profile} />
-      </Page>
-    );
-  }
-  return <Desk currency={currency} name={profile.name} target={profile.target} />;
+  return <Desk currency={currency} name={profile?.name} target={profile?.target} />;
 }
 
 function Desk({ currency, name, target }: { currency: string; name?: string; target?: number }) {
@@ -96,6 +93,7 @@ function Desk({ currency, name, target }: { currency: string; name?: string; tar
         </WorkflowButton>
       }
     >
+      <SetupChecklist />
       <Metrics>
         <Metric label="Open pipeline" value={ready ? <span title={money(pipeline, currency)}>{moneyFit(pipeline, currency)}</span> : loading} hint={ready ? `${formatCount(open_.length)} open ${open_.length === 1 ? 'deal' : 'deals'}` : ' '} />
         <Metric label="Weighted forecast" value={ready ? moneyFit(Math.round(weighted), currency) : loading} hint="Closing this quarter, by odds" />
@@ -217,7 +215,7 @@ function DealLine({ deal, currency, onOpen }: { deal: RecordRow; currency: strin
   );
 }
 
-/** The first steps, until they're done or dismissed. */
+/** The first steps, until they're done or dismissed; while the desk is empty, sample data to explore with. */
 function GettingStarted() {
   const { profile } = useProfile();
   const people = useRows('people');
@@ -225,7 +223,7 @@ function GettingStarted() {
   const deals = useRows('deals');
   const icp = useFiles('data/playbook/icp.md');
   const { go } = usePages();
-  if (!profile || profile.dismissedStart) return null;
+  if (profile?.dismissedStart) return null;
   const steps = [
     { title: 'Describe your ideal customer', done: (icp.data?.length ?? 0) > 0, action: () => go('playbook') },
     { title: 'Add your first leads', done: (people.total ?? 0) > 0, action: () => go('leads') },
@@ -233,11 +231,12 @@ function GettingStarted() {
     { title: 'Put a deal on the board', done: (deals.total ?? 0) > 0, action: () => go('pipeline') },
   ];
   if (steps.every((step) => step.done)) return null;
+  const empty = people.total === 0 && deals.total === 0;
   return (
     <Section
       title="Getting started"
       actions={
-        <Button variant="ghost" size="sm" onClick={() => void writeJsonFile({ path: PROFILE_PATH, data: { ...profile, dismissedStart: true } })}>
+        <Button variant="ghost" size="sm" onClick={() => void writeJsonFile({ path: PROFILE_PATH, data: { ...(profile ?? {}), dismissedStart: true } })}>
           Hide
         </Button>
       }
@@ -255,6 +254,14 @@ function GettingStarted() {
           </li>
         ))}
       </ul>
+      {empty && (
+        <div className="flex flex-wrap items-center gap-3 pt-3">
+          <ActionButton name="load-samples" size="sm">
+            Explore with sample data
+          </ActionButton>
+          <span className="text-caption text-fg-tertiary">A made-up pipeline, removable in Settings.</span>
+        </div>
+      )}
     </Section>
   );
 }

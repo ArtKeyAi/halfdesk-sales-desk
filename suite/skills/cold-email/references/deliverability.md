@@ -103,6 +103,6 @@ Decide these before launch and enforce them automatically where your tool allows
 
 ## In the desk
 
-- The user sends through their own mailbox (SMTP) or Resend, from the gated `send-email` action. It stops at the `daily_cap` parameter, refuses do-not-contact, opted-out and replied people and bad addresses, and adds the postal address.
+- The user sends through their own mailbox (Gmail or a mail server) or Resend, from the gated `send-email` action. It stops at the `daily_cap` parameter, refuses do-not-contact, opted-out and replied people and bad addresses, and adds the postal address.
 - The `enrich-leads` action checks each domain's mail (MX) records for free and marks guessed addresses `guessed`, never `valid`. Treat a guessed address as unverified.
 - Free checks the user can run: Google Postmaster Tools and Microsoft SNDS for reputation, and the DMARC aggregate reports their domain host sends. Domain setup, warmup and paid verification are the user's choice; don't recommend a vendor.

@@ -352,13 +352,18 @@ export function collectionFields(collection) {
 /** True when suite.yaml declares the field on the collection. */
 export const declaresField = (collection, field) => collectionFields(collection).includes(field);
 
-const PARAMETER_DEFAULTS = { tone: 'warm', length: 'short', touches: 4, gap_days: 3, daily_cap: 40, stalled_days: 14 };
+// currency and postal_address have no default: empty until set, so the older profile's values count until then.
+const PARAMETER_DEFAULTS = { tone: 'warm', length: 'short', touches: 4, gap_days: 3, daily_cap: 40, stalled_days: 14, currency: '', postal_address: '' };
 
 function scalar(text) {
-  const value = String(text ?? '').trim().replace(/\s+#.*$/, '');
+  const raw = String(text ?? '').trim();
+  // A quoted value is text as it stands (a # inside it, as in "100 Main St #4", isn't a comment).
+  const quoted = /^"((?:[^"\\]|\\.)*)"|^'((?:[^']|'')*)'/.exec(raw);
+  if (quoted) return quoted[1] !== undefined ? quoted[1].replace(/\\(.)/g, '$1') : quoted[2].replaceAll("''", "'");
+  const value = raw.replace(/\s+#.*$/, '');
   if (/^-?\d+(\.\d+)?$/.test(value)) return Number(value);
   if (/^(true|false)$/i.test(value)) return value.toLowerCase() === 'true';
-  return value.replace(/^(['"])(.*)\1$/, '$2');
+  return value;
 }
 
 /** Each parameter's default from suite.yaml (block or flow style), else the built-in ones. */
@@ -385,12 +390,16 @@ function preferenceValues() {
   }
   const match = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
   if (!match) return {};
-  const values = {};
+  // One value per key; a long value the app's YAML folded onto indented lines below its key is joined back.
+  const raw = {};
+  let last = null;
   for (const line of match[1].split(/\r?\n/)) {
     const pair = /^([A-Za-z_][A-Za-z0-9_]*):\s*(.*)$/.exec(line);
-    if (pair) values[pair[1]] = scalar(pair[2]);
+    // A block scalar (| or >) starts empty; its lines follow.
+    if (pair) raw[(last = pair[1])] = /^[|>][-+]?\d?$/.test(pair[2].trim()) ? '' : pair[2];
+    else if (last && /^\s+\S/.test(line)) raw[last] = `${raw[last]} ${line.trim()}`.trim();
   }
-  return values;
+  return Object.fromEntries(Object.entries(raw).map(([name, value]) => [name, scalar(value)]));
 }
 
 /** The parameters now: preferences.md's values over suite.yaml's defaults. Numbers that aren't numbers fall back. */
@@ -405,4 +414,14 @@ export function parameters() {
     } else if (value !== '') values[name] = value;
   }
   return values;
+}
+
+/** The deals' currency: the parameter once it's set, else the older profile's (data/profile.json), else USD. */
+export function currencyOf(params = parameters(), profile = readProfile() ?? {}) {
+  return String(params.currency || profile.currency || 'USD').trim().toUpperCase() || 'USD';
+}
+
+/** The postal address under cold emails: the parameter once it's set, else the older profile's; '' when neither. */
+export function postalAddressOf(params = parameters(), profile = readProfile() ?? {}) {
+  return String(params.postal_address || profile.address || '').trim();
 }

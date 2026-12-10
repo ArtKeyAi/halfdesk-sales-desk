@@ -4,15 +4,17 @@
 // risks a deal review wrote stay in `risk`, and while they are all it holds, the review's health isn't lowered. Stage,
 // amount and close date are never touched. Then records this week's forecast row (week = Monday's date): commit, best
 // case, pipeline, won this quarter, target.
-import { changeSet, dayOf, daysBetween, filled, finish, mondayOf, parameters, plural, quarterOf, readProfile, readRecords, rowsOf, today } from './lib/records.mjs';
+import { changeSet, currencyOf, dayOf, daysBetween, filled, finish, mondayOf, parameters, plural, quarterOf, readProfile, readRecords, rowsOf, today } from './lib/records.mjs';
 
 const records = readRecords();
 const changes = changeSet(records);
 const deals = rowsOf(records, 'deals');
 const activities = rowsOf(records, 'activities');
-const stalledDays = Math.max(1, Math.floor(Number(parameters().stalled_days) || 14));
+const params = parameters();
+const stalledDays = Math.max(1, Math.floor(Number(params.stalled_days) || 14));
 const day = today();
 const profile = readProfile() ?? {};
+const currency = currencyOf(params, profile);
 
 /** The newest activity date per deal. */
 const latest = new Map();
@@ -87,7 +89,7 @@ if (Number.isFinite(target) && target > 0) forecast.target = target;
 changes.set('forecasts', week, forecast);
 changes.commit();
 
-const money = (value) => `${profile.currency && profile.currency !== 'USD' ? `${profile.currency} ` : '$'}${Math.round(value).toLocaleString('en-US')}`;
+const money = (value) => `${currency !== 'USD' ? `${currency} ` : '$'}${Math.round(value).toLocaleString('en-US')}`;
 finish(
   `${plural(open.length, 'open deal')}: ${stalled} stalled, ${atRisk} at risk, ${watch} to watch. Week of ${week}: commit ${money(commit)}, best case ${money(bestCase)}, pipeline ${money(pipeline)}, won this quarter ${money(won)}${forecast.target ? ` of ${money(forecast.target)}` : ''}.`,
   { stalled, atRisk, watch, forecast, deals: report },

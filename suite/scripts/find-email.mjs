@@ -1,13 +1,14 @@
 // Find email (Hunter): `node scripts/find-email.mjs <person id>` (gated: money; the only action that gets
 // HUNTER_API_KEY). One lookup in Hunter's email finder for the person's name at their company's domain. The address
 // is `valid` only when Hunter verified it and scores it 90 or more; otherwise `risky`. The person keeps their id.
+// Hunter comes through Halfdesk's connection helper (the run waits while the person connects it); outside Halfdesk,
+// from the environment.
 import { keyValue } from './lib/mail.mjs';
 import { changeSet, clean, cleanEmail, fail, filled, finish, hostOf, isEmail, isLocalHost, nameParts, readRecords, rowsOf } from './lib/records.mjs';
+import { connect } from './lib/services.mjs';
 
 const personArg = clean(process.argv[2]);
 if (!personArg) fail('Name the person (their id in People).');
-const key = keyValue('HUNTER_API_KEY');
-if (!key) fail('No Hunter key yet: add HUNTER_API_KEY in Connect. No lookup was made.');
 
 const records = readRecords();
 const changes = changeSet(records);
@@ -17,6 +18,18 @@ const domain = hostOf(person.company);
 if (!filled(domain) || isLocalHost(domain)) fail(`${person.name} has no company domain to search. Add their company first. No lookup was made.`);
 const { first, last } = nameParts(person.name);
 if (!first || !last) fail(`Hunter needs a first and a last name; "${person.name}" has only one. No lookup was made.`);
+
+let hunter;
+try {
+  hunter = await connect('hunter');
+} catch (error) {
+  fail(`Halfdesk couldn't reach your Hunter connection: ${error.message} No lookup was made.`);
+}
+const key = keyValue('HUNTER_API_KEY', hunter?.keys ?? process.env);
+// Hunter's MCP server has an Email-Finder tool, but its arguments and answer aren't documented
+// (https://hunter.io/llms-full.txt), so a sign-in can't run this lookup.
+if (!key && hunter?.via === 'mcp') fail("Hunter is connected by sign-in, which Find email can't use: add a Hunter API key instead in Connect. No lookup was made.");
+if (!key) fail('No Hunter key yet: connect Hunter in Connect. No lookup was made.');
 
 const url = new URL('https://api.hunter.io/v2/email-finder');
 url.searchParams.set('domain', domain);

@@ -1,4 +1,4 @@
-import { formatMoney, useCollection, useFiles, useJsonFile, type RecordRow } from '@halfdesk/dashboard';
+import { formatMoney, useCollection, useFiles, useJsonFile, useParameters, type RecordRow } from '@halfdesk/dashboard';
 
 /** The most rows one read takes (the SDK's cap). Lists past it say so. */
 export const LIMIT = 1000;
@@ -186,7 +186,11 @@ export function probabilityOf(row: RecordRow): number {
   return num(row, 'probability') ?? STAGES.find((stage) => stage.value === text(row, 'stage'))?.probability ?? 10;
 }
 
-/* The user's profile (data/profile.json), written by the onboarding and the Playbook page. */
+/*
+ * The desk's own profile (data/profile.json), written by the Playbook page: your name, role, signature and target.
+ * The business itself is in Halfdesk's "About you", which agents read; the currency and the postal address are
+ * parameters now, and an older profile's values count until they're set.
+ */
 
 export interface Profile {
   company?: string;
@@ -199,7 +203,6 @@ export interface Profile {
   address?: string;
   target?: number;
   targetPeriod?: 'month' | 'quarter';
-  onboarded?: boolean;
   sample?: boolean;
   dismissedStart?: boolean;
 }
@@ -212,11 +215,13 @@ export function useProfile() {
   const has = (exists.data?.length ?? 0) > 0;
   const file = useJsonFile<Profile>(has ? PROFILE_PATH : null);
   const profile = has && file.data && typeof file.data === 'object' ? file.data : null;
+  const values = useParameters().data?.values;
+  const setting = (id: string) => (typeof values?.[id] === 'string' ? String(values[id]).trim() : '');
   return {
     profile,
     /** True until the file's first answer. */
     loading: exists.loading || (has && file.loading),
-    currency: profile?.currency || 'USD',
+    currency: (setting('currency') || profile?.currency || 'USD').toUpperCase(),
     refresh: file.refresh,
   };
 }

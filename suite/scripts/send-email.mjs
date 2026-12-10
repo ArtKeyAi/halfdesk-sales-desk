@@ -1,16 +1,17 @@
-// Send email: `node scripts/send-email.mjs [email id] [to] [subject]` (gated: send; the only action that gets SMTP_PASSWORD and
-// RESEND_API_KEY). With an id it sends that email (draft or scheduled); without, every scheduled email whose send_on is
-// today or earlier. The rules are checked here, in code, for each email: an address that's missing or bad, on the
-// do-not-contact list, or marked invalid; a person who opted out, replied or was disqualified; a draft that reads like
-// AI or still has a placeholder; the daily cap; and a second email to one person within 20 hours. Each email that
-// goes out gets the opt-out line and the postal address, follow-ups thread under the step before, and the timeline
-// and the person are updated. With one email, `to` and `subject` are what the approval showed: the send refuses when
-// the email no longer matches them, so what you approved is what goes out.
+// Send email: `node scripts/send-email.mjs [email id] [to] [subject]` (gated: send; the only action that gets
+// SMTP_PASSWORD, GMAIL_APP_PASSWORD and RESEND_API_KEY). It sends by your mail server, Gmail or Resend, whichever is
+// connected in Halfdesk (lib/mail.mjs). With an id it sends that email (draft or scheduled); without, every scheduled
+// email whose send_on is today or earlier. The rules are checked here, in code, for each email: an address that's
+// missing or bad, on the do-not-contact list, or marked invalid; a person who opted out, replied or was disqualified;
+// a draft that reads like AI or still has a placeholder; the daily cap; and a second email to one person within 20
+// hours. Each email that goes out gets the opt-out line and the postal address, follow-ups thread under the step
+// before, and the timeline and the person are updated. With one email, `to` and `subject` are what the approval
+// showed: the send refuses when the email no longer matches them, so what you approved is what goes out.
 import { checkVoice, hasPlaceholder } from './lib/voice.mjs';
-import { NO_TRANSPORT, mailSettings, openMailer } from './lib/mail.mjs';
+import { NO_TRANSPORT, TRANSPORT_NAMES, mailSettings, openMailer } from './lib/mail.mjs';
 import {
   changeSet, clean, cleanEmail, dayOf, emailDomain, fail, filled, finish, isEmail, nowStamp, parameters, parseDate, plural,
-  readProfile, readRecords, rowsOf, today, upsert,
+  postalAddressOf, readProfile, readRecords, rowsOf, today, upsert,
 } from './lib/records.mjs';
 
 const OPT_OUT = "If this isn't relevant, reply 'no thanks' and I won't email again.";
@@ -31,6 +32,7 @@ const dnc = rowsOf(records, 'dnc').map((row) => String(row.value ?? row.id ?? ''
 const params = parameters();
 const cap = Math.max(0, Math.floor(Number(params.daily_cap) || 0));
 const profile = readProfile() ?? {};
+const address = postalAddressOf(params, profile);
 const day = today();
 
 // What goes out this run.
@@ -58,9 +60,15 @@ if (targets.length === 0) finish('No scheduled emails are due today. Nothing was
 else await main();
 
 async function main() {
-  const settings = mailSettings();
+  let settings;
+  try {
+    // Waits while the person connects a way to send, when none is connected yet.
+    settings = await mailSettings({ senderName: profile.name });
+  } catch (error) {
+    fail(`Halfdesk couldn't reach your mail connection: ${error.message} Nothing was sent.`);
+  }
   if (!settings) fail(NO_TRANSPORT);
-  if (!settings.from) fail(settings.kind === 'resend' ? 'Resend needs a From address: add it in Connect (From). Nothing was sent.' : 'SMTP needs a From address or an SMTP user: add one in Connect. Nothing was sent.');
+  if (!settings.from) fail(settings.kind === 'resend' ? 'Resend needs a sender on a domain you verified there: set "Send as" in Connect. Nothing was sent.' : 'SMTP needs a From address or an SMTP user: add one in Connect. Nothing was sent.');
 
   // Sends already made: today's count, and the latest per person (and per address).
   const sentRows = emails.filter((row) => (row.status === 'sent' || row.status === 'replied') && filled(row.sent_at));
@@ -215,13 +223,13 @@ async function main() {
   const sent = count('sent');
   const refused = count('failed') + count('stopped');
   const held = count('held');
-  const parts = [`Sent ${plural(sent, 'email')}${sent > 0 ? ` by ${settings.kind === 'smtp' ? 'SMTP' : 'Resend'}` : ''}`];
+  const parts = [`Sent ${plural(sent, 'email')}${sent > 0 ? ` by ${TRANSPORT_NAMES[settings.kind]}` : ''}`];
   if (refused > 0) {
     const reasons = results.filter((result) => result.outcome === 'failed' || result.outcome === 'stopped').map((result) => result.reason);
     parts.push(`refused ${refused} (${reasons.slice(0, 2).join(' ')}${reasons.length > 2 ? ' …' : ''})`);
   }
   if (held > 0) parts.push(`held ${held} for a later run`);
-  const warning = sent > 0 && !filled(profile.address) ? ' Add your postal address in Playbook: cold email needs it.' : '';
+  const warning = sent > 0 && !address ? ' Add your postal address in Settings, under Preferences: cold email needs it.' : '';
   finish(`${parts.join('; ')}.${warning}`, { sent, refused, held, results });
 }
 
@@ -240,7 +248,6 @@ function withFooter(body, isConversation) {
   const lines = [];
   // Every email gets the address; a cold one gets the opt-out line when the writer didn't put one in.
   if (!isConversation && !OPTED_OUT_LINE.test(body)) lines.push(OPT_OUT);
-  const address = clean(profile.address);
-  if (address && !clean(body).toLowerCase().includes(address.toLowerCase())) lines.push(address);
+  if (address && !clean(body).toLowerCase().includes(clean(address).toLowerCase())) lines.push(address);
   return lines.length > 0 ? `${body}\n\n${lines.join('\n')}` : body;
 }

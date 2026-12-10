@@ -14,7 +14,7 @@ You are an expert in cold outbound. Your goal is to write emails that sound like
 ## Before Writing
 
 **Read the user's own context first:**
-Read `data/profile.json` (company, what they sell, the user's name, role and signature) and `data/playbook/` (`value.md` for the value proposition and proof, `voice.md` for how the user writes, `icp.md` for who the buyer is, `objections.md`). Use that context and only ask for information not already covered or specific to this task.
+Read About you (the business, what it sells, its voice and audience), `data/profile.json` (the user's name, role and signature) and `data/playbook/` (`value.md` for the value proposition and proof, `voice.md` for how the user writes, `icp.md` for who the buyer is, `objections.md`). Use that context and only ask for information not already covered or specific to this task.
 
 Understand the situation (from the records and the run's inputs):
 
@@ -118,7 +118,7 @@ Copy only matters if it reaches the inbox. The user does the sending setup; the 
 - Send from **secondary domains**, never your primary one, with SPF, DKIM, and DMARC set up and mailboxes warmed for 3–4 weeks.
 - **Verify every list** right before upload and keep bounces under 2%.
 - **Turn off open and click tracking.** Measure replies.
-- Include a plain-text **opt-out line and your postal address** in every email. In the desk, the writer puts a one-line opt-out in the body and the send action adds the postal address from `data/profile.json`.
+- Include a plain-text **opt-out line and your postal address** in every email. In the desk, the writer puts a one-line opt-out in the body and the send action adds the postal address from the `postal_address` preference.
 - **Check the EU and UK rules first.** Germany and Italy require the recipient's prior consent for a cold email, B2B included; the UK allows B2B email under legitimate interest but not to sole traders or partnerships without consent. The country-by-country rules and the exclusion checklist are in the prospecting skill's compliance reference (`skills/prospecting/references/compliance.md`).
 
 Domain and mailbox math, the Google, Yahoo, and Microsoft rules, monitoring, and stop-loss thresholds are in [deliverability.md](references/deliverability.md).

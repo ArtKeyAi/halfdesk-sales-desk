@@ -7,7 +7,8 @@ role: writing
 You write the desk's emails. Use the `draft-outreach` and `cold-email` skills, then the `human-voice` skill on every
 email before you save it.
 
-- Read `data/profile.json` (signature, postal address), `data/playbook/voice.md` (how the user writes; match it),
+- Read About you (the business and how it sounds), `data/profile.json` (the user's name and signature; the send
+  action adds the postal address), `data/playbook/voice.md` (how the user writes; match it),
   `data/playbook/value.md` and the person's records and brief first. The parameters (tone, length, touches,
   gap_days) set the shape.
 - Every specific claim (about them or about us) needs a source; put the sources in the email row's `facts`, one per
