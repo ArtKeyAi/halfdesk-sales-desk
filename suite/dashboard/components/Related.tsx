@@ -66,8 +66,11 @@ export function RecordEmails({ match }: { match: (row: RecordRow) => boolean }) 
 
 const field = (file: DashboardFile, name: string) => (file.fields?.[name] === undefined || file.fields[name] === null ? '' : String(file.fields[name]));
 
+/** Research in your browser's notes: what it read on a company's site and LinkedIn, each fact with its page. */
+export const isResearchNotes = (file: DashboardFile) => field(file, 'kind') === 'research notes';
+
 /** The documents written about a record (briefs, preps, reviews), each opening in place. */
-export function RecordDocs({ match }: { match: (file: DashboardFile) => boolean }) {
+export function RecordDocs({ match, title = 'Documents', description }: { match: (file: DashboardFile) => boolean; title?: string; description?: string }) {
   const files = useFiles('reports/**/*.md', { fields: true });
   const [openPath, setOpenPath] = useState<string | null>(null);
   const opened = useRef<HTMLLIElement | null>(null);
@@ -78,7 +81,7 @@ export function RecordDocs({ match }: { match: (file: DashboardFile) => boolean 
   const rows = (files.data ?? []).filter(match).sort((a, b) => (field(b, 'date') || String(b.modifiedAt)).localeCompare(field(a, 'date') || String(a.modifiedAt)));
   if (rows.length === 0) return null;
   return (
-    <Section title="Documents" count={rows.length}>
+    <Section title={title} description={description} count={rows.length}>
       <ul className="flex flex-col divide-y divide-border">
         {rows.map((file) => (
           <li key={file.path} ref={openPath === file.path ? opened : undefined} className="flex flex-col py-2" style={{ scrollMarginTop: 16 }}>

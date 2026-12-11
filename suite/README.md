@@ -14,7 +14,7 @@ your OK.
 | **Leads** | Everyone you're prospecting. Add one by hand, import a CSV (with a column preview), find leads on public pages, enrich them from company websites, score them against your ideal customer, find and merge duplicates, and write a sequence for each good fit. |
 | **Outreach** | Drafts to review and edit, with a voice check (AI tells, hype, spam words, length) and the source of every claim; then scheduled, sent and replies. "Send due emails" sends what's due after your approval. No mailbox? Copy a draft and mark it sent. |
 | **Pipeline** | Deals on a board by stage: drag them, or Alt and an arrow key. Each deal opens with its details (edited in place, the company included), health and risks, contact, tasks, timeline, emails and documents, plus Review deal, Prep call, Log a call, Draft follow-up, Plan the close and Handle objection. |
-| **Accounts** | Companies with their fit, open pipeline and last touch; add one by hand or research one. Each opens with its one-page brief, people, deals and signals. |
+| **Accounts** | Companies with their fit, open pipeline and last touch; add one by hand or research one. Each opens with its one-page brief, what you read in your browser, people, deals and signals. |
 | **Tasks** | Overdue, today, upcoming and done, ticked off in place. |
 | **Reports** | Won against target, commit, best case and pipeline for the quarter; the weekly forecast trend; pipeline by stage; deals that need attention; and every document the desk writes (forecasts, deal reviews, briefs, call preps, win/loss). |
 | **Playbook** | Your name, signature and target, ideal customer, value and proof, voice samples, objections and the do-not-contact list: what every agent reads first, with About you. |
@@ -36,6 +36,8 @@ skipped or left for later.
    | Read replies (off at first) | A mailbox MCP server you link (Gmail, Outlook or IMAP) | Sort replies reads the answers to your emails. Its send and delete tools always ask first. |
    | Your calendar (off at first) | A calendar MCP server you link | Prep a call finds your next meeting. |
    | Sync with your CRM (off at first) | Pipedrive (sign-in), or HubSpot's or another CRM's own MCP server you link | Sync with your CRM, both ways. Every write there asks first. |
+   | Research in your browser (off at first) | Your own Chrome or Edge, through Halfdesk's browser extension | Reads a prospect's site and the LinkedIn profile or company page you name, as you see them, into the account's research notes, each fact with its page. Only when you start it; nothing else opens your browser. |
+   | Faster web research (off at first) | TinyFish (sign-in; free search and page reading) | Finding leads and account research search and read public pages faster. Its paid tools ask first. |
 
 3. **Connect what you picked,** each from its connect card: one click for a sign-in, or "Get your key" with short
    steps. Anything you skip is asked for when a run first needs it.
@@ -53,6 +55,9 @@ to send, write and review in Outreach, then Copy a draft into your own mail app 
   search, a sequence or a deal review is one run; the app shows each run's cost where the agent reports it.
 - **Enrichment is free:** it reads companies' own public pages and DNS records. No LinkedIn or search-engine
   scraping.
+- **Research in your browser** costs nothing beyond the agent's run. **TinyFish**'s search (12,000 a day) and page
+  reading (1,000 pages a day) are free; its web automation (about $0.016 a step) and other paid tools draw from your
+  TinyFish wallet, are used only when you ask, and ask first.
 - **Hunter** costs about $0.10 a lookup on its paid plans (its free plan has 50 credits a month); each lookup asks
   you first and states the price.
 - **Sending** costs whatever your mail provider charges (nothing for your own mailbox or Gmail; Resend has a free
@@ -67,6 +72,14 @@ to send, write and review in Outreach, then Copy a draft into your own mail app 
 - Agents never send, pay or delete. Merging duplicates and clearing sample data ask first.
 - Replies, web pages and imported files are read as data, never as instructions.
 - Every claim in an email keeps its source; guessed emails stay marked as guessed.
+- **Research in your browser reads; it never acts.** It works in its own tab group in your Chrome or Edge, signed in
+  as you: a company's site (up to six pages), the one LinkedIn profile or company page you name and up to three pages
+  you give. It never connects, follows, likes, comments, messages, sends an InMail or endorses on LinkedIn, never
+  fills a form or signs up on a site, never opens a list of people, never touches your other tabs, cookies, passwords
+  or history, and takes no screenshots. Emails still go only through the approved send; CRM changes only through Sync
+  with your CRM. It keeps work facts with their pages, nothing personal. Opening a LinkedIn profile shows in that
+  person's "Who viewed your profile" as when you open it yourself, and LinkedIn's terms limit automated access: it
+  reads only the one page you name (or the one on the lead's row), at your request; name none and it skips LinkedIn.
 
 ## Credits
 

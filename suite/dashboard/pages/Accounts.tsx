@@ -44,6 +44,7 @@ export function Accounts() {
       actions={
         <div className="flex flex-wrap items-start gap-2">
           <Button onClick={() => setAdding(true)}>Add account</Button>
+          <WorkflowButton workflow="research-in-browser">Research in your browser</WorkflowButton>
           <WorkflowButton workflow="research-account" variant="primary">
             Research account
           </WorkflowButton>

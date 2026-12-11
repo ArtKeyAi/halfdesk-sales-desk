@@ -27,7 +27,7 @@ A one-page brief for an upcoming call, so the user walks in with context and a p
 | `deals` | the open deal: stage, amount, close date, next step, last activity, health, risk | no |
 | `activities` | what happened before: earlier calls and meetings (their summaries stand in for transcripts), notes, stage changes | no |
 | `emails`, `replies` | the last 2-3 exchanges with the attendees, last 90 days | no |
-| `reports/` | the account brief (`reports/accounts/<domain>.md`), earlier call preps, deal reviews and close plans | no |
+| `reports/` | the account brief (`reports/accounts/<domain>.md`), research notes from the user's browser (`reports/research/`), earlier call preps, deal reviews and close plans | no |
 | About you, `data/profile.json`, `data/playbook/*.md` | what the user sells, proof, objections, the qualification framework | no |
 | MCP `mail`, `crm` (optional) | newer threads with the attendees; the team CRM's view of the account | no |
 
@@ -49,6 +49,7 @@ Take the title, time, attendees and agenda. From the attendees' email domains, f
 - **The records:** the company row, the open deal (stage, amount, close date, next step, last activity, health, risk), people matching the attendees, and recent activities. From earlier call and meeting summaries, pull the key topics, open questions, commitments on each side and objections raised. Name the activity each one comes from.
 - **Email:** the last 2-3 exchanges with the attendees in the last 90 days (date, who, what was committed), from `emails` and `replies` (and the mail server when connected; open the whole thread, never summarize from a search preview).
 - **The brief:** use `reports/accounts/<domain>.md` when it exists. When it doesn't, or is more than 30 days old, do a short account-research pass on the company's own site for one or two recent signals.
+- **Research notes:** the newest notes in `reports/research/` for the account or an attendee from the last 90 days (kind `research notes`): what the user read on their site and LinkedIn in their own browser. Use their facts in the snapshot, "Who's in the room" and the hooks, each with the page it came from. Don't open the user's browser to prep a call unless their request in this run asks for it; when there are no notes, say in one line that Research in your browser could read their site and LinkedIn before the call.
 
 ## Step 4 - Who's in the room
 

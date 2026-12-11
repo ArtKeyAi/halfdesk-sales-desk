@@ -14,10 +14,11 @@ const SUGGESTED: Array<{ title: string; cron: string; target: ProposedTarget; wh
 const targetKey = (target: { workflow: string } | { name: string }) => ('workflow' in target ? `w:${target.workflow}` : `a:${target.name}`);
 
 /**
- * What the desk connects to. A service (`service`) connects in the app's setup chat, by sign-in or key; a setting
- * (`key`) and a server you link (neither) in the app's Connect. Keys never reach this page.
+ * What the desk connects to. A service (`service`) connects in the app's setup chat, by sign-in or key, and the
+ * browser (`setup: 'browser'`) at the chat's browser step; a setting (`key`) and a server you link (neither) in the
+ * app's Connect. Keys never reach this page.
  */
-const CONNECTIONS: Array<{ title: string; body: string; service?: string; key?: string }> = [
+const CONNECTIONS: Array<{ title: string; body: string; service?: string; key?: string; setup?: string }> = [
   { title: 'Gmail', body: 'Sends the emails you approve from your Gmail, with an app password.', service: 'gmail' },
   { title: 'Resend', body: 'Sends the emails you approve through resend.com, by sign-in or API key.', service: 'resend' },
   { title: 'Your mail server', body: 'Sends the emails you approve through any mail server (SMTP).', service: 'smtp' },
@@ -27,6 +28,8 @@ const CONNECTIONS: Array<{ title: string; body: string; service?: string; key?: 
   { title: 'Mailbox', body: 'A Gmail or Outlook server lets Sort replies read the answers. Its send and delete tools always ask you first.' },
   { title: 'Calendar', body: 'Lets Prep a call find your next meeting.' },
   { title: 'HubSpot or another CRM', body: "Your CRM's own server, for Sync with your CRM. Every write there asks you first." },
+  { title: 'Your browser', body: "Your own Chrome or Edge, for Research in your browser: a prospect's site and the LinkedIn page you name, as you see them. Reading only, and only when you start it.", setup: 'browser' },
+  { title: 'TinyFish', body: 'Free web search and page reading, so finding leads and account research go faster. Sign in; its paid tools ask first.', service: 'tinyfish' },
 ];
 
 /** How the desk works and when it runs on its own: preferences, schedules, connections and the sample data. */
@@ -38,9 +41,9 @@ export function Settings() {
   const [problem, setProblem] = useState<{ key: string; message: string } | null>(null);
   const [connectProblem, setConnectProblem] = useState<string | null>(null);
   const setup = useSetup();
-  const connect = (item: { service?: string; key?: string }) => {
+  const connect = (item: { service?: string; key?: string; setup?: string }) => {
     setConnectProblem(null);
-    (item.service ? setup.open(`service:${item.service}`) : showConnect(item.key ? { key: item.key } : {})).catch((reason: unknown) =>
+    (item.setup ? setup.open(item.setup) : item.service ? setup.open(`service:${item.service}`) : showConnect(item.key ? { key: item.key } : {})).catch((reason: unknown) =>
       setConnectProblem(reason instanceof Error ? reason.message : String(reason)),
     );
   };
@@ -108,7 +111,7 @@ export function Settings() {
       >
         <ul className="flex flex-col divide-y divide-border">
           {CONNECTIONS.map((item) => (
-            <Connection key={item.title} title={item.title} body={item.body} verb={item.service ? 'Connect' : item.key ? 'Set' : 'Link'} onConnect={() => connect(item)} />
+            <Connection key={item.title} title={item.title} body={item.body} verb={item.service || item.setup ? 'Connect' : item.key ? 'Set' : 'Link'} onConnect={() => connect(item)} />
           ))}
         </ul>
         {connectProblem && <Notice tone="failed">{connectProblem}</Notice>}

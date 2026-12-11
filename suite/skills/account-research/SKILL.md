@@ -27,6 +27,7 @@ Build a research brief on a company (and optionally a person) from public source
 | `dnc` | whether the domain or the person's email is do-not-contact | yes |
 | About you, `data/profile.json`, `data/playbook/*.md` | what the user sells (`value.md`), the ICP and its rubric (`icp.md`), objections (`objections.md`) | no (say what's missing) |
 | `reports/accounts/` | an earlier brief on the same company | no |
+| `reports/research/` | research notes the user took in their browser (kind `research notes`): their site, a LinkedIn profile or company page as they see it, each fact with its page | no |
 | The company's own website and public news | company basics and recent signals | no (unverifiable dimensions are named, not guessed) |
 | MCP `crm` (optional) | whether the team's CRM already has the account and who owns it | no |
 
@@ -52,7 +53,7 @@ When the `crm` server is connected and the account is owned by someone else ther
 
 ## Step 3 - Research
 
-From the company's own site (home, about, team or leadership, careers, press or news, blog) and public news from the last 6 months. Public pages only: no logins, no paywalls, and no bulk reading of LinkedIn or search result pages.
+Start from the newest research notes in `reports/research/` for the domain (and the person) from the last 90 days, when there are any: the user read those pages in their own browser, so use their facts with the page each came from, and say how old they are. Then the company's own site (home, about, team or leadership, careers, press or news, blog) and public news from the last 6 months: with TinyFish connected, its `search` and `fetch_content`; otherwise your own web search and fetch. Public pages only: no logins, no paywalls, and no bulk reading of LinkedIn or search result pages. This skill never opens the user's browser; Research in your browser does, when they start it.
 
 - **Company basics:** what they do, where, size, leadership, how they sell.
 - **Recent signals (last 6 months):** funding, leadership hires, launches, new locations, hiring, layoffs, acquisitions, awards they publish. Each with its date and URL.

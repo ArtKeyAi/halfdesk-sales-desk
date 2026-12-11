@@ -57,27 +57,37 @@ export function DealView({ id }: { id: string }) {
         </Notice>
       )}
 
-      <div className="flex flex-wrap items-start gap-2">
-        <WorkflowButton workflow="review-deal" inputs={{ deal: deal.id }} variant="primary">
-          Review deal
-        </WorkflowButton>
-        <WorkflowButton workflow="prep-call" inputs={{ who: deal.id }}>
-          Prep call
-        </WorkflowButton>
-        <WorkflowButton workflow="log-call" inputs={{ deal: deal.id }}>
-          Log a call
-        </WorkflowButton>
-        {contact && !badAddress(contact) && (
-          <WorkflowButton workflow="write-outreach" inputs={{ person: contact.id, kind: 'follow-up after call' }}>
-            Draft follow-up
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-start gap-2">
+          <WorkflowButton workflow="review-deal" inputs={{ deal: deal.id }} variant="primary">
+            Review deal
           </WorkflowButton>
+          <WorkflowButton workflow="prep-call" inputs={{ who: deal.id }}>
+            Prep call
+          </WorkflowButton>
+          <WorkflowButton workflow="log-call" inputs={{ deal: deal.id }}>
+            Log a call
+          </WorkflowButton>
+          {contact && !badAddress(contact) && (
+            <WorkflowButton workflow="write-outreach" inputs={{ person: contact.id, kind: 'follow-up after call' }}>
+              Draft follow-up
+            </WorkflowButton>
+          )}
+          <WorkflowButton workflow="close-plan" inputs={{ deal: deal.id }}>
+            Plan the close
+          </WorkflowButton>
+          <WorkflowButton workflow="handle-objection" inputs={{ deal: deal.id }}>
+            Handle objection
+          </WorkflowButton>
+        </div>
+        {domain && !closed && (
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption text-fg-tertiary">
+            <span>Tip: before the call, read their site{contact && text(contact, 'linkedin') ? ` and ${text(contact, 'name') || 'the contact'}'s LinkedIn` : ''} as you see them. Prep call uses what it finds.</span>
+            <WorkflowButton workflow="research-in-browser" inputs={{ domain, person: contact?.id, linkedin: contact ? text(contact, 'linkedin') || undefined : undefined }} size="sm" variant="ghost">
+              Research in your browser
+            </WorkflowButton>
+          </div>
         )}
-        <WorkflowButton workflow="close-plan" inputs={{ deal: deal.id }}>
-          Plan the close
-        </WorkflowButton>
-        <WorkflowButton workflow="handle-objection" inputs={{ deal: deal.id }}>
-          Handle objection
-        </WorkflowButton>
       </div>
 
       <Section title="Details">

@@ -2,6 +2,8 @@
 # "npx halfdesk docs reference" describes every key. Every service and MCP server is optional: the desk works on its
 # own records and free public sources. The app's setup chat connects what the picked features need ("npx halfdesk docs
 # services"), and asks for anything else when it's first needed. Mail leaves only through the gated send-email action.
+# The person's own browser and TinyFish are optional too: the browser only in Research in your browser, which the person
+# starts (reading only), TinyFish for faster search and page reading.
 name: Sales Desk
 description: A CRM with prospecting and outreach built in. Find leads, research accounts, write emails in your voice and work your deals.
 version: 0.2.0
@@ -36,6 +38,16 @@ features:
     unlocks: People, companies and deals stay in step with Pipedrive or HubSpot.
     needs: [[pipedrive, crm]]
     recommended: false
+  - id: browser-research
+    title: Research in your browser
+    unlocks: "Reads a prospect's site and the LinkedIn profile or company page you name, as you see them, when you ask. Reading only."
+    needs: [browser]
+    recommended: false
+  - id: research
+    title: Faster web research
+    unlocks: TinyFish's free web search and page reading for finding leads and researching accounts.
+    needs: [tinyfish]
+    recommended: false
 
 services:
   # Hunter's MCP tools aren't documented for scripts: Find email needs the key; agents may use the sign-in.
@@ -46,6 +58,15 @@ services:
   smtp: { key: [SMTP_HOST, SMTP_PORT, SMTP_USER, SMTP_PASSWORD, EMAIL_FROM] }
   # Pipedrive only by sign-in: Sync with your CRM uses its MCP tools, and no script talks to its API.
   pipedrive: { mcp: official }
+  # Sign-in only: agents reach TinyFish through its MCP tools, and no script calls it, so a key would connect nothing.
+  tinyfish: { mcp: official }
+
+# The person's own browser, only in Research in your browser (the research-in-browser workflow they start): a company's
+# own site and the one LinkedIn profile or company page they name, read as they see them. Nothing is sent, connected,
+# followed or changed there. No clicks by position: sites and LinkedIn read from the page's structure.
+browser:
+  why: "Reads a prospect's company site and the LinkedIn profile or company page you name, as your browser shows them, when you start Research in your browser. Reading only: it never connects, follows, messages or changes anything."
+  vision: false
 
 keys:
   EMAIL_FROM:
@@ -110,6 +131,16 @@ mcp:
       Start-Sequence: { gate: { kind: send, label: Start sending a Hunter sequence } }
       Resume-Sequence: { gate: { kind: send, label: Resume sending a Hunter sequence } }
       Add-Sequence-Recipients: { gate: { kind: send, label: Add recipients to a Hunter sequence } }
+  # Search and page reading are free (12,000 searches and 1,000 pages a day); automation spends the TinyFish wallet.
+  tinyfish:
+    title: TinyFish
+    why: Fast web search and page reading for finding leads and researching accounts.
+    required: false
+    tools:
+      search: read
+      fetch_content: read
+      run_web_automation: { gate: { kind: money, label: Run a TinyFish web automation, cost: { amount: 0.016, currency: USD, per: step } } }
+      run_web_automation_async: { gate: { kind: money, label: Run a TinyFish web automation, cost: { amount: 0.016, currency: USD, per: step } } }
 
 parameters:
   tone:
@@ -451,9 +482,26 @@ workflows:
       person: { type: text, title: Person, description: 'Optional: the id of the person to cover too.' }
     instructions: >-
       Have the researcher use the account-research skill for the company in the inputs (and the person, when given),
-      from its records, its website and public news. Write reports/accounts/<domain>.md with frontmatter (title, kind:
-      brief, account, person, date), add dated signals to the company's signals field, and set researched_at.
+      from its records, the research notes the person already took in their browser (reports/research/, when there
+      are any), its website and public news. Write reports/accounts/<domain>.md with frontmatter (title, kind: brief,
+      account, person, date), add dated signals to the company's signals field, and set researched_at. This run
+      doesn't open the person's browser.
     agents: [researcher]
+  research-in-browser:
+    title: Research in your browser
+    description: "Reads a company's own site and, when you name one, a LinkedIn profile or company page, as you see them in your browser. Keeps each fact with its page in the account's research notes. Reading only: nothing is sent, connected or changed."
+    inputs:
+      domain: { type: text, title: Company domain, required: true, description: 'Such as example.com. Its home, about, pricing, careers and news pages are read.' }
+      person: { type: text, title: Person, description: "Optional: the person's id in People, for their LinkedIn profile and the notes' link to them." }
+      linkedin: { type: text, title: LinkedIn page, description: "Optional: one LinkedIn profile or company page to read as you see it. Empty: the LinkedIn on the person's row, if any." }
+      pages: { type: longText, title: Other pages, description: 'Optional: up to three more public pages, one address per line, such as a news story about them.' }
+    instructions: >-
+      Do "Research in your browser" in the suite rules (AGENTS.md) yourself, in your browser's tab group: read the
+      company's own site, the one LinkedIn page from the inputs (or the person's row) and the other pages given, and
+      nothing else. Reading only: never connect, follow, like, comment, message, InMail or endorse, and never send,
+      sign up, submit or change anything there. Write the research notes in reports/research/ with every fact's page,
+      add dated signals to the company's signals field, and end with the result line.
+    agents: []
   prep-call:
     title: Prep a call
     description: A call brief for a meeting, with the account, the deal, talking points, questions and objection handling.
@@ -463,7 +511,9 @@ workflows:
       Use the call-prep skill. Find the call from the input: a time ("next", "2pm") is the matching meeting or call in
       tasks due today (or the calendar server's events, when one is connected); a name is that person, company or deal.
       Write reports/calls/<yyyy-mm-dd>-<slug>.md with frontmatter (title, kind: call prep, account, deal, person, date),
-      using the handle-objection skill for the likely objections. Add an open task to log the call afterwards.
+      using the handle-objection skill for the likely objections, and the research notes the person already took in
+      their browser (reports/research/) with their pages. Don't open the person's browser unless their request in this
+      run asks for it. Add an open task to log the call afterwards.
     agents: [researcher]
   log-call:
     title: Log a call
@@ -486,7 +536,8 @@ workflows:
     instructions: >-
       Have the writer use the draft-outreach and cold-email skills for the person in the inputs, then the human-voice
       skill on every email. Write the sequence's emails (the touches and gap_days parameters) as draft rows in emails,
-      step by step, with send_on dates, and put the source of every specific claim in facts. No claim without a source.
+      step by step, with send_on dates, and put the source of every specific claim in facts (a fact from the research
+      notes in reports/research/ keeps the page it came from). No claim without a source.
       Then run the check-voice action and rewrite any email it flags. Set the person's status to in sequence only once
       the user schedules it; leave it as it is now.
     agents: [researcher, writer]

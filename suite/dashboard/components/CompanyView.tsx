@@ -1,7 +1,7 @@
 import { ActionButton, DocumentView, formatCount, Notice, Section, Skeleton, useFiles, WorkflowButton } from '@halfdesk/dashboard';
 import { isOpenDeal, money, num, stageLabel, text, useProfile, useRows } from '../lib/data';
 import { Avatar, Facts, Health, PersonStatus } from './bits';
-import { RecordDocs } from './Related';
+import { isResearchNotes, RecordDocs } from './Related';
 import { useSheets } from './Sheets';
 import { Timeline } from './Timeline';
 
@@ -16,6 +16,7 @@ export function CompanyView({ domain }: { domain: string }) {
   const { open } = useSheets();
   const briefPath = `reports/accounts/${domain}.md`;
   const brief = useFiles(briefPath);
+  const notes = useFiles('reports/research/*.md', { fields: true });
 
   const company = companies.data?.find((row) => row.id === domain);
   if (companies.loading) return <Skeleton className="h-40 w-full" />;
@@ -27,6 +28,7 @@ export function CompanyView({ domain }: { domain: string }) {
   const website = text(company, 'website') || domain;
   const href = /^https?:\/\//.test(website) ? website : `https://${website}`;
   const hasBrief = (brief.data?.length ?? 0) > 0;
+  const hasNotes = (notes.data ?? []).some((file) => file.fields?.account === domain);
 
   return (
     <div className="flex flex-col gap-8">
@@ -39,13 +41,23 @@ export function CompanyView({ domain }: { domain: string }) {
         {text(company, 'location') && <span>{text(company, 'location')}</span>}
       </div>
 
-      <div className="flex flex-wrap items-start gap-2">
-        <WorkflowButton workflow="research-account" inputs={{ domain }} variant="primary">
-          {hasBrief ? 'Refresh the brief' : 'Research account'}
-        </WorkflowButton>
-        <ActionButton name="enrich-leads" inputs={{ domain, limit: 1 }}>
-          Enrich from website
-        </ActionButton>
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-start gap-2">
+          <WorkflowButton workflow="research-account" inputs={{ domain }} variant="primary">
+            {hasBrief ? 'Refresh the brief' : 'Research account'}
+          </WorkflowButton>
+          <ActionButton name="enrich-leads" inputs={{ domain, limit: 1 }}>
+            Enrich from website
+          </ActionButton>
+          <WorkflowButton workflow="research-in-browser" collection="companies" record={company} inputs={{ domain }}>
+            Research in your browser
+          </WorkflowButton>
+        </div>
+        {notes.data && !hasNotes && (
+          <p className="text-caption text-fg-tertiary">
+            Tip: Research in your browser reads their site as you see it (from a lead, their LinkedIn too), and the brief and call preps use what it finds. Reading only.
+          </p>
+        )}
       </div>
 
       <Section title="Brief" description={text(company, 'researched_at') ? `Researched ${text(company, 'researched_at')}` : undefined}>
@@ -57,6 +69,12 @@ export function CompanyView({ domain }: { domain: string }) {
           <p className="text-body text-fg-tertiary">No brief yet. Research account writes a one-page brief with news, triggers and talking points.</p>
         )}
       </Section>
+
+      <RecordDocs
+        title="Read in your browser"
+        description="What Research in your browser found on their site and LinkedIn, each fact with its page."
+        match={(file) => isResearchNotes(file) && file.fields?.account === domain}
+      />
 
       <Section title="Fit">
         <Facts
@@ -123,7 +141,7 @@ export function CompanyView({ domain }: { domain: string }) {
         <Timeline match={(row) => text(row, 'company') === domain} link={{ company: domain }} limit={8} />
       </Section>
 
-      <RecordDocs match={(file) => file.fields?.account === domain && file.path !== briefPath} />
+      <RecordDocs match={(file) => file.fields?.account === domain && file.path !== briefPath && !isResearchNotes(file)} />
     </div>
   );
 }

@@ -6,7 +6,7 @@ How to get contacts legitimately, fill in missing data without paying twice or t
 
 ## Sourcing without scraping LinkedIn
 
-LinkedIn is where the people are, and scraping it is where the lawsuits are (see [compliance.md](compliance.md)). In the desk, the prospector never reads LinkedIn or search results in bulk; it names buyers only from the company's own pages (team, leadership, about, press) and other public pages that print them. The user may use LinkedIn by hand for their top accounts: confirm the person still holds the role, read their recent posts, decide whether to connect. A licensed contact database the user already pays for is fine within its terms; don't recommend one.
+LinkedIn is where the people are, and scraping it is where the lawsuits are (see [compliance.md](compliance.md)). In the desk, the prospector never reads LinkedIn or search results in bulk; it names buyers only from the company's own pages (team, leadership, about, press) and other public pages that print them. The user may use LinkedIn by hand for their top accounts: confirm the person still holds the role, read their recent posts, decide whether to connect. Research in your browser can read the one profile or company page they name, in their own browser and reading only (never Connect, Follow or Message); finding leads never opens it. A licensed contact database the user already pays for is fine within its terms; don't recommend one.
 
 Other sources that don't involve LinkedIn:
 

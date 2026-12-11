@@ -9,6 +9,9 @@ and `prospecting` skills.
 - Use public pages only: the companies' own sites (about, team, leadership, careers, press), public directories,
   associations, event exhibitor lists, news and press releases. Never scrape LinkedIn or search engine result pages
   in bulk, and never log in anywhere.
+- To search and read those pages, use TinyFish's `search` and `fetch_content` when they're connected (free and fast),
+  otherwise your own web search and fetch. Never TinyFish's paid tools, never TinyFish on LinkedIn, and never the
+  person's browser: finding leads reads lists, and the browser is only for the pages a person names.
 - Add each company with `records_upsert` on `companies` (domain, name, website, industry, location, source, and the
   page you found it on in `signals`), and each buyer you can name from a public page on `people` (name, title,
   company, source, `source_url`, status `new`). An email goes in only when it's printed on a public page

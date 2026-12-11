@@ -1,9 +1,9 @@
-import { ActionButton, Button, Notice, Section, Skeleton, WorkflowButton } from '@halfdesk/dashboard';
+import { ActionButton, Button, Notice, Section, Skeleton, useFiles, WorkflowButton } from '@halfdesk/dashboard';
 import { useState } from 'react';
 import { badAddress, domainOf, localDate, text, useRows } from '../lib/data';
 import { save } from '../lib/mutations';
 import { AddressStatus, Facts, InlineSelect, InlineText, Labelled, options, PersonStatus } from './bits';
-import { RecordDocs, RecordEmails, RecordTasks } from './Related';
+import { isResearchNotes, RecordDocs, RecordEmails, RecordTasks } from './Related';
 import { useSheets } from './Sheets';
 import { Timeline } from './Timeline';
 
@@ -14,6 +14,7 @@ export function PersonView({ id }: { id: string }) {
   const people = useRows('people');
   const companies = useRows('companies');
   const dnc = useRows('dnc');
+  const notes = useFiles('reports/research/*.md', { fields: true });
   const { open } = useSheets();
   const [blocking, setBlocking] = useState(false);
 
@@ -29,6 +30,7 @@ export function PersonView({ id }: { id: string }) {
   const set = (field: string, value: string | null) => void save('people', person.id, { [field]: value === '' ? null : value });
   const linkedin = text(person, 'linkedin');
   const bounces = badAddress(person);
+  const hasNotes = (notes.data ?? []).some((file) => file.fields?.person === person.id);
 
   const block = async () => {
     setBlocking(true);
@@ -57,29 +59,41 @@ export function PersonView({ id }: { id: string }) {
       {blocked && <Notice>Do not contact. The send action refuses any email to {email || 'this person'}.</Notice>}
       {!blocked && bounces && <Notice>{email} doesn't work as an address, so there's no sequence to write yet. Fix the email below{domain ? ', or find it with Hunter' : ''}.</Notice>}
 
-      <div className="flex flex-wrap items-start gap-2">
-        {!blocked && !bounces && (
-          <WorkflowButton workflow="write-outreach" collection="people" record={person} inputs={{ person: person.id }} variant="primary">
-            Write a sequence
+      <div className="flex flex-col gap-2">
+        <div className="flex flex-wrap items-start gap-2">
+          {!blocked && !bounces && (
+            <WorkflowButton workflow="write-outreach" collection="people" record={person} inputs={{ person: person.id }} variant="primary">
+              Write a sequence
+            </WorkflowButton>
+          )}
+          {domain && (
+            <WorkflowButton workflow="research-account" inputs={{ domain, person: person.id }}>
+              Research
+            </WorkflowButton>
+          )}
+          <WorkflowButton workflow="prep-call" inputs={{ who: person.id }}>
+            Prep call
           </WorkflowButton>
-        )}
-        {domain && (
-          <WorkflowButton workflow="research-account" inputs={{ domain, person: person.id }}>
-            Research
-          </WorkflowButton>
-        )}
-        <WorkflowButton workflow="prep-call" inputs={{ who: person.id }}>
-          Prep call
-        </WorkflowButton>
-        {(!email || bounces) && domain && !blocked && (
-          <ActionButton name="find-email" inputs={{ person: person.id }}>
-            Find email (Hunter)
-          </ActionButton>
-        )}
-        {!blocked && (
-          <Button variant="ghost" onClick={() => void block()} disabled={blocking}>
-            Do not contact
-          </Button>
+          {(!email || bounces) && domain && !blocked && (
+            <ActionButton name="find-email" inputs={{ person: person.id }}>
+              Find email (Hunter)
+            </ActionButton>
+          )}
+          {domain && !blocked && (
+            <WorkflowButton workflow="research-in-browser" collection="people" record={person} inputs={{ domain, person: person.id }}>
+              Research in your browser
+            </WorkflowButton>
+          )}
+          {!blocked && (
+            <Button variant="ghost" onClick={() => void block()} disabled={blocking}>
+              Do not contact
+            </Button>
+          )}
+        </div>
+        {domain && !blocked && notes.data && !hasNotes && (
+          <p className="text-caption text-fg-tertiary">
+            Tip: read their site and LinkedIn as you see them with Research in your browser{linkedin ? '' : ' (add their LinkedIn below first)'}. Reading only: it never connects, follows or messages.
+          </p>
         )}
       </div>
 
@@ -103,13 +117,20 @@ export function PersonView({ id }: { id: string }) {
           <Labelled label="Company domain">
             <InlineText label="Company domain" value={domain} onSave={(value) => set('company', domainOf(value))} />
           </Labelled>
+          <Labelled
+            label="LinkedIn"
+            hint={linkedin.startsWith('https://') ? <a href={linkedin} target="_blank" rel="noreferrer" className="underline" style={{ textUnderlineOffset: 2 }}>Open in a new tab</a> : undefined}
+          >
+            <InlineText label="LinkedIn" value={linkedin} placeholder="Their profile's address" onSave={(value) => set('linkedin', value)} />
+          </Labelled>
+          <Labelled label="Location">
+            <InlineText label="Location" value={text(person, 'location')} onSave={(value) => set('location', value)} />
+          </Labelled>
         </div>
         <div className="mt-4">
           <Facts
             items={[
               ['Fit', text(person, 'fit_score') ? `${text(person, 'fit_score')} of 100${text(person, 'fit_reason') ? `: ${text(person, 'fit_reason')}` : ''}` : ''],
-              ['Location', text(person, 'location')],
-              ['LinkedIn', linkedin.startsWith('https://') ? <a href={linkedin} target="_blank" rel="noreferrer" className="underline truncate" style={{ textUnderlineOffset: 2 }}>{linkedin.replace(/^https:\/\/(www\.)?/, '')}</a> : linkedin],
               ['Source', [text(person, 'source'), text(person, 'source_url')].filter(Boolean).join(' · ')],
               ['Duplicate of', text(person, 'duplicate_of')],
             ]}
@@ -121,6 +142,12 @@ export function PersonView({ id }: { id: string }) {
           </Labelled>
         </div>
       </Section>
+
+      <RecordDocs
+        title="Read in your browser"
+        description="What Research in your browser found on their site and LinkedIn, each fact with its page."
+        match={(file) => isResearchNotes(file) && file.fields?.person === person.id}
+      />
 
       <Section title="Tasks">
         <RecordTasks match={(row) => text(row, 'person') === person.id} link={{ person: person.id, company: domain || undefined }} />
@@ -134,7 +161,7 @@ export function PersonView({ id }: { id: string }) {
         <Timeline match={(row) => text(row, 'person') === person.id} link={{ person: person.id, company: domain || undefined }} />
       </Section>
 
-      <RecordDocs match={(file) => file.fields?.person === person.id} />
+      <RecordDocs match={(file) => file.fields?.person === person.id && !isResearchNotes(file)} />
     </div>
   );
 }

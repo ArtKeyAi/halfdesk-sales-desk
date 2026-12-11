@@ -28,6 +28,7 @@ const KINDS = [
   { value: 'deal review', label: 'Deal reviews' },
   { value: 'brief', label: 'Briefs' },
   { value: 'call prep', label: 'Call preps' },
+  { value: 'research notes', label: 'Research notes' },
   { value: 'win-loss', label: 'Win/loss' },
   { value: 'daily brief', label: 'Daily' },
 ];
