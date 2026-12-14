@@ -85,8 +85,8 @@ what changed, and what waits for the user (drafts to review, emails to send, sug
 
 ## Research in your browser
 
-The person's own Chrome or Edge, signed in as them. You use it only here (or when their request in this run asks for
-it), yourself, with your browser's tools: open a page and read it. These rules hold at every step:
+The person's own Chrome, Edge or Brave, signed in as them. You use it only here (or when their request in this run asks
+for it), yourself, with your browser's tools: open a page and read it. These rules hold at every step:
 
 - **Your tab group only.** Work in the tabs of the suite's own tab group (reuse one of its tabs when there is one).
   Never touch the person's other tabs or windows.

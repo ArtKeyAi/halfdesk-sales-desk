@@ -6,7 +6,7 @@
 # starts (reading only), TinyFish for faster search and page reading.
 name: Sales Desk
 description: A CRM with prospecting and outreach built in. Find leads, research accounts, write emails in your voice and work your deals.
-version: 0.2.0
+version: 0.2.1
 author: Halfdesk
 license: Apache-2.0
 minTier: standard

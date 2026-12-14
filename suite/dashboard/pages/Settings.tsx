@@ -28,7 +28,7 @@ const CONNECTIONS: Array<{ title: string; body: string; service?: string; key?: 
   { title: 'Mailbox', body: 'A Gmail or Outlook server lets Sort replies read the answers. Its send and delete tools always ask you first.' },
   { title: 'Calendar', body: 'Lets Prep a call find your next meeting.' },
   { title: 'HubSpot or another CRM', body: "Your CRM's own server, for Sync with your CRM. Every write there asks you first." },
-  { title: 'Your browser', body: "Your own Chrome or Edge, for Research in your browser: a prospect's site and the LinkedIn page you name, as you see them. Reading only, and only when you start it.", setup: 'browser' },
+  { title: 'Your browser', body: "Your own Chrome, Edge or Brave, for Research in your browser: a prospect's site and the LinkedIn page you name, as you see them. Reading only, and only when you start it.", setup: 'browser' },
   { title: 'TinyFish', body: 'Free web search and page reading, so finding leads and account research go faster. Sign in; its paid tools ask first.', service: 'tinyfish' },
 ];
 

@@ -1,5 +1,9 @@
 # Status
 
+**0.2.1, Brave, 2026-12-14.** Halfdesk's browser extension now works in Brave too: the README, AGENTS.md and
+Settings say Chrome, Edge or Brave. No code change. `validate` (app kit) clean, typecheck clean, 26 script tests pass
+(`node --test test/*.test.mjs`).
+
 **0.2.0, the browser and TinyFish, 2026-12-11.** One check the person starts uses their own browser (M12), reading
 only: Research in your browser (`research-in-browser`) reads a company's site, the one LinkedIn profile or company
 page they name and up to three pages they give, and writes research notes to `reports/research/` (each fact with its
