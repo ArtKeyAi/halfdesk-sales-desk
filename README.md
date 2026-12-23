@@ -1,5 +1,9 @@
 # Sales Desk (developer project)
 
+> An AI Suite for [Halfdesk](https://halfdesk.io), the free, open-source desktop app that turns your AI workflows into real
+> apps for your business. [Suite page](https://halfdesk.io/suites/sales-desk) · [Download Halfdesk](https://halfdesk.io/download) ·
+> [Halfdesk on GitHub](https://github.com/ArtKeyAi/halfdesk)
+
 The source of **Sales Desk**, an AI Suite for Halfdesk: a CRM with prospecting and outreach, where agents do the
 legwork and nothing is sent without your OK. What it does, its setup, keys and costs: [`suite/README.md`](suite/README.md).
 
