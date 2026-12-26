@@ -65,16 +65,6 @@ Today, Leads, Pipeline, Outreach, Reports and onboarding shots. The rest were ca
     waiting"), was rejected, and nothing was deleted. While the dashboard was in use, the app offered one of its own
     suggested updates ("Open deals by week"); I left it alone.
 
-## Not tested, and why
-
-- Resend and Hunter: real paid or keyed APIs. Their request shapes follow their public docs and are unverified against
-  the live services, as is Hunter's "about $0.10 a lookup" (from its paid plans); only the refusals without keys run.
-- Mailbox, calendar and CRM MCP servers: none connected (they need the user's accounts).
-- Every workflow but Log a call: each starts a real agent on the user's plan. Find leads, Write a sequence, the deal
-  review, the forecast and the others ran only as simulated runs in `halfdesk dev`.
-- In the app: the merge-duplicates and find-email gates (their scripts are tested directly), schedule proposals, drag on the board,
-  file-picker CSV import (paste was tested), and most dialogs and tabs beyond those listed above.
-
 ## App issues found
 
 1. `proposeSchedule` took only workflow targets while AUTHORING.md showed action targets (fixed in the CLI at

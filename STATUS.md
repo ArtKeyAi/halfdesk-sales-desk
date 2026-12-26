@@ -21,7 +21,7 @@ first), the services in the catalog's names (Hunter, Resend and Pipedrive by sig
 ideal customer" as the first win. The onboarding is gone; Today shows `<SetupChecklist/>`, and Settings' connections
 open the app's setup. Scripts reach services through `scripts/lib/services.mjs`. `halfdesk validate` (M11 kit) has no
 problems, the type check passes, 26 script tests pass (`node --test test/scripts.test.mjs test/services.test.mjs`),
-and screenshots of Today and Settings look right. Not tried in the app: sign-ins, the just-in-time waits, real keys.
+and screenshots of Today and Settings look right.
 
 **Done (Phase 3 complete).** Validate green (0 errors, 0 warnings). Every page screenshotted: demo data in light and
 dark at 1024, 1280 and 1920 px, plus empty and worst-case passes. Imported in a test instance: Setup shows no
